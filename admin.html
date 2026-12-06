@@ -237,10 +237,20 @@ function card(d){
           '<div class="row" style="margin-top:8px"><button class="sbtn" data-a="docs" data-t="'+d.token+'">Send request</button></div></div>'+
         '</div>'+
         '<div>'+
-          '<div class="lbl">Close the deal</div>'+
+          '<div class="lbl">Application fee ($350)</div>'+
+          '<div class="info" style="margin:0 0 8px">'+(d.applicationFee||'Not yet authorized')+'</div>'+
+          (/^Authorized/.test(d.applicationFee||'')?'<div class="row"><button class="sbtn" data-a="feeCharged" data-t="'+d.token+'">Mark fee charged</button></div>'+
+            '<div class="info">After you charge the card: deletes the stored card details and emails the borrower a receipt.</div>':'')+
+          '<div class="lbl" style="margin-top:18px">Retainer &amp; fee agreement</div>'+
+          '<div class="info" style="margin:0 0 8px">'+(d.feeAgreement||'Not sent')+(d.feePct?' &middot; fee '+d.feePct+'%':'')+'</div>'+
+          '<div class="row"><input id="fp-'+d.token+'" placeholder="Fee %" value="'+(d.feePct||'')+'" style="width:90px">'+
+          '<button class="sbtn" data-a="feeLink" data-t="'+d.token+'">Send fee agreement</button>'+
+          '<button class="sbtn" data-a="feeLinkCopy" data-t="'+d.token+'">Copy link only</button></div>'+
+          '<div class="lbl" style="margin-top:18px">Close the deal</div>'+
           '<div class="row"><input id="amt-'+d.token+'" placeholder="Loan amount at close" style="flex:1;min-width:150px">'+
+          '<input id="cfp-'+d.token+'" placeholder="Fee %" value="'+(d.feePct||'')+'" style="width:80px">'+
           '<button class="sbtn win" data-a="won" data-t="'+d.token+'">Mark closed won</button></div>'+
-          '<div class="info">Fee is recorded at 1% of the amount entered.</div>'+
+          '<div class="info">Fee earned = amount at close &times; the fee % from the signed fee agreement.</div>'+
           '<div class="lbl" style="margin-top:18px">Deal did not proceed</div><div class="row">'+killBtns+'</div>'+
           '<div class="fld"><textarea id="r-'+d.token+'" placeholder="Reason or note (optional)"></textarea></div>'+
           (dead?'<div class="row" style="margin-top:10px"><button class="sbtn" data-a="reopen" data-t="'+d.token+'">Reopen deal</button></div>':'')+
@@ -279,8 +289,10 @@ function bind(){
       else if(a==='won'){
         var amt=($('amt-'+t)||{}).value||'';
         if(!amt){alert('Enter the loan amount at close first.');return}
-        if(!confirm('Mark this deal closed won at '+amt+'?')) return;
-        body.what='outcome'; body.value='Closed Won'; body.amount=amt;
+        var cfp=($('cfp-'+t)||{}).value||'';
+        if(!cfp){alert('Enter the advisory fee % from the fee agreement.');return}
+        if(!confirm('Mark this deal closed won at '+amt+' with a '+cfp+'% fee?')) return;
+        body.what='outcome'; body.value='Closed Won'; body.amount=amt; body.feePct=cfp;
       }
       else if(a==='note'||a==='note-notify'){
         body.what='note'; body.note=($('n-'+t)||{}).value||''; body.notify=(a==='note-notify');
@@ -290,6 +302,15 @@ function bind(){
         if(!body.note){alert('List the documents you need first.');return}
       }
       else if(a==='reopen'){ body.what='reopen'; body.value='Under Review'; }
+      else if(a==='feeCharged'){
+        if(!confirm('Confirm you have charged the $350 application fee. This deletes the stored card details and emails the borrower a receipt.')) return;
+        body.what='feeCharged';
+      }
+      else if(a==='feeLink'||a==='feeLinkCopy'){
+        var fp=(($('fp-'+t)||{}).value||'').replace(/[^0-9.]/g,'');
+        if(!fp){alert('Enter the advisory fee % first.');return}
+        body.what='feeLink'; body.value=fp; body.notify=(a==='feeLink');
+      }
 
       var label=b.textContent; b.disabled=true; b.textContent='Working...';
       post(body).then(function(r){
@@ -306,7 +327,8 @@ function bind(){
           if(wrap){ wrap.querySelectorAll('[data-a="stage"]').forEach(function(sb){
             sb.classList.toggle('on', sb.dataset.v===body.value); }); }
         }
-        if(body.what==='outcome'||body.what==='reopen') load();
+        if(body.what==='feeLink'&&r.link){ try{navigator.clipboard.writeText(r.link)}catch(x){} note($('msg'),'ok',(r.message||'')+' &middot; link copied: <a href="'+r.link+'" target="_blank">'+r.link+'</a>'); }
+        if(body.what==='outcome'||body.what==='reopen'||body.what==='feeCharged'||body.what==='feeLink') load();
         b.disabled=false; b.textContent=label;
       }).catch(function(err){
         note($('msg'),'err','That did not save. '+(err.message||''));
