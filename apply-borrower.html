@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Borrower Application &mdash; ATZI Advisory</title>
-<meta name="description" content="Submit a commercial real estate financing request to ATZI Advisory. Confidential, no obligation, no fee unless your loan closes.">
+<meta name="description" content="Submit a commercial real estate financing request to ATZI Advisory. Confidential review and no upfront fees. Our advisory fee is earned at closing.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23fff'/><polygon points='22,7 3,57 41,57' fill='%230C1A2E'/><polygon points='42,7 23,57 61,57' fill='%232F6BEB'/><polygon points='32,33.3 41,57 23,57' fill='%23173463'/><rect x='11' y='38.5' width='22' height='3.8' fill='%23fff'/><rect x='31' y='38.5' width='22' height='3.8' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@ textarea{resize:vertical;min-height:96px}
 .bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
 .ovl{position:fixed;inset:0;background:rgba(12,26,46,.62);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .ovl.on{display:flex}
-.mdl{background:#fff;border-radius:16px;max-width:660px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(12,26,46,.3)}
+.mdl{background:#fff;border-radius:16px;max-width:780px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(12,26,46,.3)}
 .mdl .hd{padding:24px 28px 16px;border-bottom:1px solid var(--line)}
 .mdl .hd h3{font-size:1.3rem;margin-bottom:5px}
 .mdl .hd p{font-size:.88rem;color:var(--muted);margin:0}
@@ -64,6 +64,10 @@ textarea{resize:vertical;min-height:96px}
 .mdl .ftrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .mdl .btn2{background:#fff;color:var(--ink);border:1px solid var(--line);padding:12px 22px;border-radius:9px;font-family:var(--sans);font-weight:600;font-size:.94rem;cursor:pointer}
 .mdl .btn2:hover{border-color:var(--muted)}
+.agbox .caps{font-weight:700;color:var(--ink)}
+.sigrow{display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sigrow input{flex:1;min-width:200px;padding:10px 12px;font-size:.9rem}
+.scrollnote{font-size:.78rem;color:#C9822C;margin:0 0 10px;font-weight:600}
 @media(max-width:980px){.formwrap{grid-template-columns:1fr}}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}form{padding:22px}.optgrid{grid-template-columns:1fr 1fr}}
 </style>
@@ -120,7 +124,7 @@ textarea{resize:vertical;min-height:96px}
     <li>A short call to confirm structure and timeline</li>
     <li>Candid feedback, including if we cannot help</li>
     <li>Term sheets typically within 24&ndash;48 hours of documents</li></ul></div>
-  <div class="card dark"><h3>No fee unless you close</h3><p>Our 1% advisory fee is earned at closing and paid from the loan proceeds. There are no upfront costs, retainers or application fees.</p></div>
+  <div class="card dark"><h3>No upfront fees</h3><p>Our 1% advisory fee is earned at closing and paid from the loan proceeds. There are no upfront costs, retainers or application fees. Full engagement terms are shown for your review before you submit.</p></div>
   <div class="card"><h3>Prefer to talk first?</h3>
     <p style="margin-bottom:10px">Email <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a> or call <a href="tel:+13473074023">(347) 307-4023</a>.</p>
     <p style="font-size:.87rem;color:var(--muted)">Confidential review. We do not share your information with anyone outside the lenders considering your deal.</p></div>
@@ -221,7 +225,7 @@ textarea{resize:vertical;min-height:96px}
           </div>
           <div class="consent"><input type="checkbox" required id="c1"><label for="c1" style="font-weight:400;margin:0">I confirm the information provided is accurate and authorize ATZI Advisory to review this request and present it to prospective lenders on a confidential basis.</label></div>
           <button type="submit" class="btn lg">Submit Application</button>
-          <p class="formnote">No fee unless your loan closes. Submitting does not create a lending commitment or an obligation on either side.</p>
+          <p class="formnote">No upfront fees. Submitting does not create a lending commitment. Your engagement with ATZI Advisory is governed by the Engagement Terms &amp; Conditions you review and accept before your application is submitted.</p>
         </form>
       </div>
     </div>
@@ -230,28 +234,73 @@ textarea{resize:vertical;min-height:96px}
 <div class="ovl" id="agOvl">
   <div class="mdl">
     <div class="hd">
-      <h3>Engagement terms</h3>
-      <p>Please review and accept before your application is submitted.</p>
+      <h3>Engagement Terms &amp; Conditions</h3>
+      <p>ATZI Capital Group LLC d/b/a ATZI Advisory &middot; Version 2026-12-06 &middot; Please read in full. Scroll to the end to accept.</p>
     </div>
     <div class="bd">
       <div class="agbox">
-              <h4>Exclusive engagement</h4>
-              <p>By submitting this application, you engage ATZI Advisory ("the Advisor") on an exclusive basis to source, structure and place financing for the property identified above, for a period of ninety (90) days from the date of submission unless extended or terminated in writing.</p>
-              <h4>Exclusivity and disclosure</h4>
-              <p>During the engagement, you agree to work exclusively with the Advisor in procuring a lender for this transaction. If you engage, or intend to engage, another advisor, broker or intermediary for this property during the engagement period, you must notify the Advisor in writing or verbally before doing so.</p>
-              <p>If financing for this property is closed through another advisor, broker or intermediary during the engagement period without such disclosure, a fee equal to the Advisor's standard advisory fee of one percent (1%) of the financed amount may become due and payable to the Advisor.</p>
-              <h4>Direct lender contact</h4>
-              <p>Lenders introduced to you by the Advisor are introduced in confidence. Closing a transaction directly with an introduced lender, or through a third party, in order to avoid the Advisor's fee, does not relieve you of the fee obligation.</p>
-              <h4>Fees</h4>
-              <p>The Advisor's fee is one percent (1%) of the financed amount, earned upon closing and payable from loan proceeds. No fee is due if no loan closes. There are no upfront fees, retainers or application charges.</p>
-              <h4>No commitment to lend</h4>
-              <p>The Advisor is not a lender and does not commit to provide financing. All financing is subject to third-party lender approval, underwriting and final documentation. Nothing here guarantees a loan, specific terms, or a closing timeline.</p>
-              <h4>Termination</h4>
-              <p>Either party may terminate this engagement with written notice. Fee obligations survive termination for any lender introduced by the Advisor during the engagement period, for a period of six (6) months following termination.</p>
+              <p>These Engagement Terms and Conditions (this &ldquo;<b>Agreement</b>&rdquo;) are entered into between ATZI Capital Group LLC, doing business as ATZI Advisory, together with its officers, members, employees, agents and representatives (collectively, &ldquo;<b>ATZI</b>&rdquo; or the &ldquo;<b>Advisor</b>&rdquo;), and the person or entity submitting this application, together with its principals, members, managers, guarantors, sponsors and affiliates, and any entity owned or controlled by any of them that obtains Financing for the Property or Transaction (collectively and jointly and severally, &ldquo;<b>Borrower</b>&rdquo;). This Agreement is effective on the date Borrower accepts it electronically (the &ldquo;<b>Effective Date</b>&rdquo;).</p>
+              <h4>1. Definitions</h4>
+              <p>&ldquo;<b>Financing</b>&rdquo; means any business-purpose loan, debt, mezzanine financing, preferred equity, bridge, construction, refinance, or other credit facility sought for or relating to the property, project or transaction identified in Borrower&rsquo;s application (the &ldquo;<b>Property</b>&rdquo; or &ldquo;<b>Transaction</b>&rdquo;), including any increase, restructuring or substitute of it. &ldquo;<b>Capital Source</b>&rdquo; means any lender, investor, fund, bank, credit union, debt fund, private lender, or other provider of Financing. &ldquo;<b>Closing</b>&rdquo; means the earlier of the funding, recording, or execution of definitive loan documents for any Financing. &ldquo;<b>Engagement Period</b>&rdquo; or &ldquo;<b>Exclusivity Period</b>&rdquo; means the period beginning on the Effective Date and ending one hundred eighty (180) days later, unless extended in writing, and automatically extended for so long as any term sheet, letter of interest, or commitment obtained through ATZI remains outstanding or under negotiation. &ldquo;<b>Tail Period</b>&rdquo; means the eighteen (18) months following the expiration or termination of the Engagement Period.</p>
+              <h4>2. Exclusive Engagement and Scope of Services</h4>
+              <p>By submitting this application and accepting this Agreement, Borrower engages ATZI on an exclusive basis to advise Borrower and to source, structure, negotiate and place Financing for the Property for the Engagement Period. ATZI will present the Transaction to prospective Capital Sources on a confidential basis.</p>
+              <h4>3. No Commitment to Lend</h4>
+              <p>ATZI is a financing advisor and arranger only. ATZI is not a lender, does not make loans, and does not commit to provide or issue commitments for financing. All Financing is subject to third-party Capital Source approval, underwriting, due diligence and final documentation, in the Capital Source&rsquo;s sole discretion. Nothing in this Agreement guarantees a loan, specific terms, or a closing timeline.</p>
+              <h4>4. Business Purpose Only</h4>
+              <p>Borrower represents and warrants that all Financing sought under this Agreement is solely for business, commercial, or investment purposes, and not for personal, family, or household purposes, and is not secured by a one-to-four family residence occupied or intended to be occupied by Borrower or any guarantor as a primary residence.</p>
+              <h4>5. Advisory Fee; Separate Agreements</h4>
+              <p>(a) Borrower shall pay ATZI an advisory fee equal to one percent (1.00%) of the gross financed amount of each Financing, including any future funding, holdbacks, earn-outs, interest reserves, and capitalized amounts (the &ldquo;<b>Advisory Fee</b>&rdquo;). The Advisory Fee is fully earned upon Closing and is not contingent on, reduced by, or offset against any fee, points, or compensation charged or paid by a Capital Source or any other party.</p>
+              <p>(b) ATZI charges no upfront fees, retainers, or application charges. Except as provided in Sections 7, 8, and 10, no Advisory Fee is due if no Financing closes.</p>
+              <p>(c) Any engagement letter, fee agreement, term sheet, letter of intent, or other written agreement signed or accepted by ATZI and Borrower, whether before or after the Effective Date (each, a &ldquo;<b>Separate Agreement</b>&rdquo;), is fully enforceable in accordance with its terms and is incorporated into this Agreement. If a Separate Agreement states a different fee or fee structure, the Separate Agreement controls as to that fee. In all other respects, this Agreement and each Separate Agreement shall be read together, and any protection in favor of ATZI in either document shall apply.</p>
+              <p>(d) ATZI may also receive compensation from a Capital Source in connection with a Financing. Any such compensation will be disclosed to Borrower in writing where required by applicable law, and does not reduce the Advisory Fee.</p>
+              <h4>6. Payment of the Advisory Fee</h4>
+              <p>(a) The Advisory Fee shall be paid at Closing from the loan proceeds, either (i) through the settlement statement, closing statement, or funds-flow memorandum, or (ii) directly from Borrower to ATZI by wire transfer, in either case no later than twenty-four (24) hours after Closing.</p>
+              <p>(b) If any Capital Source, title company, closing agent, or settlement statement limits, caps, reduces, or excludes the amount of the Advisory Fee that may be paid through the closing, Borrower shall pay ATZI the full difference and any unpaid remainder directly, by wire transfer, within the same twenty-four (24) hour period after Closing.</p>
+              <p>(c) Borrower irrevocably authorizes and directs any title company, escrow agent, closing attorney, or settlement agent to include the Advisory Fee on the settlement statement and to disburse it to ATZI at Closing, and agrees to sign any instruction letter or payoff authorization ATZI reasonably requests for that purpose.</p>
+              <p>(d) Any amount not paid when due shall accrue interest from the due date until paid at the lesser of one and one-half percent (1.5%) per month or the maximum rate permitted by applicable law, and Borrower shall pay all costs of collection, including reasonable attorneys&rsquo; fees, whether or not suit is filed.</p>
+              <h4>7. Exclusivity and Disclosure</h4>
+              <p>(a) During the Engagement Period, Borrower agrees to work exclusively with ATZI in procuring Financing for the Property and shall not, directly or indirectly, without ATZI&rsquo;s prior written consent: (i) contact, solicit, submit the Transaction to, negotiate with, or accept terms from any Capital Source; or (ii) engage, consult, or seek Financing through any other advisor, mortgage broker, loan broker, placement agent, or intermediary. Borrower shall promptly refer to ATZI any inquiry or offer of Financing Borrower receives from any source.</p>
+              <p>(b) Borrower may communicate with its own attorneys, accountants, tax advisors, and equity partners, and with any existing lender of the Property solely for payoff, servicing, or extension purposes, provided the Transaction is not submitted to them for new Financing.</p>
+              <p>(c) If Borrower breaches this Section, or if Financing for the Property is closed through another advisor, broker, intermediary, or Capital Source during the Engagement Period without ATZI&rsquo;s prior written consent, Borrower shall pay ATZI the full Advisory Fee, calculated as set forth in Section 10(b), regardless of whether any Financing closes or with whom.</p>
+              <h4>8. Direct Lender Contact; Non-Circumvention; Tail Protection</h4>
+              <p>(a) Capital Sources introduced to Borrower by ATZI are introduced in confidence. Borrower shall not circumvent ATZI or attempt to deal directly, or through any third party, with any Capital Source, or any affiliate of a Capital Source, that ATZI identified, introduced, or contacted on Borrower&rsquo;s behalf.</p>
+              <p>(b) Closing a transaction directly with an introduced Capital Source, or through a third party, does not relieve Borrower of the Advisory Fee. If Borrower closes any Financing for the Property or the Transaction, or for any other property owned or controlled by Borrower, with any such Capital Source or its affiliate during the Engagement Period or the Tail Period, the Advisory Fee shall be earned and payable at that Closing as if ATZI had arranged it, regardless of whether ATZI participated in the final negotiation.</p>
+              <h4>9. Confidentiality</h4>
+              <p>The identities of Capital Sources introduced by ATZI, and all term sheets, quotes, and terms provided by or through ATZI, are confidential and proprietary to ATZI. Borrower shall not disclose them to any third party, or use them to obtain competing terms, except as required by law or with ATZI&rsquo;s prior written consent.</p>
+              <h4>10. Termination; Liquidated Damages</h4>
+              <p>(a) ATZI may terminate this Agreement at any time by written notice. Borrower may deliver written notice of termination; however, Borrower acknowledges that ATZI commits substantial time, expertise, relationships, and resources, in good faith, to procure Financing from the Effective Date forward. Accordingly, if after Borrower has accepted this Agreement, or has accepted any term sheet, letter of interest, or commitment obtained through ATZI, whether verbally, in writing, electronically, or by conduct, Borrower (i) terminates or attempts to terminate this Agreement during the Engagement Period, (ii) withdraws, abandons, or fails to proceed with the Transaction or the Financing without ATZI&rsquo;s material uncured breach, or (iii) breaches Sections 7, 8, or 9, then Borrower shall be in breach of this Agreement and shall pay ATZI, within five (5) business days of demand, an amount equal to the full Advisory Fee.</p>
+              <p>(b) For purposes of this Section and Section 7, the Advisory Fee shall be calculated on the greatest of: (i) the loan amount of any Financing that closes; (ii) the highest loan amount in any term sheet, letter of interest, or commitment obtained through ATZI; or (iii) the loan amount requested in Borrower&rsquo;s application.</p>
+              <p>(c) Borrower and ATZI agree that ATZI&rsquo;s actual damages from such a breach would be difficult or impossible to determine at the time of contracting, that the amount above is a reasonable pre-estimate of those damages and not a penalty, and that it is in addition to ATZI&rsquo;s right to recover costs and attorneys&rsquo; fees under Section 16.</p>
+              <p>(d) Fee obligations, including the tail protection in Section 8, survive any expiration or termination of this Agreement.</p>
+              <h4>11. ATZI&rsquo;s Role; Third-Party Capital Sources; Hold Harmless</h4>
+              <p>ATZI will act in good faith and with reasonable care on Borrower&rsquo;s behalf in seeking business-purpose Financing. Borrower acknowledges that ATZI is an independent advisor and is not a fiduciary, agent with authority to bind, trustee, or guarantor of Borrower, and that ATZI is responsible only for its own conduct. ATZI shall not be liable for, and Borrower shall hold ATZI harmless from, any act, omission, representation, delay, change of terms, re-trade, failure or refusal to fund, insolvency, misconduct, or fraud of any Capital Source or other third party, including any appraiser, title company, closing agent, attorney, inspector, insurer, or servicer.</p>
+              <h4>12. Borrower&rsquo;s Representations and Obligations</h4>
+              <p>Borrower represents, warrants, and covenants that: (i) all information and documents provided to ATZI are and will be true, complete, and not misleading, and Borrower will promptly update them; (ii) Borrower has full authority to enter into this Agreement and bind each person and entity included in the definition of Borrower; (iii) Borrower has disclosed all material litigation, bankruptcies, foreclosures, defaults, liens, and judgments affecting Borrower or the Property, and has accurately disclosed every Capital Source or broker to which the Property has previously been presented; and (iv) Borrower will cooperate in good faith, provide requested documents promptly, and pay all third-party costs (including appraisal, inspection, legal, title, and Capital Source application fees). ATZI may rely on Borrower&rsquo;s information without independent verification.</p>
+              <h4>13. Authorization to Share Information and Obtain Reports</h4>
+              <p>Borrower authorizes ATZI to share Borrower&rsquo;s application, financial information, and documents with Capital Sources and their agents in connection with the Financing, and authorizes ATZI and any Capital Source to obtain credit reports, background checks, and other consumer and business reports on Borrower and each principal and guarantor. Each individual principal and guarantor signing below consents to this authorization.</p>
+              <h4>14. No Legal, Tax, or Accounting Advice</h4>
+              <p>ATZI does not provide legal, tax, accounting, or investment advice. Borrower shall rely on its own attorneys and advisors in evaluating and documenting any Financing.</p>
+              <h4>15. Limitation of Liability; Indemnification</h4>
+              <p class="caps">(a) TO THE FULLEST EXTENT PERMITTED BY LAW, ATZI&rsquo;S TOTAL LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT SHALL NOT EXCEED THE ADVISORY FEES ACTUALLY RECEIVED BY ATZI FROM BORROWER FOR THE TRANSACTION, AND ATZI SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL, OR PUNITIVE DAMAGES, OR LOST PROFITS OR OPPORTUNITIES.</p>
+              <p>(b) Borrower shall indemnify, defend, and hold harmless ATZI from and against all claims, losses, liabilities, damages, costs, and expenses (including reasonable attorneys&rsquo; fees) arising out of or relating to Borrower&rsquo;s breach of this Agreement, any inaccuracy in Borrower&rsquo;s information, or the Transaction, except to the extent finally determined by a court to have resulted from ATZI&rsquo;s gross negligence or willful misconduct.</p>
+              <h4>16. Attorneys&rsquo; Fees, Costs, and Interest</h4>
+              <p>If any dispute, collection effort, or legal proceeding arises out of or relates to this Agreement, Borrower shall be responsible for and shall pay all of ATZI&rsquo;s attorneys&rsquo; fees, paralegal fees, expert fees, court costs, collection costs, and interest, at all trial, appellate, bankruptcy, and post-judgment levels, together with any other fees and costs reasonably incurred to enforce this Agreement.</p>
+              <h4>17. Governing Law; Venue; Jury Waiver</h4>
+              <p>This Agreement and any dispute, claim, or breach arising out of or relating to it shall be governed by and construed in accordance with the laws of the State of Florida, without regard to its conflict-of-laws rules. Any action shall be brought exclusively in the state or federal courts located in Miami-Dade County, Florida, and Borrower irrevocably submits to the personal jurisdiction of and venue in those courts and waives any objection based on inconvenient forum.</p>
+              <p class="caps">EACH PARTY KNOWINGLY, VOLUNTARILY, AND INTENTIONALLY WAIVES ANY RIGHT TO A TRIAL BY JURY IN ANY ACTION ARISING OUT OF OR RELATING TO THIS AGREEMENT.</p>
+              <h4>18. Communications Consent</h4>
+              <p>Borrower consents to receive calls, text messages (including by automated means), and emails from ATZI and its representatives at the numbers and addresses provided, regarding the application and Financing. Message and data rates may apply. Borrower may opt out of marketing messages at any time; transactional communications about an active application will continue.</p>
+              <h4>19. Electronic Signature and Records</h4>
+              <p>Borrower agrees that checking the acceptance box and typing its name below constitutes its electronic signature under the federal E-SIGN Act and the Florida Uniform Electronic Transaction Act, has the same legal effect as a handwritten signature, and binds Borrower to this Agreement. ATZI will record the date, time, version of this Agreement, and technical identifiers of the acceptance, and that record shall be conclusive evidence of acceptance absent manifest error.</p>
+              <h4>20. General Provisions</h4>
+              <p>(a) <b>Entire Agreement.</b> This Agreement, together with any Separate Agreement, is the entire agreement between the parties regarding its subject matter and supersedes any prior engagement terms accepted through this website. (b) <b>Amendments.</b> No amendment, extension, or waiver is effective unless in writing and signed by ATZI. (c) <b>Severability.</b> If any provision is held invalid or unenforceable, it shall be enforced to the maximum extent permitted and the remaining provisions shall remain in full force. (d) <b>Survival.</b> Sections 5 through 20 survive expiration or termination. (e) <b>No Waiver.</b> ATZI&rsquo;s delay or failure to enforce any right is not a waiver of it. (f) <b>Assignment.</b> Borrower may not assign this Agreement; ATZI may assign this Agreement or its right to receive the Advisory Fee. (g) <b>Joint and Several Liability.</b> Each person and entity included in the definition of Borrower is jointly and severally liable for all obligations under this Agreement. (h) <b>Notices.</b> Notices to ATZI shall be sent to ben.k@atziadvisory.com; notices to Borrower may be sent to the email address in the application. (i) <b>Construction.</b> This Agreement shall not be construed against either party as the drafter. (j) <b>Counterparts.</b> This Agreement may be executed electronically and in counterparts.</p>
+              <p style="margin-top:14px"><b>BY CHECKING THE BOX AND TYPING YOUR NAME BELOW, BORROWER ACKNOWLEDGES THAT IT HAS READ AND UNDERSTANDS THIS AGREEMENT, HAS HAD THE OPPORTUNITY TO CONSULT COUNSEL, AND AGREES TO BE LEGALLY BOUND BY IT.</b></p>
             </div>
     </div>
     <div class="ft">
-      <div class="consent" style="margin:0 0 14px"><input type="checkbox" id="cAgree"><label for="cAgree" style="font-weight:400;margin:0">I have read and agree to the engagement terms above, including the exclusivity and fee provisions.</label></div>
+      <div class="scrollnote" id="agScrollNote">Scroll to the end of the terms to enable acceptance.</div>
+      <div class="consent" style="margin:0 0 12px"><input type="checkbox" id="cAgree" disabled><label for="cAgree" style="font-weight:400;margin:0">I have read, understand, and agree to the Engagement Terms &amp; Conditions above, including the exclusivity, fee, termination and liquidated damages provisions, on behalf of myself and the Borrower entity, its principals and guarantors.</label></div>
+      <div class="sigrow"><input id="agName" placeholder="Full legal name (electronic signature)" autocomplete="name"><input id="agTitle" placeholder="Title / capacity (e.g., Managing Member)"></div>
       <div class="ftrow">
         <button type="button" class="btn" id="agAccept" disabled>Accept &amp; submit application</button>
         <button type="button" class="btn2" id="agCancel">Back to application</button>
@@ -362,29 +411,53 @@ function setBar(pct){ if(barFill) barFill.style.width=Math.max(0,Math.min(100,pc
 var TYPE={'f-borrower':'Application','f-lender':'Lender','f-partner':'Partner'};
 
 // --- engagement terms modal ---
+var AG_VERSION='2026-12-06';
 var agOvl=document.getElementById('agOvl'), agBox=document.getElementById('cAgree'),
-    agAccept=document.getElementById('agAccept'), agCancel=document.getElementById('agCancel');
-var agreedAt='', pendingForm=null;
-if(agBox) agBox.addEventListener('change',function(){agAccept.disabled=!agBox.checked});
+    agAccept=document.getElementById('agAccept'), agCancel=document.getElementById('agCancel'),
+    agBody=agOvl?agOvl.querySelector('.bd'):null, agName=document.getElementById('agName'),
+    agTitle=document.getElementById('agTitle'), agNote=document.getElementById('agScrollNote');
+var agreedAt='', agreement=null, pendingForm=null, agScrolled=false;
+function agSync(){
+  var ok=agScrolled&&agBox.checked&&agName.value.trim().split(/\s+/).length>=2;
+  agAccept.disabled=!ok;
+}
+function agCheckScroll(){
+  if(agBody&&agBody.scrollTop+agBody.clientHeight>=agBody.scrollHeight-16){
+    agScrolled=true; agBox.disabled=false; if(agNote) agNote.style.display='none'; agSync();
+  }
+}
+if(agBody) agBody.addEventListener('scroll',agCheckScroll);
+if(agBox) agBox.addEventListener('change',agSync);
+if(agName) agName.addEventListener('input',agSync);
 if(agCancel) agCancel.onclick=function(){agOvl.classList.remove('on');pendingForm=null};
 if(agOvl) agOvl.addEventListener('click',function(e){if(e.target===agOvl){agOvl.classList.remove('on');pendingForm=null}});
 if(agAccept) agAccept.onclick=function(){
-  if(!agBox.checked) return;
+  if(agAccept.disabled) return;
   agreedAt=new Date().toISOString();
+  agreement={version:AG_VERSION,acceptedAt:agreedAt,signerName:agName.value.trim(),
+             signerTitle:agTitle.value.trim(),userAgent:navigator.userAgent,
+             text:agOvl.querySelector('.agbox').innerText};
   agOvl.classList.remove('on');
   var f=pendingForm; pendingForm=null;
   if(f) send(f);
 };
+function agOpen(form){
+  pendingForm=form; agScrolled=false;
+  agBox.checked=false; agBox.disabled=true; agAccept.disabled=true;
+  if(agNote) agNote.style.display='';
+  var nm=form.querySelector('input[name="Name"]');
+  if(nm&&!agName.value) agName.value=nm.value;
+  agOvl.classList.add('on');
+  agBody.scrollTop=0;
+  setTimeout(agCheckScroll,50);
+}
 
 document.querySelectorAll('form.pane').forEach(function(form){
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!form.checkValidity()){form.reportValidity();return}
     if(form.id==='f-borrower'&&!agreedAt){
-      pendingForm=form;
-      if(agBox){agBox.checked=false;agAccept.disabled=true}
-      agOvl.classList.add('on');
-      agOvl.querySelector('.bd').scrollTop=0;
+      agOpen(form);
       return;
     }
     send(form);
@@ -404,7 +477,14 @@ function send(form){
       fields[k]=v;
     });
     Object.keys(multi).forEach(function(k){ fields[k]=multi[k].join(', ') });
-    if(form.id==='f-borrower'&&agreedAt){ fields['Agreement Accepted']='Accepted'; fields['Agreement Accepted At']=agreedAt; }
+    var agr=(form.id==='f-borrower')?agreement:null;
+    if(agr){
+      fields['Agreement Accepted']='Accepted';
+      fields['Agreement Accepted At']=agr.acceptedAt;
+      fields['Agreement Version']=agr.version;
+      fields['Signer Name']=agr.signerName;
+      if(agr.signerTitle) fields['Signer Title']=agr.signerTitle;
+    }
 
     btn.disabled=true;
     msg.className='msg';
@@ -413,10 +493,10 @@ function send(form){
 
     var job;
     if(!files.length){
-      job=post({action:'submit',formType:type,fields:fields});
+      job=post({action:'submit',formType:type,fields:fields,agreement:agr});
     }else{
       var folderId='', folderUrl='', names=[];
-      job=post({action:'start',formType:type,fields:fields}).then(function(res){
+      job=post({action:'start',formType:type,fields:fields,agreement:agr}).then(function(res){
         if(!res||!res.success) throw new Error('start failed');
         folderId=res.folderId; folderUrl=res.folderUrl;
         var chain=Promise.resolve();
@@ -435,7 +515,7 @@ function send(form){
         return chain;
       }).then(function(){
         btn.textContent='Finishing...';
-        return post({action:'finish',formType:type,fields:fields,folderId:folderId,folderUrl:folderUrl,fileNames:names});
+        return post({action:'finish',formType:type,fields:fields,folderId:folderId,folderUrl:folderUrl,fileNames:names,agreement:agr});
       });
     }
 
@@ -451,7 +531,7 @@ function send(form){
       msg.innerHTML='Thank you &#8212; your submission has been received'+
         (files.length?' along with '+files.length+' document'+(files.length>1?'s':''):'')+
         '. A confirmation email is on its way.'+link;
-      form.reset(); picked=[]; render(); agreedAt='';
+      form.reset(); picked=[]; render(); agreedAt=''; agreement=null;
       msg.scrollIntoView({behavior:'smooth',block:'center'});
     }).catch(function(err){
       msg.className='msg err';
