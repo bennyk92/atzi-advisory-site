@@ -19,11 +19,26 @@
 .gate .card{padding:34px}
 input[type=text]{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:1rem;text-align:center;letter-spacing:.12em;text-transform:uppercase}
 .btn.sm{padding:10px 18px;font-size:.88rem}
-.dealhead h1{color:#fff;font-size:1.5rem;margin-bottom:5px}
-.dealhead .meta{color:#9FB2CC;font-size:.88rem}
-.dealgrid{display:flex;gap:34px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
-.dealgrid div .l{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#8CA2C0}
-.dealgrid div .v{font-family:var(--serif);font-size:1.1rem;color:#fff;font-weight:600;margin-top:3px}
+.dealhead{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:24px 26px;margin:26px 0 18px}
+.dealhead h1{color:var(--navy);font-size:1.5rem;margin-bottom:5px}
+.dealhead .meta{color:var(--muted);font-size:.88rem}
+.dealgrid{display:flex;gap:34px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.dealgrid div .l{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dealgrid div .v{font-family:var(--serif);font-size:1.12rem;color:var(--navy);font-weight:700;margin-top:3px}
+.dealgrid div .v#pStage{color:var(--blue)}
+.cond{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.cond:last-child{border-bottom:none}
+.cond .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--navy)}
+.cond .body{flex:1;min-width:0}
+.cond .txt{font-size:.94rem;color:var(--ink);line-height:1.45}
+.cond .files{font-size:.78rem;color:var(--muted);margin-top:3px;word-break:break-word}
+.cond .act{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pill.open{background:#FFF4E0;color:#A86400}.pill.rev{background:#EAF1FE;color:var(--blue)}.pill.clr{background:#E6F6EE;color:#1B6B47}
+.cupl{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:var(--sans)}
+.cupl:hover{background:#F2F7FF}.cupl input{display:none}
+.condsum{font-size:.86rem;color:var(--muted);margin:-6px 0 8px}
+.condsum b{color:var(--navy)}
 .stp{display:flex;gap:15px;padding:11px 0}
 .dot{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--muted);margin-top:1px}
 .stp.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -127,6 +142,14 @@ body{background:var(--soft)}
       </div>
     </div>
 
+    <div class="card hide" id="condWrap">
+      <h2>Conditions to be met</h2>
+      <div class="sub">Items the lender needs before closing. Upload each one next to its condition, or reply to our conditions email with the documents attached.</div>
+      <div class="condsum" id="condSum"></div>
+      <div class="msg" id="condMsg"></div>
+      <div id="pCond"></div>
+    </div>
+
     <div class="card">
       <h2>Loan progress</h2>
       <div class="sub">Every file moves through these stages.</div>
@@ -198,8 +221,9 @@ function render(d){
   $('pName').textContent=d.name||'';
   $('pDate').textContent=d.received||'';
   $('pRef').textContent=token;
-  $('pAmt').textContent=d.loanAmount||'&#8212;';
-  $('pPurp').textContent=d.purpose||'&#8212;';
+  $('pAmt').textContent=money(d.loanAmount)||'\u2014';
+  $('pPurp').textContent=d.purpose||'\u2014';
+  renderConds(d.conditions||[]);
   $('pStage').textContent=d.stage||'Received';
   if(d.targetClose){$('pClose').textContent=d.targetClose;$('pCloseWrap').classList.remove('hide')}
   if(d.nextStep) $('pNext').textContent=d.nextStep;
@@ -230,6 +254,34 @@ function render(d){
       return '<div class="filerow"><span>'+n+'</span><span class="ok">Received</span></div>';
     }).join('');
   }
+}
+
+function money(v){var n=String(v==null?'':v).replace(/[^0-9.]/g,'');if(!n)return v||'';return '$'+Math.round(parseFloat(n)).toLocaleString('en-US')}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderConds(list){
+  var w=$('condWrap'); if(!list.length){w.classList.add('hide');return} w.classList.remove('hide');
+  var done=list.filter(function(c){return c.status==='Cleared'}).length, sub=list.filter(function(c){return c.status==='Submitted'}).length;
+  $('condSum').innerHTML='<b>'+done+' of '+list.length+'</b> cleared'+(sub?' &middot; '+sub+' received and under review':'');
+  $('pCond').innerHTML=list.map(function(c){
+    var pill=c.status==='Cleared'?'<span class="pill clr">Cleared</span>':c.status==='Submitted'?'<span class="pill rev">Received &middot; under review</span>':'<span class="pill open">Needed</span>';
+    var btn=c.status==='Cleared'?'':'<label class="cupl">'+(c.status==='Submitted'?'Add more':'Upload')+'<input type="file" multiple data-c="'+esc(c.id)+'"></label>';
+    return '<div class="cond"><div class="num">'+esc(c.n)+'</div><div class="body"><div class="txt">'+esc(c.text)+'</div>'+
+      (c.files?'<div class="files">Received: '+esc(c.files)+'</div>':'')+'</div><div class="act">'+pill+btn+'</div></div>';
+  }).join('');
+  $('pCond').querySelectorAll('input[data-c]').forEach(function(inp){inp.onchange=function(){upCond(inp.dataset.c,inp.files,inp)}});
+}
+function readB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(',')[1])};r.onerror=rej;r.readAsDataURL(f)})}
+function upCond(id,fs,inp){
+  var list=Array.prototype.slice.call(fs).filter(function(f){if(f.size>35*1024*1024){alert(f.name+' is over 35 MB. Please email it to us.');return false}return true});
+  if(!list.length)return; var lab=inp.parentNode, m=$('condMsg'); m.className='msg';
+  lab.style.pointerEvents='none'; var chain=Promise.resolve();
+  list.forEach(function(f,i){chain=chain.then(function(){lab.firstChild.textContent='Uploading '+(i+1)+'/'+list.length;
+    return readB64(f).then(function(b){return post({action:'portalUpload',token:token,conditionId:id,fileName:f.name,mimeType:f.type,data:b})})
+      .then(function(r){if(!r||!r.success)throw new Error('fail')})})});
+  chain.then(function(){m.className='msg ok';m.textContent=list.length+' file'+(list.length>1?'s':'')+' received. Your advisor has been notified.';
+    return post({action:'status',token:token}).then(function(d){if(d&&d.success)render(d)})})
+  .catch(function(){m.className='msg err';m.innerHTML='Upload failed. Please try again or email the files to <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a>.'})
+  .finally(function(){lab.style.pointerEvents=''});
 }
 
 // gate
