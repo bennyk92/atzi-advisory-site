@@ -166,4 +166,5 @@ footer a:hover{color:#fff}
 
 /* hidden admin entry: an invisible spot in the bottom-right corner of the footer */
 footer{position:relative}
-footer a[href="admin.html"]{position:absolute!important;right:0;bottom:0;width:28px;height:28px;margin:0!important;padding:0!important;font-size:0!important;line-height:0;color:transparent!important;background:transparent;cursor:default;display:block!important;overflow:hidden}
+footer a[href="admin.html"]{position:absolute!important;right:0;bottom:0;width:28px;height:28px;margin:0!important;padding:0!important;font-size:0!important;line-height:0;color:transparent!important;background:transparent;cursor:pointer;display:block!important;overflow:hidden}
+footer a[href="admin.html"]::after{content:"";position:absolute;right:9px;bottom:9px;width:6px;height:6px;border-radius:50%;background:#1F3150}
