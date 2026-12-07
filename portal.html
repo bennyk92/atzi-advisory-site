@@ -278,7 +278,8 @@ function upCond(id,fs,inp){
   list.forEach(function(f,i){chain=chain.then(function(){lab.firstChild.textContent='Uploading '+(i+1)+'/'+list.length;
     return readB64(f).then(function(b){return post({action:'portalUpload',token:token,conditionId:id,fileName:f.name,mimeType:f.type,data:b})})
       .then(function(r){if(!r||!r.success)throw new Error('fail')})})});
-  chain.then(function(){m.className='msg ok';m.textContent=list.length+' file'+(list.length>1?'s':'')+' received. Your advisor has been notified.';
+  chain.then(function(){m.className='msg ok';m.textContent=list.length+' file'+(list.length>1?'s':'')+' received. A receipt has been emailed to you and your advisor has been notified.';
+    post({action:'uploadReceipt',token:token,files:list.map(function(f){return f.name})}).catch(function(){});
     return post({action:'status',token:token}).then(function(d){if(d&&d.success)render(d)})})
   .catch(function(){m.className='msg err';m.innerHTML='Upload failed. Please try again or email the files to <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a>.'})
   .finally(function(){lab.style.pointerEvents=''});
@@ -333,7 +334,8 @@ upBtn.onclick=function(){
   });
   chain.then(function(){
     upMsg.className='msg ok';
-    upMsg.textContent=done+' document'+(done>1?'s':'')+' uploaded. Your advisor has been notified.';
+    upMsg.textContent=done+' document'+(done>1?'s':'')+' uploaded. A receipt has been emailed to you and your advisor has been notified.';
+    post({action:'uploadReceipt',token:token,files:list.map(function(f){return f.name})}).catch(function(){});
     queue=[]; renderQ();
     return post({action:'status',token:token}).then(function(d){if(d&&d.success)render(d)});
   }).catch(function(){
