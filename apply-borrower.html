@@ -111,6 +111,7 @@ textarea{resize:vertical;min-height:84px}
 .askok{color:#1B6B47;font-weight:600;font-size:.9rem}
 .waive{margin-top:18px;font-size:.86rem}.waive a{color:var(--blue);font-weight:600}
 .waivebox{display:flex;gap:10px;margin-top:10px;max-width:420px}.waivebox input{text-transform:uppercase;letter-spacing:.06em}
+.feedisc{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:13px 16px;font-size:.88rem;color:var(--ink);line-height:1.55;margin-top:16px}
 .hide{display:none!important}
 @media(max-width:860px){.c3,.c4,.su,.docs{grid-template-columns:1fr}.sig{grid-template-columns:1fr 1fr}.sig .who{grid-column:1/-1}.decl{grid-template-columns:1fr 110px 110px}}
 @media(max-width:640px){.c2{grid-template-columns:1fr}.sheet{padding:22px 18px}.gtab{grid-template-columns:1fr 1fr}.gtab .l{grid-column:1/-1;margin-top:6px}.gtab .sp{display:none}.decl{grid-template-columns:1fr}.decl.hd{display:none}.decl .o{justify-content:flex-start}}
@@ -151,14 +152,14 @@ textarea{resize:vertical;min-height:84px}
   <div class="wrap appwrap">
     <div class="eyebrow">Apply now</div>
     <h1>Borrower loan application</h1>
-    <p class="lead">Complete the application, upload your documents and sign once at the end. Your application is submitted for review once the $350 application fee is paid. We review every application personally and come back within one business day.</p>
+    <p class="lead">Complete the application, upload your documents and sign once at the end. Nothing is charged when you apply. We review every application personally and come back within one business day.</p>
   </div>
 </section>
 <section class="first" style="padding-top:34px">
 <div class="wrap appwrap">
   <div class="ask" id="ask">
     <div class="askhead"><div><div class="askt">Have questions before you apply?</div>
-      <div class="asks">Talk it through with us first, at no cost. Your application goes into review once the $350 application fee is paid.</div></div>
+      <div class="asks">Talk it through with us first, at no cost and with no commitment.</div></div>
       <button type="button" class="btn ghost" id="askBtn">Request more info</button></div>
     <form id="f-ask" class="hide" novalidate>
       <div class="row c2" style="margin-top:16px"><div class="f"><label>Name <span class="req">*</span></label><input data-q="Name" required autocomplete="name"></div>
@@ -175,8 +176,8 @@ textarea{resize:vertical;min-height:84px}
 
   <div class="steps3">
     <div class="s on" id="st1"><b>1</b>Application &amp; signature</div>
-    <div class="s" id="st2"><b>2</b>Pay fee to submit</div>
-    <div class="s" id="st3"><b>3</b>Submitted</div>
+    <div class="s hide" id="st2"><b>2</b>Pay fee to submit</div>
+    <div class="s" id="st3"><b>2</b>Submitted</div>
   </div>
   <div class="msg" id="msg"></div>
 
@@ -291,7 +292,7 @@ textarea{resize:vertical;min-height:84px}
 <p><b>1. Definitions.</b> “<b>Financing</b>”: any business-purpose loan, debt, mezzanine, preferred equity, bridge, construction, refinance or other credit facility for the property or transaction in this application (the “<b>Property</b>”), including any increase, restructuring or substitute. “<b>Closing</b>”: the earlier of funding, recording or signing definitive loan documents. “<b>Engagement Period</b>”: 90 days from the Effective Date, extendable at any time on the same terms by ATZI’s prior written notice, and extended while any term sheet, letter of interest or commitment obtained through ATZI is outstanding or under negotiation. “<b>Tail Period</b>”: the 180 days after the Engagement Period ends.</p>
 <p><b>2. Engagement; No Commitment.</b> Borrower engages ATZI exclusively for the Engagement Period to source, structure, negotiate and place Financing, presented to Capital Sources confidentially. ATZI is an advisor, not a lender; it makes no loans or commitments and does not guarantee any loan, terms or timeline. All Financing is subject to Capital Source approval, underwriting and documentation in its sole discretion.</p>
 <p><b>3. Business Purpose.</b> All Financing is solely for business, commercial or investment purposes and is not secured by a one-to-four family residence occupied or intended to be occupied by Borrower or any guarantor as a primary residence.</p>
-<p><b>4. Fees.</b> (a) <b>Advisory Fee.</b> Borrower shall pay ATZI the advisory fee set out in a separate fee agreement, engagement letter or term sheet issued by ATZI (the “<b>Fee Agreement</b>” and the “<b>Advisory Fee</b>”). The Advisory Fee is earned in full at Closing and is not reduced by any fee or compensation of any Capital Source or other party. The Fee Agreement is incorporated into and controls this Agreement as to fee amount; otherwise the two are read together and any protection for ATZI in either applies. (b) <b>Application and Processing Fees.</b> Borrower shall pay ATZI a non-refundable $350 application fee on submission unless ATZI waives it in writing; if a Financing closes, it is credited against the Advisory Fee. Borrower shall also pay ATZI a $750 processing fee at Closing, added to the closing statement. (c) ATZI may receive compensation from a Capital Source, disclosed in writing where required by law, which does not reduce Borrower’s fees. (d) Except under Sections 6 and 8, no Advisory Fee is due if no Financing closes.</p>
+<p><b>4. Fees.</b> (a) <b>Advisory Fee.</b> Borrower shall pay ATZI the advisory fee set out in a separate fee agreement, engagement letter or term sheet issued by ATZI (the “<b>Fee Agreement</b>” and the “<b>Advisory Fee</b>”). The Advisory Fee is earned in full at Closing and is not reduced by any fee or compensation of any Capital Source or other party. The Fee Agreement is incorporated into and controls this Agreement as to fee amount; otherwise the two are read together and any protection for ATZI in either applies. (b) <b>Application and Processing Fees.</b> Borrower shall also pay ATZI an application fee of $350 and a processing fee of $750 (together, $1,100), payable at Closing and added to the closing statement, in addition to the Advisory Fee. No fee is charged when this application is submitted. (c) ATZI may receive compensation from a Capital Source, disclosed in writing where required by law, which does not reduce Borrower’s fees. (d) Except under Sections 6 and 8, no Advisory Fee is due if no Financing closes.</p>
 <p><b>5. Payment.</b> All fees owed to ATZI (“<b>ATZI Fees</b>”) are paid at Closing through the settlement statement or by Borrower wire to ATZI, no later than 24 hours after Closing. If any Capital Source, title company, closing agent or settlement statement limits or excludes any ATZI Fee, Borrower shall pay the difference directly by wire within the same 24 hours. Borrower irrevocably directs any title, escrow, closing or settlement agent to include and disburse ATZI Fees at Closing and will sign any instruction letter ATZI reasonably requests. Late amounts bear interest at the lesser of 1.5% per month or the maximum lawful rate, plus collection costs and reasonable attorneys’ fees.</p>
 <p><b>6. Exclusivity; Non-Circumvention.</b> During the Engagement Period, without ATZI’s prior written consent, Borrower shall not directly or indirectly contact, submit the Property to, negotiate with or accept terms from any Capital Source, or use any other advisor, broker or intermediary, and shall refer to ATZI any Financing inquiry or offer it receives. Borrower may speak with its own attorneys, accountants, tax advisors and equity partners, and with its existing lender only for payoff, servicing or extension. Capital Sources introduced by ATZI are introduced in confidence, and Borrower shall not deal with them or their affiliates directly or through a third party. All Capital Sources introduced, identified or contacted by ATZI remain ATZI’s property and relationships. If Borrower breaches this Section; closes Financing for the Property during the Engagement Period or Tail Period with any such Capital Source, or through any lender, advisor or broker Borrower contacted during the Engagement Period; or, within 12 months after the date of any closing, closes any Financing for the Property or any other property with any such Capital Source, the Advisory Fee is earned and payable as if ATZI had arranged it.</p>
 <p><b>7. Confidentiality.</b> The identities of ATZI-introduced Capital Sources and all term sheets, quotes and terms provided through ATZI are confidential and proprietary to ATZI and may not be disclosed or used to obtain competing terms, except as required by law or with ATZI’s written consent.</p>
@@ -329,9 +330,10 @@ textarea{resize:vertical;min-height:84px}
     <div></div>
     <div class="f"><label>Date</label><input class="today" readonly></div>
   </div>
-  <label class="agree"><input type="checkbox" id="agree" disabled> <span>I have read and agree to all of Section VII, and I intend my typed name above to be my electronic signature on behalf of the Borrower and, for guarantors, individually.</span></label>
+  <label class="agree"><input type="checkbox" id="agree" disabled> <span>I have read and agree to all of Section VII, including the fees payable at closing, and I intend my typed name above to be my electronic signature on behalf of the Borrower and, for guarantors, individually.</span></label>
+  <div class="feedisc"><b>Fee disclosure.</b> Nothing is charged today. At closing, a <b>$350 application fee</b> and a <b>$750 processing fee</b> (<b>$1,100</b> total) are added to the closing statement, in addition to the advisory fee set in your fee agreement (Section VII, 4(b)).</div>
   <div class="actions">
-    <button type="submit" class="btn lg" id="submitApp">Sign &amp; continue to application fee</button>
+    <button type="submit" class="btn lg" id="submitApp">Sign &amp; submit application</button>
     <div class="prog" id="prog"><i></i></div>
   </div>
  </div>
@@ -375,6 +377,7 @@ textarea{resize:vertical;min-height:84px}
 </section>
 <script>
 var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
+var COLLECT_FEE_UPFRONT = false;   // true = $350 is paid online before the application is submitted (PayPal step)
 var TERMS_VERSION = '2026-12-06b';
 var MAX_FILE = 35*1024*1024, picked = [], TOKEN = '', PORTAL = '';
 function $(id){return document.getElementById(id)}
@@ -491,21 +494,27 @@ $('f-borrower').addEventListener('submit',function(e){
   btn.disabled=true; btn.textContent=files.length?'Uploading 1 of '+files.length+'...':'Submitting...';
   if(files.length){$('prog').classList.add('on');setBar(3)}
   var job;
-  if(!files.length){ job=post({action:'submit',formType:'Application',holdForPayment:true,fields:F,agreement:A}); }
+  if(!files.length){ job=post({action:'submit',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,agreement:A}); }
   else{
     var folderId='',folderUrl='',names=[];
-    job=post({action:'start',formType:'Application',holdForPayment:true,fields:F,agreement:A}).then(function(r){
+    job=post({action:'start',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,agreement:A}).then(function(r){
       if(!r||!r.success) throw new Error('start failed'); folderId=r.folderId; folderUrl=r.folderUrl;
       var chain=Promise.resolve();
       files.forEach(function(f,i){chain=chain.then(function(){btn.textContent='Uploading '+(i+1)+' of '+files.length+'...';
         return readFile(f).then(function(b){return post({action:'file',folderId:folderId,fileName:f.name,mimeType:f.type,data:b})})
           .then(function(x){if(!x||!x.success)throw new Error('upload failed: '+f.name);names.push(f.name);setBar(5+((i+1)/files.length)*88)})})});
       return chain;
-    }).then(function(){btn.textContent='Finishing...';return post({action:'finish',formType:'Application',holdForPayment:true,fields:F,folderId:folderId,folderUrl:folderUrl,fileNames:names,agreement:A})});
+    }).then(function(){btn.textContent='Finishing...';return post({action:'finish',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,folderId:folderId,folderUrl:folderUrl,fileNames:names,agreement:A})});
   }
   job.then(function(r){
     if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
     TOKEN=r.token||''; PORTAL=r.portal||('portal.html?id='+TOKEN); setBar(100);
+    if(!COLLECT_FEE_UPFRONT){
+      if(typeof gtag==='function'){gtag('event','generate_lead',{form_type:'Application',documents:files.length});gtag('event','borrower_application')}
+      $('doneTitle').textContent='Your application has been submitted';
+      $('doneText').innerHTML='Thank you. Your application has been received and is in review. A confirmation with your signed terms has been emailed to you (reference <b>'+TOKEN+'</b>).';
+      $('portalLink').href=PORTAL; $('ask').classList.add('hide'); step(3); $('msg').className='msg'; return;
+    }
     if(typeof gtag==='function'){gtag('event','application_saved',{documents:files.length})}
     $('payBorrower').value=v('Borrower Name'); $('payAmount').value=v('Loan Amount Requested'); $('payProperty').value=F['Property Address'];
     var em=document.querySelector('[data-c="Email"]'); if(em&&!em.value) em.value=v('G1 Email');
@@ -619,7 +628,7 @@ function loadApplePayJs(){
 }
 
 /* resume at the payment step from a link: apply-borrower.html?pay=TOKEN */
-(function(){var m=location.search.match(/[?&]pay=([A-Za-z0-9]+)/);if(!m)return;TOKEN=m[1];PORTAL='portal.html?id='+TOKEN;step(2);
+(function(){var m=location.search.match(/[?&]pay=([A-Za-z0-9]+)/);if(!m||!COLLECT_FEE_UPFRONT)return;TOKEN=m[1];PORTAL='portal.html?id='+TOKEN;step(2);
   $('ask').classList.add('hide');
   post({action:'status',token:TOKEN}).then(function(r){
     if(!r||!r.success){show($('msg'),'err','We could not find this application. Please complete the application again, or call (347) 307-4023.');return}

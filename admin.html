@@ -115,7 +115,7 @@ a.folder{font-size:.82rem;color:var(--blue)}
       <option value="dead">Not proceeding</option>
     </select>
     <button class="btn" id="refresh">Refresh</button>
-    <button class="btn" id="waiver" style="background:#fff;color:var(--blue);border:1.5px solid var(--blue)">Fee waiver code</button>
+
   </div>
   <div id="list"></div>
 </div>
@@ -168,7 +168,7 @@ $('out').onclick=function(){
   $('app').classList.add('hide'); $('out').classList.add('hide'); $('gate').classList.remove('hide'); $('pass').value='';
 };
 $('refresh').onclick=function(){load()};
-$('waiver').onclick=makeWaiver;
+
 $('q').oninput=render; $('filter').onchange=render;
 
 /* ---- load ---- */
@@ -249,11 +249,10 @@ function card(d){
           condBlock(d)+
         '</div>'+
         '<div>'+
-          '<div class="lbl">Application fee ($350)</div>'+
-          '<div class="info" style="margin:0 0 8px">'+(d.applicationFee||'Not yet authorized')+'</div>'+
+          (d.applicationFee?'<div class="lbl">Application fee (earlier deals)</div><div class="info" style="margin:0 0 8px">'+d.applicationFee+'</div>':'')+
           (/^Authorized/.test(d.applicationFee||'')?'<div class="row"><button class="sbtn" data-a="feeCharged" data-t="'+d.token+'">Mark fee charged</button></div>'+
             '<div class="info">After you charge the card: deletes the stored card details and emails the borrower a receipt.</div>':'')+
-          '<div class="lbl" style="margin-top:18px">Retainer &amp; fee agreement</div>'+
+          '<div class="lbl">Retainer &amp; fee agreement</div>'+
           '<div class="info" style="margin:0 0 8px">'+(d.feeAgreement||'Not sent')+(d.feePct?' &middot; fee '+d.feePct+'%':'')+'</div>'+
           '<div class="row"><input id="fp-'+d.token+'" placeholder="Fee %" value="'+(d.feePct||'')+'" style="width:90px">'+
           '<button class="sbtn" data-a="feeLink" data-t="'+d.token+'">Send fee agreement</button>'+
@@ -262,7 +261,7 @@ function card(d){
           '<div class="row"><input id="amt-'+d.token+'" placeholder="Loan amount at close" style="flex:1;min-width:150px">'+
           '<input id="cfp-'+d.token+'" placeholder="Fee %" value="'+(d.feePct||'')+'" style="width:80px">'+
           '<button class="sbtn win" data-a="won" data-t="'+d.token+'">Mark closed won</button></div>'+
-          '<div class="info">Fee earned = amount at close &times; fee %, less the $350 application fee credit if it was paid.</div>'+
+          '<div class="info">Fee earned = amount at close &times; fee %. The $350 application and $750 processing fees ($1,100) go on the closing statement.</div>'+
           '<div class="lbl" style="margin-top:18px">Deal did not proceed</div><div class="row">'+killBtns+'</div>'+
           '<div class="fld"><textarea id="r-'+d.token+'" placeholder="Reason or note (optional)"></textarea></div>'+
           (dead?'<div class="row" style="margin-top:10px"><button class="sbtn" data-a="reopen" data-t="'+d.token+'">Reopen deal</button></div>':'')+
