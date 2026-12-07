@@ -11,6 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
+.ptitle{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.psec{background:var(--navy);color:#fff;border-left:4px solid var(--blue);border-radius:6px;padding:8px 13px;font-weight:600;font-size:.9rem;margin:22px 0 14px}
+.psec .opt{font-weight:400;color:#B9C6DA;font-size:.8rem;margin-left:6px}
+.pterms{border:1px solid var(--line);border-radius:10px;background:#FAFCFF;padding:16px 20px;max-height:340px;overflow-y:auto;font-size:.82rem;line-height:1.6;color:var(--body)}
+.pterms p{margin-bottom:9px;text-align:justify}.pterms b{color:var(--ink)}
+.pscroll{font-size:.8rem;color:#B7791F;font-weight:600;margin:8px 0 0}
+.pcert{font-weight:600;color:var(--ink);font-size:.88rem;margin-bottom:12px}
+.sigtyped{font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-size:1.2rem!important;color:var(--navy)!important}
+.invalid{border-color:#D9534F!important;background:#FFF7F6!important}
+
 form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:16px}.field.full{grid-column:1/-1}
@@ -117,37 +127,48 @@ textarea{resize:vertical;min-height:96px}
 <div class="side">
   <div class="card"><h3>The arrangement</h3><ul>
     <li>You refer a client who needs debt</li>
-    <li>You earn 20% of our advisory fee on every close</li>
-    <li>Your client relationship stays yours</li>
+    <li>You earn 20% of our advisory fee on every closed referral</li>
+    <li>We handle the financing directly with your client</li>
     <li>Fast, candid feedback on feasibility</li></ul></div>
   <div class="card dark"><h3>We never solicit your clients</h3><p>We handle the debt and nothing else. No listings, no cross-selling, no approaching your client for anything beyond the financing you referred.</p></div>
   <div class="card"><h3>Have a live deal?</h3><p style="margin-bottom:0">Email the details to <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a> or call <a href="tel:+13473074023">(347) 307-4023</a>.</p></div>
 </div>
       <div>
         <div class="msg" id="msg"></div>
-<form id="f-partner" class="pane" data-pane="partner" novalidate>
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-          <input type="hidden" name="subject" value="New Referral Partner Inquiry &#8212; ATZI Advisory">
-          <input type="hidden" name="from_name" value="ATZI Advisory Website">
-          <input type="checkbox" name="botcheck" style="display:none">
+<form id="f-partner" novalidate>
+          <div class="ptitle">Referral Partner Application &amp; Agreement</div>
+          <div class="psec">I. Referral Partner Information</div>
           <div class="fgrid">
-            <div class="field"><label>Full name <span class="req">*</span></label><input name="Name" required></div>
-            <div class="field"><label>Company</label><input name="Company"></div>
-            <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="Email" required></div>
-            <div class="field"><label>Phone</label><input type="tel" name="Phone"></div>
-            <div class="field"><label>Your role <span class="req">*</span></label>
-              <select name="Role" required>
-                <option value="">Select&#8230;</option>
-                <option>Commercial sales broker</option><option>Residential agent</option><option>Attorney</option>
-                <option>CPA / accountant</option><option>Title / escrow</option><option>General contractor</option>
-                <option>1031 intermediary</option><option>Wealth advisor</option><option>Other</option>
-              </select></div>
-            <div class="field"><label>Market / geography</label><input name="Market"></div>
-            <div class="field full"><label>Tell us about your client base</label><textarea name="Client Base" placeholder="Types of clients you work with, typical deal sizes, and how often financing comes up."></textarea></div>
+            <div class="field"><label>Full name <span class="req">*</span></label><input type="text" data-p="Name" required></div><div class="field"><label>Company</label><input type="text" data-p="Company"></div>
+            <div class="field"><label>Your role <span class="req">*</span></label><select data-p="Role" required><option value="">Select&hellip;</option><option>Commercial sales broker</option><option>Residential agent</option><option>Mortgage broker</option><option>Attorney</option><option>CPA / accountant</option><option>Title / escrow</option><option>General contractor</option><option>1031 intermediary</option><option>Wealth advisor</option><option>Investor / developer</option><option>Other</option></select></div><div class="field"><label>License type and number (if any)</label><input type="text" data-p="License"></div>
+            <div class="field"><label>Email <span class="req">*</span></label><input type="email" data-p="Email" required></div><div class="field"><label>Phone <span class="req">*</span></label><input type="tel" data-p="Phone" required></div>
+            <div class="field full"><label>Business address</label><input type="text" data-p="Business Address"></div>
+            <div class="field"><label>City</label><input type="text" data-p="City"></div><div class="field"><label>State / Zip</label><input type="text" data-p="State Zip"></div>
+            <div class="field full"><label>Market / geography</label><input type="text" data-p="Market"></div>
+            <div class="field full"><label>Tell us about your client base</label><textarea data-p="Client Base" placeholder="Types of clients you work with, typical deal sizes, and how often financing comes up."></textarea></div>
           </div>
-          <div class="consent"><input type="checkbox" required id="c3"><label for="c3" style="font-weight:400;margin:0">I am interested in discussing a referral relationship with ATZI Advisory.</label></div>
-          <button type="submit" class="btn lg">Become a Partner</button>
-          <p class="formnote">Your client relationships remain yours. We never solicit a referral partner's listings or clients.</p>
+          <div class="psec">II. Referred Borrower <span class="opt">optional: you can also register referrals later in writing</span></div>
+          <div class="fgrid">
+            <div class="field"><label>Borrower / entity name</label><input type="text" data-p="Borrower Entity"></div><div class="field"><label>Contact name</label><input type="text" data-p="Borrower Contact"></div>
+            <div class="field"><label>Borrower email</label><input type="email" data-p="Borrower Email"></div><div class="field"><label>Borrower phone</label><input type="tel" data-p="Borrower Phone"></div>
+            <div class="field full"><label>Property address</label><input type="text" data-p="Property Address"></div>
+            <div class="field"><label>Loan amount</label><input type="text" data-p="Loan Amount" data-money placeholder="$"></div><div class="field"><label>Loan type</label><select data-p="Loan Type"><option value="">Select&hellip;</option><option>Purchase</option><option>Refinance - Cash Out</option><option>Refinance - Rate and Term</option><option>Construction</option><option>Bridge</option><option>Not sure yet</option></select></div>
+            <div class="field full"><label>Notes</label><textarea data-p="Referral Notes"></textarea></div>
+          </div>
+          <div class="psec">III. Referral Terms</div>
+          <div class="pterms" id="pterms"><p>This Referral Partner Application &amp; Agreement (the &ldquo;Agreement&rdquo;) is between <b>ATZI Capital Group LLC d/b/a ATZI Advisory</b> (&ldquo;ATZI&rdquo;) and the referring party signing below (&ldquo;Partner&rdquo;). It governs every borrower Partner refers to ATZI.</p><p><b>1. Referral Fee.</b> ATZI will pay Partner twenty percent (20%) of the Advisory Fee ATZI actually receives in cleared funds on a closed financing for a Referred Borrower (the &ldquo;Referral Fee&rdquo;). The Referral Fee is calculated only on the Advisory Fee, excluding application, processing and other fees, lender or third-party compensation and reimbursements, and is Partner&rsquo;s sole compensation from ATZI. It is paid within ten (10) business days after ATZI receives its Advisory Fee, or through the settlement statement where the lender and closing agent allow. No Referral Fee is earned if a financing does not close or ATZI is not paid.</p><p><b>2. Registration.</b> A &ldquo;Referred Borrower&rdquo; is a borrower and property Partner introduces to ATZI in writing before ATZI has had any contact with either, and that ATZI accepts in writing. Protection lasts twelve (12) months from acceptance for the property registered. ATZI&rsquo;s records control as to who introduced a borrower first.</p><p><b>3. Borrower Requirements.</b> A Referral Fee is earned only if the Referred Borrower submits ATZI&rsquo;s Borrower Loan Application through ATZI and signs ATZI&rsquo;s Exclusive Advisory Retainer &amp; Fee Agreement. Partner shall direct the borrower to do both and shall not submit the borrower&rsquo;s financing request to any lender or other advisor.</p><p><b>4. ATZI&rsquo;s Fees Are Owed in Full.</b> ATZI&rsquo;s Advisory Fee and all other fees owed under the borrower&rsquo;s agreements with ATZI are owed in full in every circumstance, regardless of any agreement, understanding or dispute between Partner and the borrower or anyone else, and are never reduced, offset, shared or delayed because of any fee claimed by Partner. Partner shall not negotiate, promise or represent ATZI&rsquo;s fees, terms or any financing outcome to a borrower.</p><p><b>5. Outside Agreements; Hold Harmless.</b> Any agreement or compensation between Partner and a borrower or any third party (an &ldquo;Outside Agreement&rdquo;) is solely between them. ATZI is not a party to, and has no obligation to collect, pay, guarantee or enforce, any Outside Agreement. To be paid under an Outside Agreement at closing, Partner shall send its own invoice directly to the title or closing agent for the settlement statement, subject to the lender&rsquo;s approval, and ATZI is not responsible if it is not included or paid. Partner shall indemnify, defend and hold harmless ATZI Capital Group LLC and its members, managers, employees and agents from all claims, demands, fees, losses and costs, including attorneys&rsquo; fees, arising from any Outside Agreement, any compensation claimed by Partner other than the Referral Fee, or Partner&rsquo;s acts or omissions.</p><p><b>6. Borrower Communication.</b> From acceptance of a referral until closing, ATZI shall maintain full, direct and complete communication with the borrower and its principals, and Partner shall ensure ATZI has it. ATZI alone communicates with lenders and capital sources. Partner shall not interfere with, limit or redirect that communication; ATZI will keep Partner informed of the status as ATZI considers appropriate.</p><p><b>7. Capital Sources; Non-Circumvention.</b> All lenders and capital sources introduced or contacted by ATZI remain ATZI&rsquo;s relationships. Partner shall not contact them about a Referred Borrower, or otherwise circumvent ATZI, directly or indirectly, for twelve (12) months after ATZI&rsquo;s last involvement. If Partner does, Partner forfeits any Referral Fee and owes ATZI the Advisory Fee ATZI would have earned.</p><p><b>8. Independent Contractor; Compliance.</b> Partner is an independent contractor, not an employee, agent or partner of ATZI, and cannot bind ATZI. Partner is responsible for its own licenses, taxes and legal compliance and shall provide a completed IRS Form W-9 before payment. ATZI pays a Referral Fee only where lawful. Referrals are limited to business-purpose and commercial financing.</p><p><b>9. General.</b> Florida law governs, with exclusive venue in the state or federal courts in Miami-Dade County, Florida, and the prevailing party recovers reasonable attorneys&rsquo; fees. This is the entire agreement on its subject, may be changed only in a writing signed by ATZI, is not assignable by Partner, and may be signed electronically and in counterparts. Either party may end it on written notice; Referral Fees on referrals accepted before then, and Sections 4, 5, 7 and 9, survive.</p></div>
+          <div class="pscroll" id="pscroll">Scroll to the end of the terms to enable signing.</div>
+          <div class="psec">IV. Signature</div>
+          <p class="pcert">By signing below, Partner agrees to this Agreement and confirms the information above is true and complete.</p>
+          <div class="fgrid">
+            <div class="field"><label>Signature (type full name) <span class="req">*</span></label><input class="sigtyped" data-s="Signature" required></div>
+            <div class="field"><label>Printed name <span class="req">*</span></label><input data-s="Printed Name" required></div>
+            <div class="field"><label>Title <span class="req">*</span></label><input data-s="Title" required></div>
+            <div class="field"><label>Date</label><input class="today" readonly></div>
+          </div>
+          <div class="consent"><input type="checkbox" id="pAgree" disabled><label for="pAgree" style="font-weight:400;margin:0">I have read and agree to the Referral Partner Agreement, including the 20% Referral Fee on ATZI&rsquo;s Advisory Fee only, the hold harmless in Section 5, and ATZI&rsquo;s full communication with the borrower until closing. I intend my typed name to be my electronic signature.</label></div>
+          <button type="submit" class="btn lg" id="pSubmit">Sign &amp; become a partner</button>
+          <p class="formnote">A signed copy is emailed to you. Referred borrowers apply and sign directly with ATZI Advisory.</p>
         </form>
       </div>
     </div>
@@ -356,6 +377,48 @@ function send(form){
     });
 }
 
+</script>
+<script id="partner-js">
+(function(){
+var URL_ = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
+var VERSION = 'referral-2026-12-07';
+function $(i){return document.getElementById(i)}
+function post(b){return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+var form=$('f-partner'), msg=$('msg'); if(!form) return;
+var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+form.querySelectorAll('.today').forEach(function(i){i.value=today});
+form.querySelectorAll('input[data-money]').forEach(function(el){el.setAttribute('inputmode','numeric');
+  el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d?'$'+parseInt(d,10).toLocaleString('en-US'):''})});
+var terms=$('pterms'), agree=$('pAgree');
+function chk(){if(terms.scrollTop+terms.clientHeight>=terms.scrollHeight-12){agree.disabled=false;$('pscroll').style.display='none'}}
+terms.addEventListener('scroll',chk); setTimeout(chk,300);
+function show(t,h){msg.className='msg '+t;msg.innerHTML=h;msg.scrollIntoView({behavior:'smooth',block:'center'})}
+form.addEventListener('submit',function(e){
+  e.preventDefault(); e.stopImmediatePropagation();
+  var bad=[]; form.querySelectorAll('.invalid').forEach(function(x){x.classList.remove('invalid')});
+  form.querySelectorAll('[required]').forEach(function(x){if(!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value))){x.classList.add('invalid');bad.push(x)}});
+  if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});show('err','Please complete the highlighted fields.');return}
+  if(agree.disabled){terms.scrollIntoView({behavior:'smooth',block:'center'});show('err','Please read the terms to the end before signing.');return}
+  if(!agree.checked){show('err','Please check the box to confirm your electronic signature.');return}
+  var F={}; form.querySelectorAll('[data-p]').forEach(function(x){if(x.value.trim())F[x.dataset.p]=x.value.trim()});
+  var S={}; form.querySelectorAll('[data-s]').forEach(function(x){S[x.dataset.s]=x.value.trim()});
+  var now=new Date().toISOString();
+  F['Agreement Accepted']='Accepted'; F['Agreement Accepted At']=now; F['Agreement Version']=VERSION;
+  F['Signer Name']=S['Printed Name']; F['Signer Title']=S['Title'];
+  var text='REFERRAL PARTNER APPLICATION & AGREEMENT\n\n'+terms.innerText+'\n\n'+form.querySelector('.pcert').innerText+
+    '\n\nPARTNER: /s/ '+S['Signature']+'  |  Name: '+S['Printed Name']+'  |  Title: '+S['Title']+(F['Company']?'  |  Company: '+F['Company']:'')+'  |  Date: '+today+
+    '\nATZI CAPITAL GROUP LLC d/b/a ATZI ADVISORY: /s/ Benny Katz, Authorized Signatory  |  Date: '+today;
+  var btn=$('pSubmit'),lbl=btn.textContent; btn.disabled=true; btn.textContent='Signing...';
+  post({action:'submit',formType:'Partner',fields:F,agreement:{version:VERSION,acceptedAt:now,signerName:S['Printed Name'],signerTitle:S['Title'],userAgent:navigator.userAgent,text:text}})
+  .then(function(r){ if(!r||!r.success) throw 0;
+    if(typeof gtag==='function'){gtag('event','generate_lead',{form_type:'Partner'});gtag('event','partner_inquiry')}
+    form.innerHTML='<div style="text-align:center;padding:30px 10px"><div style="width:60px;height:60px;border-radius:50%;background:var(--ok);color:#fff;font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">&#10003;</div>'+
+      '<h3 style="margin-bottom:8px">Welcome aboard</h3><p>Your Referral Partner Agreement is signed and a copy has been emailed to you. Send your first referral to <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a>, and have your client apply at <a href="apply-borrower.html">atziadvisory.com/apply-borrower.html</a>.</p></div>';
+    msg.className='msg';
+  }).catch(function(){show('err','Something went wrong. Please try again or email <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a>.')})
+  .finally(function(){btn.disabled=false;btn.textContent=lbl});
+}, true);
+})();
 </script>
 <footer>
   <div class="wrap">
