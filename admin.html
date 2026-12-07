@@ -115,6 +115,7 @@ a.folder{font-size:.82rem;color:var(--blue)}
       <option value="dead">Not proceeding</option>
     </select>
     <button class="btn" id="refresh">Refresh</button>
+    <button class="btn" id="waiver" style="background:#fff;color:var(--blue);border:1.5px solid var(--blue)">Fee waiver code</button>
   </div>
   <div id="list"></div>
 </div>
@@ -124,6 +125,15 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5C
 var pass='', DEALS=[], STAGES=[], OUTCOMES=[];
 
 function $(i){return document.getElementById(i)}
+function makeWaiver(){
+  var who=prompt('Who is this waiver code for? (client name, for your records)');
+  if(who===null)return;
+  post({action:'adminWaiver',note:who}).then(function(r){
+    if(!r||!r.success){alert((r&&r.error)||'Could not create a code');return}
+    try{navigator.clipboard.writeText(r.code)}catch(x){}
+    var m=$('msg');m.className='msg ok';m.innerHTML='Waiver code for '+(who||'client')+': <b style="font-size:1.1em;letter-spacing:.05em">'+r.code+'</b> (copied). It works once, on the payment step of the application.';
+  });
+}
 function post(b){
   b.passcode=pass;
   return fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)})
@@ -158,6 +168,7 @@ $('out').onclick=function(){
   $('app').classList.add('hide'); $('out').classList.add('hide'); $('gate').classList.remove('hide'); $('pass').value='';
 };
 $('refresh').onclick=function(){load()};
+$('waiver').onclick=makeWaiver;
 $('q').oninput=render; $('filter').onchange=render;
 
 /* ---- load ---- */
@@ -251,7 +262,7 @@ function card(d){
           '<div class="row"><input id="amt-'+d.token+'" placeholder="Loan amount at close" style="flex:1;min-width:150px">'+
           '<input id="cfp-'+d.token+'" placeholder="Fee %" value="'+(d.feePct||'')+'" style="width:80px">'+
           '<button class="sbtn win" data-a="won" data-t="'+d.token+'">Mark closed won</button></div>'+
-          '<div class="info">Fee earned = amount at close &times; the fee % from the signed fee agreement.</div>'+
+          '<div class="info">Fee earned = amount at close &times; fee %, less the $350 application fee credit if it was paid.</div>'+
           '<div class="lbl" style="margin-top:18px">Deal did not proceed</div><div class="row">'+killBtns+'</div>'+
           '<div class="fld"><textarea id="r-'+d.token+'" placeholder="Reason or note (optional)"></textarea></div>'+
           (dead?'<div class="row" style="margin-top:10px"><button class="sbtn" data-a="reopen" data-t="'+d.token+'">Reopen deal</button></div>':'')+
@@ -280,9 +291,10 @@ function condBlock(d){
   var rows=cs.map(function(c){
     var btns=['Cleared','Waived','Open'].filter(function(s){return s!==c.status}).map(function(s){
       return '<button class="sbtn" style="padding:4px 9px;font-size:.74rem" data-a="cond" data-v="'+s+'" data-id="'+esc(c.id)+'" data-t="'+d.token+'">'+(s==='Cleared'?'Clear':s==='Waived'?'Waive':'Reopen')+'</button>'}).join('');
+    if(c.files&&c.status!=='Cleared'&&c.status!=='Waived') btns='<button class="sbtn" style="padding:4px 9px;font-size:.74rem;margin-bottom:4px" data-a="condFwd" data-id="'+esc(c.id)+'" data-t="'+d.token+'">'+(c.forwarded?'Forward again':'Forward to lender')+'</button><br>'+btns;
     return '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #E3E9F2">'+
       '<b style="min-width:22px;color:#0C1A2E">'+esc(c.n)+'.</b><div style="flex:1;font-size:.86rem">'+esc(c.text)+
-      '<div style="font-size:.74rem;color:#8A9AB2">'+esc(c.source||'')+(c.files?' &middot; files: '+esc(c.files):'')+'</div></div>'+
+      '<div style="font-size:.74rem;color:#8A9AB2">'+esc(c.source||'')+(c.files?' &middot; files: '+esc(c.files):'')+(c.forwarded?' &middot; <b style="color:#1B6B47">sent to lender '+esc(c.forwarded)+'</b>':'')+'</div></div>'+
       '<div style="text-align:right;min-width:130px"><div style="font-size:.72rem;font-weight:700;color:'+(col[c.status]||'#667')+';text-transform:uppercase;margin-bottom:4px">'+esc(c.status)+'</div>'+btns+'</div></div>';
   }).join('');
   return '<div class="fld"><div class="lbl">Lender conditions'+(cs.length?' ('+open+' open of '+cs.length+')':'')+'</div>'+
@@ -324,6 +336,7 @@ function bind(){
       }
       else if(a==='reopen'){ body.what='reopen'; body.value='Under Review'; }
       else if(a==='cond'){ body.what='condStatus'; body.value=b.dataset.v; body.id=b.dataset.id; }
+      else if(a==='condFwd'){ if(!confirm('Email these documents to the lender?')) return; body.what='condForward'; body.id=b.dataset.id; }
       else if(a==='condAdd'||a==='condAddQuiet'){
         body.what='condAdd'; body.note=($('cond-'+t)||{}).value||''; body.notify=(a==='condAdd');
         if(!body.note.trim()){alert('Type the conditions first, one per line.');return}
@@ -355,7 +368,7 @@ function bind(){
             sb.classList.toggle('on', sb.dataset.v===body.value); }); }
         }
         if(body.what==='feeLink'&&r.link){ try{navigator.clipboard.writeText(r.link)}catch(x){} note($('msg'),'ok',(r.message||'')+' &middot; link copied: <a href="'+r.link+'" target="_blank">'+r.link+'</a>'); }
-        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus)$/.test(body.what)) load();
+        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward)$/.test(body.what)) load();
         b.disabled=false; b.textContent=label;
       }).catch(function(err){
         note($('msg'),'err','That did not save. '+(err.message||''));
