@@ -49,6 +49,10 @@ textarea{min-height:80px;resize:vertical}
 .msg{display:none;padding:12px 14px;border-radius:9px;font-size:.9rem;margin-bottom:14px}
 .msg.ok{display:block;background:#E9F6EF;color:#1B6B47;border:1px solid #BFE3D0}.msg.err{display:block;background:#FDEDEA;color:#A33A28;border:1px solid #F3CFC8}
 .status{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:4px 10px;background:#EAF1FE;color:var(--blue)}
+.ptab{width:100%;border-collapse:collapse;font-size:.84rem}
+.ptab th{background:#173463;color:#fff;text-align:left;padding:7px 9px;font-weight:600;font-size:.76rem;white-space:nowrap}
+.ptab td{padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink)}.ptab td.a{white-space:normal;min-width:180px}
+.ptab tr.tot td{font-weight:700;border-top:1.5px solid var(--navy);border-bottom:none}
 .hide{display:none!important}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
 </style>
@@ -85,6 +89,11 @@ textarea{min-height:80px;resize:vertical}
       <h1 id="rProp"></h1>
       <div class="meta">ATZI ref <span id="rRef"></span> &middot; Your status: <span class="status" id="rStatus"></span></div>
       <div class="rgrid" id="rGrid"></div>
+    </div>
+    <div class="card hide" id="pfCard">
+      <h2 id="pfTitle">Portfolio</h2>
+      <div class="sub">One loan request secured by every property below.</div>
+      <div style="overflow-x:auto"><table class="ptab" id="pfTab"></table></div>
     </div>
     <div class="cols">
       <div>
@@ -139,6 +148,17 @@ function load(){
     var g=[['Loan amount',d.deal.amount],['Loan type',d.deal.purpose],['Product',d.deal.product],['Property type',d.deal.propertyType],['Term',d.deal.term],['Borrower',d.deal.borrower],['Timeline',d.deal.timeline]]
       .filter(function(x){return x[1]}).map(function(x){return '<div><div class="l">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>'}).join('');
     $('rGrid').innerHTML=g;
+    var P=d.deal.properties||[];
+    if(P.length){
+      var num=function(x){var n=parseFloat(String(x||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n};
+      var mon=function(x){var n=num(x);return n?'$'+Math.round(n).toLocaleString('en-US'):''};
+      var sum=function(k){return P.reduce(function(a,x){return a+num(x[k])},0)};
+      $('pfCard').classList.remove('hide');
+      $('pfTitle').textContent=(d.deal.portfolioName?d.deal.portfolioName+' — ':'')+'Portfolio of '+P.length+' properties';
+      $('pfTab').innerHTML='<tr><th>#</th><th>Property</th><th>Type</th><th>Units</th><th>Lots</th><th>Purchase</th><th>As-is value</th><th>Rent / yr</th><th>Current debt</th></tr>'+
+        P.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td class="a">'+esc([x.address,x.city,[x.state,x.zip].filter(String).join(' ')].filter(String).join(', '))+'</td><td>'+esc(x.type||'')+'</td><td>'+esc(x.units||'')+'</td><td>'+esc(x.lots||'')+'</td><td>'+mon(x.price)+'</td><td>'+mon(x.asIs)+'</td><td>'+mon(x.rent)+'</td><td>'+mon(x.debt)+'</td></tr>'}).join('')+
+        '<tr class="tot"><td></td><td>Totals</td><td></td><td>'+(sum('units')||'')+'</td><td>'+(sum('lots')||'')+'</td><td>'+mon(sum('price'))+'</td><td>'+mon(sum('asIs'))+'</td><td>'+mon(sum('rent'))+'</td><td>'+mon(sum('debt'))+'</td></tr>';
+    }
     var cats={}; d.docs.forEach(function(x){(cats[x.category]=cats[x.category]||[]).push(x)});
     var order=['Application','Entity documents','Financials & sponsor','Property & transaction','Construction','Conditions'];
     Object.keys(cats).sort().forEach(function(c){ if(order.indexOf(c)===-1&&c!=='Other documents'&&c!=='Uploaded by you') order.push(c) });

@@ -52,6 +52,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .chip.stage{background:#EAF1FE;color:var(--blue)}
 .chip.won{background:#E4F6EE;color:var(--ok)}
 .chip.dead{background:#FBEAE7;color:var(--bad)}
+.chip.pf{background:#EEF0FE;color:#4B4FD6;margin-left:6px}
+.ptab{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0 4px}
+.ptab th{background:#173463;color:#fff;text-align:left;padding:6px 8px;font-weight:600;white-space:nowrap}
+.ptab td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.ptab td.a{white-space:normal}
+.ptab tr.tot td{font-weight:700;border-top:1.5px solid var(--navy)}
+.grp{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
 .chip.stale{background:#FBF2E4;color:var(--warn);margin-left:6px}
 .dbody{display:none;padding:0 20px 20px;border-top:1px solid var(--line)}
 .deal.open .dbody{display:block}
@@ -257,7 +263,7 @@ function render(){
     if(fl==='dead'&&!dead) return false;
     if(['Out to Lenders','Term Sheet Issued','In Diligence'].indexOf(fl)>-1&&d.stage!==fl) return false;
     if(q){
-      var hay=(d.property+' '+d.name+' '+d.email+' '+d.company).toLowerCase();
+      var hay=(d.property+' '+d.name+' '+d.email+' '+d.company+' '+(d.properties||[]).map(function(x){return x.address+' '+x.city}).join(' ')).toLowerCase();
       if(hay.indexOf(q)===-1) return false;
     }
     return true;
@@ -281,13 +287,16 @@ function card(d){
   var killBtns=OUTCOMES.filter(function(o){return o!=='Closed Won'}).map(function(o){
     return '<button class="sbtn kill" data-a="outcome" data-v="'+o+'" data-t="'+d.token+'">'+o+'</button>';
   }).join('');
+  var P=d.properties||[], R=d.related||[];
+  var pfChip=P.length?'<span class="chip pf">Portfolio &middot; '+P.length+' properties</span>'
+        :(R.length>1?'<span class="chip pf">Multi-asset &middot; '+esc(d.groupPos||'')+'</span>':'');
   return '<div class="deal '+(dead?'dead':'')+'" id="d-'+d.token+'">'+
     '<div class="dhead" data-toggle="'+d.token+'">'+
       '<div><div class="dtitle">'+(d.property||'(no address)')+'</div>'+
       '<div class="dmeta">'+(d.name||'')+(d.company?' &middot; '+d.company:'')+' &middot; '+(money(d.amount)||'')+' &middot; '+(d.purpose||'')+' &middot; Ref '+d.token+'</div></div>'+
-      '<div class="dright">'+chip+stale+'<div class="dmeta" style="margin-top:6px">'+d.received+'</div></div>'+
+      '<div class="dright">'+chip+pfChip+stale+'<div class="dmeta" style="margin-top:6px">'+d.received+'</div></div>'+
     '</div>'+
-    '<div class="dbody">'+
+    '<div class="dbody">'+propsBlock(d)+
       '<div class="grid2">'+
         '<div>'+
           '<div class="lbl">Move to stage</div><div class="row">'+stageBtns+'</div>'+
@@ -337,6 +346,23 @@ function card(d){
     '</div></div>';
 }
 
+function propsBlock(d){
+  var P=d.properties||[], R=d.related||[], h='';
+  if(P.length){
+    var num=function(x){var n=parseFloat(String(x||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n};
+    var sum=function(k){return P.reduce(function(a,x){return a+num(x[k])},0)};
+    h+='<div class="lbl">'+(d.portfolioName?esc(d.portfolioName)+' &middot; ':'')+'Portfolio of '+P.length+' properties (one loan, one portal)</div>'+
+      '<div style="overflow-x:auto"><table class="ptab"><tr><th>#</th><th>Property</th><th>Type</th><th>Units</th><th>Lots</th><th>Purchase</th><th>As-is</th><th>Rent / yr</th><th>Debt</th></tr>'+
+      P.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td class="a">'+esc([x.address,x.city,[x.state,x.zip].filter(String).join(' ')].filter(String).join(', '))+'</td><td>'+esc(x.type||'')+'</td><td>'+esc(x.units||'')+'</td><td>'+esc(x.lots||'')+'</td><td>'+esc(money(x.price))+'</td><td>'+esc(money(x.asIs))+'</td><td>'+esc(money(x.rent))+'</td><td>'+esc(money(x.debt))+'</td></tr>'}).join('')+
+      '<tr class="tot"><td></td><td>Totals</td><td></td><td>'+(sum('units')||'')+'</td><td>'+(sum('lots')||'')+'</td><td>'+(sum('price')?money(sum('price')):'')+'</td><td>'+(sum('asIs')?money(sum('asIs')):'')+'</td><td>'+(sum('rent')?money(sum('rent')):'')+'</td><td>'+(sum('debt')?money(sum('debt')):'')+'</td></tr></table></div>';
+  }
+  if(R.length>1){
+    h+='<div class="lbl">Multi-asset application &middot; each property is its own deal and portal</div><div class="grp">'+
+      R.map(function(x,i){return x.token===d.token?'<span class="sbtn on">'+(i+1)+'. '+esc(x.property)+' (this deal)</span>'
+        :'<button class="sbtn" data-jump="'+x.token+'">'+(i+1)+'. '+esc(x.property)+' &middot; '+esc(x.stage)+'</button>'}).join('')+'</div>';
+  }
+  return h?'<div style="margin-bottom:16px">'+h+'</div>':'';
+}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function condBlock(d){
   var cs=d.conditions||[], open=cs.filter(function(c){return c.status==='Open'}).length;
@@ -414,6 +440,11 @@ function refBlock(d){
 function bind(){
   document.querySelectorAll('[data-toggle]').forEach(function(h){
     h.onclick=function(){document.getElementById('d-'+h.dataset.toggle).classList.toggle('open')};
+  });
+  document.querySelectorAll('[data-jump]').forEach(function(b){
+    b.onclick=function(e){e.stopPropagation();var t=b.dataset.jump,el=document.getElementById('d-'+t);
+      if(!el){$('q').value='';if($('filter'))$('filter').value='all';render();el=document.getElementById('d-'+t)}
+      if(el){el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'start'})}};
   });
   document.querySelectorAll('.dbody [data-a]').forEach(function(b){
     b.onclick=function(e){

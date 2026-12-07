@@ -112,8 +112,26 @@ textarea{resize:vertical;min-height:84px}
 .waive{margin-top:18px;font-size:.86rem}.waive a{color:var(--blue);font-weight:600}
 .waivebox{display:flex;gap:10px;margin-top:10px;max-width:420px}.waivebox input{text-transform:uppercase;letter-spacing:.06em}
 .feedisc{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:13px 16px;font-size:.88rem;color:var(--ink);line-height:1.55;margin-top:16px}
+.c4e{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.structhelp{font-size:.84rem;color:var(--muted);margin:-2px 0 10px;line-height:1.5}
+.structhelp b{color:var(--ink)}
+.propblk{position:relative}
+.propblk.extra{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:18px 20px 8px;margin:22px 0 0;background:#FCFDFF}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--serif);font-size:1.02rem;color:var(--navy);font-weight:700;margin:4px 0 12px}
+.phead .rmprop{background:none;border:none;color:#B4402F;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer}
+.addprop{display:block;width:100%;background:#F7FAFE;border:1.5px dashed #9FB6DA;color:var(--blue);border-radius:11px;padding:14px;font-family:var(--sans);font-size:.95rem;font-weight:600;cursor:pointer;margin-top:18px}
+.addprop:hover{background:#EEF4FF;border-color:var(--blue)}
+.na{font-size:.86rem;color:var(--muted);padding:2px 2px 8px}
+.pf .rmrow{background:none;border:none;color:#B4402F;font-size:1.05rem;font-weight:700;cursor:pointer;padding:0 4px}
+.pf select{padding:7px 6px;font-size:.84rem}
+.pf input[readonly],input[readonly].auto{background:#EEF3FB;color:var(--ink)}
+.ftarget{width:auto;max-width:240px;padding:5px 8px;font-size:.8rem;margin-right:6px}
+.donelist{max-width:620px;margin:0 auto 22px;text-align:left}
+.donelist .dl{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px;font-size:.92rem;color:var(--ink)}
+.donelist .dl small{display:block;color:var(--muted);font-size:.8rem}
+.btn.sm{padding:9px 16px;font-size:.86rem}
 .hide{display:none!important}
-@media(max-width:860px){.c3,.c4,.su,.docs{grid-template-columns:1fr}.sig{grid-template-columns:1fr 1fr}.sig .who{grid-column:1/-1}.decl{grid-template-columns:1fr 110px 110px}}
+@media(max-width:860px){.c4e,.c3,.c4,.su,.docs{grid-template-columns:1fr}.sig{grid-template-columns:1fr 1fr}.sig .who{grid-column:1/-1}.decl{grid-template-columns:1fr 110px 110px}}
 @media(max-width:640px){.c2{grid-template-columns:1fr}.sheet{padding:22px 18px}.gtab{grid-template-columns:1fr 1fr}.gtab .l{grid-column:1/-1;margin-top:6px}.gtab .sp{display:none}.decl{grid-template-columns:1fr}.decl.hd{display:none}.decl .o{justify-content:flex-start}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -208,9 +226,11 @@ textarea{resize:vertical;min-height:84px}
 
  <div class="sheet">
   <div class="bar">I. Loan Overview</div>
-  <div class="row c2"><div class="f"><label>Borrower Name <span class="req">*</span></label><input type="text" data-k="Borrower Name" required placeholder="Legal name of borrowing entity or individual"></div><div class="f"><label>Loan Amount Requested <span class="req">*</span></label><input type="text" data-k="Loan Amount Requested" required data-money placeholder="$"></div></div>
+  <div class="row c2"><div class="f"><label>Borrower Name <span class="req">*</span></label><input type="text" data-k="Borrower Name" required placeholder="Legal name of borrowing entity or individual"></div><div class="f"><label><span id="ovAmtLbl">Loan Amount Requested</span> <span class="req">*</span></label><input type="text" data-k="Loan Amount Requested" required data-money placeholder="$" id="ovAmt"></div></div>
+  <div class="row c2"><div class="f"><label>Request Structure <span class="req">*</span></label><select data-k="Request Structure" required id="structSel"><option value="">Select&hellip;</option><option>Single Asset</option><option>Portfolio (one loan)</option><option>Multiple Assets (separate loans)</option></select></div><div class="f hide" id="nPropWrap"><label>Number of Properties</label><input type="text" data-k="Number of Properties" id="nProps" readonly class="auto"></div></div>
+  <div class="structhelp" id="structHelp">Choose <b>Single Asset</b> for one property, <b>Portfolio</b> for one loan secured by several properties (for example several addresses under the same LLC), or <b>Multiple Assets</b> to finance two or more properties as separate loans.</div>
   <div class="row c2"><div class="f"><label>Loan Product <span class="req">*</span></label><select data-k="Loan Product" required><option value="">Select&hellip;</option><option>Bridge - Fix and Flip</option><option>Bridge - Fix to Rent</option><option>Bridge - Stabilized Property</option><option>GUC - Build to Sell</option><option>GUC - Build to Rent</option><option>Rental - Single Asset</option><option>Rental - Portfolio</option></select></div><div class="f"><label>Term Requested <span class="req">*</span></label><select data-k="Term Requested" required><option value="">Select&hellip;</option><option>12 Months</option><option>18 Months</option><option>30 Years</option></select></div></div>
-  <div class="row c2"><div class="f"><label>Loan Type <span class="req">*</span></label><select data-k="Loan Type" required><option value="">Select&hellip;</option><option>Purchase</option><option>Refinance - Cash Out</option><option>Refinance - Rate and Term</option></select></div><div class="f"><label>Current Debt Amount (if refi)</label><input type="text" data-k="Current Debt Amount" data-money placeholder="$"></div></div>
+  <div class="row c2" id="ovLoanType"><div class="f"><label>Loan Type <span class="req">*</span></label><select data-k="Loan Type" required><option value="">Select&hellip;</option><option>Purchase</option><option>Refinance - Cash Out</option><option>Refinance - Rate and Term</option></select></div><div class="f"><label>Current Debt Amount (if refi)</label><input type="text" data-k="Current Debt Amount" data-money placeholder="$"></div></div>
   <div class="row c2"><div class="f"><label>Financing Type Sought</label><select data-k="Financing Type"><option value="">Not sure &#8212; advise me</option><option>Bridge</option><option>Hard money</option><option>Construction</option><option>Conventional / bank</option><option>Agency</option><option>Mezzanine / preferred</option></select></div><div class="f"><label>Timeline <span class="req">*</span></label><select data-k="Timeline" required><option value="">Select&hellip;</option><option>Urgent &#8212; under 30 days</option><option>30&#8211;60 days</option><option>60&#8211;90 days</option><option>90+ days / exploratory</option></select></div></div>
   <div class="row c2"><div class="f"><label>Sponsor Experience</label><select data-k="Sponsor Experience"><option value="">Select&hellip;</option><option>First-time investor</option><option>2&#8211;5 transactions</option><option>6&#8211;20 transactions</option><option>20+ transactions</option></select></div><div class="f"><label>Has this property been presented to any lenders in the past? <span class="req">*</span></label><select data-k="Previously Presented" required id="prevSel"><option value="">Select&hellip;</option><option>No</option><option>Yes</option></select></div></div>
   <div class="cond" id="prevCond"><div class="row c3">
@@ -219,18 +239,44 @@ textarea{resize:vertical;min-height:84px}
     <div class="f"><label>How many lenders?</label><select data-k="How Many Lenders" data-cond><option value="">Select&hellip;</option><option>1</option><option>2&ndash;3</option><option>4&ndash;6</option><option>7&ndash;10</option><option>More than 10</option></select></div>
   </div></div>
 
-  <div class="bar">II. Property Details</div>
-  <div class="row c4"><div class="f"><label>Address <span class="req">*</span></label><input type="text" data-k="Street Address" required></div><div class="f"><label>City <span class="req">*</span></label><input type="text" data-k="City" required></div><div class="f"><label>State <span class="req">*</span></label><input type="text" data-k="State" required maxlength="2"></div><div class="f"><label>Zip <span class="req">*</span></label><input type="text" data-k="Zip" required maxlength="10"></div></div>
-  <div class="row c3"><div class="f"><label>Property Type <span class="req">*</span></label><select data-k="Property Type" required><option value="">Select&hellip;</option><option>Single Family</option><option>Duplex</option><option>Triplex</option><option>Quadplex</option><option>Condo</option><option>Multifamily</option><option>Mixed-use</option><option>Industrial</option><option>Retail</option><option>Office</option><option>Land</option><option>Self-storage</option><option>Hospitality</option><option>Ground-up construction</option><option>Special purpose</option><option>Other</option></select></div><div class="f"><label>Number of Units</label><input type="text" data-k="Number of Units"></div><div class="f"><label>Acquisition Date</label><input type="date" data-k="Acquisition Date"></div></div>
-  <div class="subh">Valuation</div>
-  <div class="row c2"><div class="f"><label>Purchase Price / Acquisition</label><input type="text" data-k="Purchase Price" data-money placeholder="$"></div><div class="f"><label>Annual Taxes</label><input type="text" data-k="Annual Taxes" data-money placeholder="$"></div></div>
-  <div class="row c2"><div class="f"><label>Assignment Fee <span class="opt">(if any)</span></label><input type="text" data-k="Assignment Fee" data-money placeholder="$"></div><div class="f"><label>Annual Insurance</label><input type="text" data-k="Annual Insurance" data-money placeholder="$"></div></div>
-  <div class="row c2"><div class="f"><label>Current "As-Is" Value (estimated)</label><input type="text" data-k="As-Is Value" data-money placeholder="$"></div><div class="f"><label>Annual HOA <span class="opt">(if any)</span></label><input type="text" data-k="Annual HOA" data-money placeholder="$"></div></div>
-  <div class="row c2"><div class="f"><label>"As Completed" Value / ARV (if rehab is being performed)</label><input type="text" data-k="ARV" data-money placeholder="$"></div><div class="f"><label>Annualized Rent Collected <span class="opt">(if any)</span></label><input type="text" data-k="Annualized Rent" data-money placeholder="$"></div></div>
-  <div class="subh">Questionnaire</div>
-  <div class="yn" data-yn="PQ_a" data-req><span>a. Is this a distress sale (e.g., foreclosure, short sale, auction)?</span><span class="o"><label><input type="radio" name="PQ_a" value="Yes"> Yes</label><label><input type="radio" name="PQ_a" value="No"> No</label></span></div><div class="yn" data-yn="PQ_b" data-req><span>b. Is there a contract assignment or situation where the seller is not holding title?</span><span class="o"><label><input type="radio" name="PQ_b" value="Yes"> Yes</label><label><input type="radio" name="PQ_b" value="No"> No</label></span></div><div class="yn" data-yn="PQ_c" data-req><span>c. Will this property be occupied at any time by any owner or guarantor?</span><span class="o"><label><input type="radio" name="PQ_c" value="Yes"> Yes</label><label><input type="radio" name="PQ_c" value="No"> No</label></span></div><div class="yn" data-yn="PQ_d" data-req><span>d. Will this property be managed by a property manager?</span><span class="o"><label><input type="radio" name="PQ_d" value="Yes"> Yes</label><label><input type="radio" name="PQ_d" value="No"> No</label></span></div><div class="yn" data-yn="PQ_e" data-req><span>e. Are there any lawsuits outstanding against this property?</span><span class="o"><label><input type="radio" name="PQ_e" value="Yes"> Yes</label><label><input type="radio" name="PQ_e" value="No"> No</label></span></div><div class="yn" data-yn="PQ_f" data-req><span>f. Is this property subject to any default or foreclosure proceedings?</span><span class="o"><label><input type="radio" name="PQ_f" value="Yes"> Yes</label><label><input type="radio" name="PQ_f" value="No"> No</label></span></div><div class="yn" data-yn="PQ_g" data-req><span>g. Are there any known environmental issues?</span><span class="o"><label><input type="radio" name="PQ_g" value="Yes"> Yes</label><label><input type="radio" name="PQ_g" value="No"> No</label></span></div>
+  <div class="bar">II. Property Details <small id="p2sub"></small></div>
+  <div class="propblk" id="prop0">
+    <div class="phead hide" id="p0head"><span>Property 1</span></div>
+    <div class="row c4e hide" id="p0multi">
+      <div class="f"><label>Borrowing entity for this property</label><input type="text" data-k="P1 Borrower Entity" placeholder="If different from the borrower above"></div>
+      <div class="f"><label>Loan amount (this property) <span class="req">*</span></label><input type="text" data-k="P1 Loan Amount" data-money placeholder="$" data-mreq></div>
+      <div class="f"><label>Loan type <span class="req">*</span></label><select data-k="P1 Loan Type" data-mreq><option value="">Select&hellip;</option><option>Purchase</option><option>Refinance - Cash Out</option><option>Refinance - Rate and Term</option></select></div>
+      <div class="f"><label>Current debt (if refi)</label><input type="text" data-k="P1 Current Debt" data-money placeholder="$"></div>
+    </div>
+    <div class="row c4" id="p0addr"><div class="f"><label>Address <span class="req">*</span></label><input type="text" data-k="Street Address" required></div><div class="f"><label>City <span class="req">*</span></label><input type="text" data-k="City" required></div><div class="f"><label>State <span class="req">*</span></label><input type="text" data-k="State" required maxlength="2"></div><div class="f"><label>Zip <span class="req">*</span></label><input type="text" data-k="Zip" required maxlength="10"></div></div>
+    <div class="row c4e"><div class="f"><label><span id="p0typeLbl">Property Type</span> <span class="req">*</span></label><select data-k="Property Type" required><option value="">Select&hellip;</option><option>Single Family</option><option>Duplex</option><option>Triplex</option><option>Quadplex</option><option>Condo</option><option>Multifamily</option><option>Mixed-use</option><option>Industrial</option><option>Retail</option><option>Office</option><option>Land</option><option>Self-storage</option><option>Hospitality</option><option>Ground-up construction</option><option>Special purpose</option><option>Other</option></select></div>
+      <div class="f"><label id="p0unitsLbl">Number of Units</label><input type="text" data-k="Number of Units" id="p0units"></div>
+      <div class="f"><label id="p0lotsLbl">Number of Lots</label><input type="text" data-k="Number of Lots" id="p0lots"></div>
+      <div class="f" id="p0acq"><label>Acquisition Date</label><input type="date" data-k="Acquisition Date"></div></div>
+    <div class="subh" id="p0valh">Valuation</div>
+    <div class="row c2"><div class="f"><label>Purchase Price / Acquisition</label><input type="text" data-k="Purchase Price" data-money placeholder="$" data-agg="price"></div><div class="f"><label>Annual Taxes</label><input type="text" data-k="Annual Taxes" data-money placeholder="$"></div></div>
+    <div class="row c2"><div class="f"><label>Assignment Fee <span class="opt">(if any)</span></label><input type="text" data-k="Assignment Fee" data-money placeholder="$"></div><div class="f"><label>Annual Insurance</label><input type="text" data-k="Annual Insurance" data-money placeholder="$"></div></div>
+    <div class="row c2"><div class="f"><label>Current "As-Is" Value (estimated)</label><input type="text" data-k="As-Is Value" data-money placeholder="$" data-agg="asIs"></div><div class="f"><label>Annual HOA <span class="opt">(if any)</span></label><input type="text" data-k="Annual HOA" data-money placeholder="$"></div></div>
+    <div class="row c2"><div class="f"><label>"As Completed" Value / ARV (if rehab is being performed)</label><input type="text" data-k="ARV" data-money placeholder="$"></div><div class="f"><label>Annualized Rent Collected <span class="opt">(if any)</span></label><input type="text" data-k="Annualized Rent" data-money placeholder="$" data-agg="rent"></div></div>
+    <div class="subh">Questionnaire</div>
+    <div class="yn" data-yn="PQ_a" data-req><span>a. Is this a distress sale (e.g., foreclosure, short sale, auction)?</span><span class="o"><label><input type="radio" name="PQ_a" value="Yes"> Yes</label><label><input type="radio" name="PQ_a" value="No"> No</label></span></div><div class="yn" data-yn="PQ_b" data-req><span>b. Is there a contract assignment or situation where the seller is not holding title?</span><span class="o"><label><input type="radio" name="PQ_b" value="Yes"> Yes</label><label><input type="radio" name="PQ_b" value="No"> No</label></span></div><div class="yn" data-yn="PQ_c" data-req><span>c. Will this property be occupied at any time by any owner or guarantor?</span><span class="o"><label><input type="radio" name="PQ_c" value="Yes"> Yes</label><label><input type="radio" name="PQ_c" value="No"> No</label></span></div><div class="yn" data-yn="PQ_d" data-req><span>d. Will this property be managed by a property manager?</span><span class="o"><label><input type="radio" name="PQ_d" value="Yes"> Yes</label><label><input type="radio" name="PQ_d" value="No"> No</label></span></div><div class="yn" data-yn="PQ_e" data-req><span>e. Are there any lawsuits outstanding against this property?</span><span class="o"><label><input type="radio" name="PQ_e" value="Yes"> Yes</label><label><input type="radio" name="PQ_e" value="No"> No</label></span></div><div class="yn" data-yn="PQ_f" data-req><span>f. Is this property subject to any default or foreclosure proceedings?</span><span class="o"><label><input type="radio" name="PQ_f" value="Yes"> Yes</label><label><input type="radio" name="PQ_f" value="No"> No</label></span></div><div class="yn" data-yn="PQ_g" data-req><span>g. Are there any known environmental issues?</span><span class="o"><label><input type="radio" name="PQ_g" value="Yes"> Yes</label><label><input type="radio" name="PQ_g" value="No"> No</label></span></div>
+  </div>
+  <div id="extraProps"></div>
+  <button type="button" class="addprop hide" id="addProp">+ Add another property</button>
 
-  <div class="bar">III. Renovation and Construction <small>skip if no rehab is needed</small></div>
+  <div class="bar">III. Portfolio Schedule <small id="p3sub">complete if the request structure is Portfolio</small></div>
+  <div class="na" id="pfNA">Not needed for this request. Choose <b>Portfolio</b> as the request structure in Section I to list several properties under one loan.</div>
+  <div class="hide" id="pfSec">
+    <div class="row c3"><div class="f"><label>Portfolio name <span class="opt">(if any)</span></label><input type="text" data-k="Portfolio Name" placeholder="e.g. Allapattah 4-property portfolio"></div><div class="f"><label>Total properties</label><input type="text" id="pfCount" readonly class="auto"></div><div></div></div>
+    <div class="pfscroll"><table class="pf" id="pf">
+      <thead><tr><th>#</th><th style="min-width:190px">Address</th><th style="min-width:110px">City</th><th style="width:52px">State</th><th style="min-width:72px">Zip</th><th style="min-width:130px">Property type</th><th style="width:60px">Units</th><th style="width:56px">Lots</th><th>Acq. date</th><th style="min-width:104px">Purchase price</th><th style="min-width:104px">As-is value</th><th style="min-width:96px">Annual rent</th><th style="min-width:96px">Current debt</th><th></th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr class="tot"><td></td><td colspan="5">Portfolio totals</td><td><input data-pft="Units" readonly></td><td><input data-pft="Lots" readonly></td><td></td><td><input data-pft="Purchase Price" readonly></td><td><input data-pft="As-Is Value" readonly></td><td><input data-pft="Annual Rent" readonly></td><td><input data-pft="Current Debt" readonly></td><td></td></tr></tfoot>
+    </table></div>
+    <button type="button" class="addrow" id="addrow">+ Add property to portfolio</button>
+  </div>
+
+  <div class="bar">IV. Renovation and Construction <small>skip if no rehab is needed</small></div>
   <div class="row c2"><div class="f"><label>Construction Budget ($)</label><input type="text" data-k="Construction Budget" data-money placeholder="$"></div><div></div></div>
   <div class="yn" data-yn="Permit Required"><span>a. Is a building permit required?</span><span class="o"><label><input type="radio" name="Permit Required" value="Yes"> Yes</label><label><input type="radio" name="Permit Required" value="No"> No</label></span></div>
   <div class="yn" data-yn="Usage Changing"><span>b. Is the usage of the property changing?</span><span class="o"><label><input type="radio" name="Usage Changing" value="Yes"> Yes</label><label><input type="radio" name="Usage Changing" value="No"> No</label></span></div>
@@ -244,17 +290,8 @@ textarea{resize:vertical;min-height:84px}
       <div class="r tot"><span>Total Uses</span><input data-su="Total Uses" data-money placeholder="$"></div></div>
   </div>
 
-  <div class="bar">IV. Project Description <small>briefly describe planned changes to the existing property</small></div>
+  <div class="bar">V. Project Description <small>briefly describe planned changes to the existing property</small></div>
   <textarea data-k="Project Description" rows="4"></textarea>
-
-  <div class="bar">V. Portfolio / Multiple Properties <small>complete if this request covers more than one property</small></div>
-  <div class="row c3"><div class="f"><label>Number of properties in this request</label><input type="text" data-k="Portfolio Property Count"></div><div></div><div></div></div>
-  <div class="pfscroll"><table class="pf" id="pf">
-    <thead><tr><th>#</th><th style="min-width:220px">Property address, city, state, zip</th><th>Property type</th><th>Units</th><th>Acq. date</th><th>Purchase price</th><th>As-is value</th><th>Annual rent</th><th>Current debt</th></tr></thead>
-    <tbody></tbody>
-    <tfoot><tr class="tot"><td></td><td>Portfolio totals</td><td></td><td><input data-pft="Units"></td><td></td><td><input data-pft="Purchase Price" data-money></td><td><input data-pft="As-Is Value" data-money></td><td><input data-pft="Annual Rent" data-money></td><td><input data-pft="Current Debt" data-money></td></tr></tfoot>
-  </table></div>
-  <button type="button" class="addrow" id="addrow">+ Add property</button>
  </div>
 
  <div class="sheet">
@@ -373,6 +410,7 @@ textarea{resize:vertical;min-height:84px}
   <h2 style="margin-bottom:10px" id="doneTitle">Your payment has gone through</h2>
   <p style="max-width:560px;margin:0 auto 10px" id="doneText">Thank you. Your $350.00 application fee has been paid and your application has been submitted for review. A confirmation and receipt have been emailed to you<span id="doneRef"></span>.</p>
   <p style="max-width:560px;margin:0 auto 22px;color:var(--muted)">We review every application personally and will be in touch within one business day.</p>
+  <div class="donelist hide" id="doneList"></div>
   <a class="btn" id="portalLink" href="portal.html">Track your file</a>
 </div>
 </div>
@@ -381,7 +419,7 @@ textarea{resize:vertical;min-height:84px}
 <script>
 var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
 var COLLECT_FEE_UPFRONT = false;   // true = $350 is paid online before the application is submitted (PayPal step)
-var TERMS_VERSION = '2026-12-06b';
+var TERMS_VERSION = '2026-12-07';
 var MAX_FILE = 5*1024*1024*1024, picked = [], TOKEN = '', PORTAL = '';
 function $(id){return document.getElementById(id)}
 var T0=Date.now();
@@ -403,24 +441,149 @@ document.querySelectorAll('input[data-last4]').forEach(function(el){el.addEventL
   c.querySelectorAll('[data-cond]').forEach(function(e){if(y)e.setAttribute('required','required');else{e.removeAttribute('required');e.value=''}})}
   s.addEventListener('change',sync);sync()})();
 
-/* portfolio rows */
+/* ---- request structure: Single Asset / Portfolio / Multiple Assets ---- */
+var PROP_TYPES=["Single Family", "Duplex", "Triplex", "Quadplex", "Condo", "Multifamily", "Mixed-use", "Industrial", "Retail", "Office", "Land", "Self-storage", "Hospitality", "Ground-up construction", "Special purpose", "Other"], LOAN_TYPES=["Purchase", "Refinance - Cash Out", "Refinance - Rate and Term"];
+var PQ=["Is this a distress sale (e.g., foreclosure, short sale, auction)?", "Is there a contract assignment or situation where the seller is not holding title?", "Will this property be occupied at any time by any owner or guarantor?", "Will this property be managed by a property manager?", "Are there any lawsuits outstanding against this property?", "Is this property subject to any default or foreclosure proceedings?", "Are there any known environmental issues?"];
+var PROPKEYS=['Street Address','City','State','Zip','Property Type','Number of Units','Number of Lots','Acquisition Date','Purchase Price','Annual Taxes',
+  'Assignment Fee','Annual Insurance','As-Is Value','Annual HOA','ARV','Annualized Rent'];
+function structure(){var x=$('structSel').value;return /^Portfolio/.test(x)?'portfolio':/^Multiple/.test(x)?'multi':/^Single/.test(x)?'single':''}
+function num(x){var n=parseFloat(String(x||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n}
+function money(n){return n?'$'+Math.round(n).toLocaleString('en-US'):''}
+function opts(list,sel){return '<option value="">Select&hellip;</option>'+list.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join('')}
+function isHidden(e){return !!e.closest('.hide')}
+function setReq(el,on){if(on)el.setAttribute('required','required');else el.removeAttribute('required')}
+
+/* portfolio schedule rows */
 var pfBody=$('pf').querySelector('tbody');
-var PFK=['Address','Property Type','Units','Acq. Date','Purchase Price','As-Is Value','Annual Rent','Current Debt'];
-function addRow(){var n=pfBody.children.length+1;if(n>60)return;var tr=document.createElement('tr');
-  tr.innerHTML='<td>'+n+'</td>'+PFK.map(function(k){var m=['Purchase Price','As-Is Value','Annual Rent','Current Debt'].indexOf(k)>-1;
-    var t=k==='Acq. Date'?'date':'text';return '<td><input type="'+t+'" data-pf="'+k+'"'+(m?' data-money':'')+'></td>'}).join('');
-  pfBody.appendChild(tr);bindMoney(tr)}
+var PFK=[['address','Address','text'],['city','City','text'],['state','State','text'],['zip','Zip','text'],['type','Property Type','select'],['units','Units','text'],['lots','Lots','text'],
+  ['acqDate','Acq. Date','date'],['price','Purchase Price','money'],['asIs','As-Is Value','money'],['rent','Annual Rent','money'],['debt','Current Debt','money']];
+function addRow(){if(pfBody.children.length>=100)return;var tr=document.createElement('tr');
+  tr.innerHTML='<td></td>'+PFK.map(function(k){
+    if(k[2]==='select') return '<td><select data-pf="'+k[0]+'">'+opts(PROP_TYPES)+'</select></td>';
+    return '<td><input type="'+(k[2]==='date'?'date':'text')+'" data-pf="'+k[0]+'"'+(k[2]==='money'?' data-money':'')+(k[0]==='state'?' maxlength="2"':'')+(k[0]==='units'||k[0]==='lots'?' inputmode="numeric"':'')+'></td>'}).join('')+
+    '<td><button type="button" class="rmrow" title="Remove">&times;</button></td>';
+  pfBody.appendChild(tr);bindMoney(tr);
+  tr.querySelector('.rmrow').onclick=function(){if(pfBody.children.length<=2){tr.querySelectorAll('input,select').forEach(function(e){e.value=''})}else tr.remove();renum();recalc()};
+  renum()}
+function renum(){Array.prototype.forEach.call(pfBody.children,function(tr,i){tr.firstElementChild.textContent=i+1})}
 for(var i=0;i<3;i++)addRow();
-$('addrow').onclick=addRow;
+$('addrow').onclick=function(){addRow();var r=pfBody.lastElementChild;r.querySelector('input').focus()};
+function pfRows(){var out=[];Array.prototype.forEach.call(pfBody.children,function(tr){var o={},any=false;
+  tr.querySelectorAll('[data-pf]').forEach(function(e){o[e.dataset.pf]=e.value.trim();if(o[e.dataset.pf])any=true});if(any)out.push(o)});return out}
+function pfLine(o){return [o.address,o.city,[o.state,o.zip].filter(String).join(' ')].filter(String).join(', ')}
+
+/* multiple assets: one block per additional property */
+var PUID=0;
+function addProp(){
+  var uid=++PUID, box=document.createElement('div'); box.className='propblk extra'; box.dataset.uid=uid;
+  var F=function(lab,k,o){o=o||{};return '<div class="f"><label>'+lab+(o.req?' <span class="req">*</span>':'')+(o.opt?' <span class="opt">(if any)</span>':'')+'</label>'+
+    (o.sel?'<select data-pk="'+k+'"'+(o.req?' required':'')+'>'+opts(o.sel)+'</select>'
+         :'<input type="'+(o.date?'date':'text')+'" data-pk="'+k+'"'+(o.req?' required':'')+(o.money?' data-money placeholder="$"':'')+(o.ph?' placeholder="'+o.ph+'"':'')+(o.max?' maxlength="'+o.max+'"':'')+'>')+'</div>'};
+  box.innerHTML='<div class="phead"><span class="pn">Property</span><button type="button" class="rmprop">Remove this property</button></div>'+
+    '<div class="row c4e">'+F('Borrowing entity for this property','Borrower Name',{ph:'If different from the borrower above'})+F('Loan amount (this property)','Loan Amount Requested',{req:1,money:1})+
+      F('Loan type','Loan Type',{req:1,sel:LOAN_TYPES})+F('Current debt (if refi)','Current Debt Amount',{money:1})+'</div>'+
+    '<div class="row c4">'+F('Address','Street Address',{req:1})+F('City','City',{req:1})+F('State','State',{req:1,max:2})+F('Zip','Zip',{req:1,max:10})+'</div>'+
+    '<div class="row c4e">'+F('Property Type','Property Type',{req:1,sel:PROP_TYPES})+F('Number of Units','Number of Units')+F('Number of Lots','Number of Lots')+F('Acquisition Date','Acquisition Date',{date:1})+'</div>'+
+    '<div class="subh">Valuation</div>'+
+    '<div class="row c2">'+F('Purchase Price / Acquisition','Purchase Price',{money:1})+F('Annual Taxes','Annual Taxes',{money:1})+'</div>'+
+    '<div class="row c2">'+F('Assignment Fee','Assignment Fee',{money:1,opt:1})+F('Annual Insurance','Annual Insurance',{money:1})+'</div>'+
+    '<div class="row c2">'+F('Current "As-Is" Value (estimated)','As-Is Value',{money:1})+F('Annual HOA','Annual HOA',{money:1,opt:1})+'</div>'+
+    '<div class="row c2">'+F('"As Completed" Value / ARV (if rehab is being performed)','ARV',{money:1})+F('Annualized Rent Collected','Annualized Rent',{money:1,opt:1})+'</div>'+
+    '<div class="subh">Questionnaire</div>'+
+    PQ.map(function(q,j){var l='abcdefg'[j],n='P'+uid+'_PQ_'+l;return '<div class="yn" data-yn="'+n+'" data-req><span>'+l+'. '+q+'</span><span class="o"><label><input type="radio" name="'+n+'" value="Yes"> Yes</label><label><input type="radio" name="'+n+'" value="No"> No</label></span></div>'}).join('')+
+    '<div class="row c2" style="margin-top:14px">'+F('Construction Budget ($)','Construction Budget',{money:1})+'<div></div></div>'+
+    '<div class="f"><label>Notes about this property <span class="opt">(optional)</span></label><textarea data-pk="Property Notes" rows="2"></textarea></div>';
+  $('extraProps').appendChild(box); bindMoney(box);
+  box.querySelector('.rmprop').onclick=function(){box.remove();renumProps();recalc();renderFiles()};
+  box.addEventListener('input',function(e){if(e.target.dataset.pk==='Loan Amount Requested'||e.target.dataset.pk==='Street Address')recalc()});
+  renumProps(); renderFiles(); return box}
+function renumProps(){Array.prototype.forEach.call($('extraProps').children,function(b,i){b.querySelector('.pn').textContent='Property '+(i+2)})}
+$('addProp').onclick=function(){var b=addProp();b.scrollIntoView({behavior:'smooth',block:'start'})};
+
+/* aggregates: portfolio totals / multi-asset total loan amount */
+var aggManual={};
+document.querySelectorAll('[data-agg]').forEach(function(e){e.addEventListener('input',function(){aggManual[e.dataset.agg]=!!e.value})});
+function recalc(){
+  var m=structure();
+  if(m==='portfolio'){
+    var R=pfRows(), sum=function(k){return R.reduce(function(a,o){return a+num(o[k])},0)};
+    $('pfCount').value=R.length?String(R.length):''; $('nProps').value=R.length?String(R.length):'';
+    var T={'Units':sum('units'),'Lots':sum('lots'),'Purchase Price':sum('price'),'As-Is Value':sum('asIs'),'Annual Rent':sum('rent'),'Current Debt':sum('debt')};
+    document.querySelectorAll('[data-pft]').forEach(function(e){var k=e.dataset.pft,n=T[k];e.value=n?(k==='Units'||k==='Lots'?String(n):money(n)):''});
+    $('p0units').value=T['Units']?String(T['Units']):''; $('p0lots').value=T['Lots']?String(T['Lots']):'';
+    document.querySelectorAll('[data-agg]').forEach(function(e){var k=e.dataset.agg;if(aggManual[k])return;var n=sum(k);e.value=n?money(n):''});
+  }else if(m==='multi'){
+    var n=1+$('extraProps').children.length;$('nProps').value=String(n);
+    var tot=num(v('P1 Loan Amount'));$('extraProps').querySelectorAll('[data-pk="Loan Amount Requested"]').forEach(function(e){tot+=num(e.value)});
+    $('ovAmt').value=tot?money(tot):'';
+  }else{$('nProps').value=m==='single'?'1':''}
+}
+pfBody.addEventListener('input',recalc); pfBody.addEventListener('change',recalc);
+document.querySelector('[data-k="P1 Loan Amount"]').addEventListener('input',recalc);
+
+function applyMode(){
+  var m=structure(), multi=m==='multi', pf=m==='portfolio';
+  $('nPropWrap').classList.toggle('hide',!(multi||pf));
+  $('ovLoanType').classList.toggle('hide',multi);
+  $('ovAmtLbl').textContent=multi?'Total Loan Amount Requested (all properties)':(pf?'Loan Amount Requested (whole portfolio)':'Loan Amount Requested');
+  $('ovAmt').readOnly=multi; $('ovAmt').classList.toggle('auto',multi);
+  $('p0head').classList.toggle('hide',!multi); $('p0multi').classList.toggle('hide',!multi);
+  document.querySelectorAll('#p0multi [data-mreq]').forEach(function(e){setReq(e,multi)});
+  $('p0addr').classList.toggle('hide',pf); $('p0acq').classList.toggle('hide',pf);
+  $('p0typeLbl').textContent=pf?'Predominant Property Type':'Property Type';
+  $('p0unitsLbl').textContent=pf?'Total Units (from Section III)':'Number of Units';
+  $('p0lotsLbl').textContent=pf?'Total Lots (from Section III)':'Number of Lots';
+  $('p0units').readOnly=pf; $('p0lots').readOnly=pf; $('p0units').classList.toggle('auto',pf); $('p0lots').classList.toggle('auto',pf);
+  $('p0valh').textContent=pf?'Portfolio valuation (all properties combined)':'Valuation';
+  $('p2sub').textContent=pf?'enter totals for the whole portfolio; list each property in Section III':(multi?'each property is a separate loan request with its own portal':'');
+  $('addProp').classList.toggle('hide',!multi);
+  $('extraProps').classList.toggle('hide',!multi);
+  if(multi&&!$('extraProps').children.length) addProp();
+  $('pfSec').classList.toggle('hide',!pf); $('pfNA').classList.toggle('hide',pf);
+  $('p3sub').textContent=pf?'list every property in the portfolio':'complete if the request structure is Portfolio';
+  var H={single:'<b>Single Asset:</b> one property, one loan.',
+    portfolio:'<b>Portfolio:</b> one loan secured by several properties (for example several addresses under the same LLC). Enter the portfolio totals in Section II and list every property in Section III. The whole portfolio is handled as one file with one portal.',
+    multi:'<b>Multiple Assets:</b> two or more properties financed as separate loans (they can be under different entities). Use <b>Add another property</b> in Section II. Each property becomes its own file with its own portal.'};
+  $('structHelp').innerHTML=H[m]||'Choose <b>Single Asset</b> for one property, <b>Portfolio</b> for one loan secured by several properties (for example several addresses under the same LLC), or <b>Multiple Assets</b> to finance two or more properties as separate loans.';
+  if(!pf){ $('p0units').readOnly=false; $('p0lots').readOnly=false; }
+  recalc(); renderFiles();
+}
+$('structSel').addEventListener('change',function(){
+  var m=structure(); if(m!=='portfolio'){ $('p0units').value=''; $('p0lots').value=''; aggManual={}; }
+  if(m==='portfolio'){ document.querySelectorAll('[data-agg]').forEach(function(e){if(!aggManual[e.dataset.agg])e.value=''}) }
+  if(m!=='multi') $('ovAmt').value=$('ovAmt').readOnly?'':$('ovAmt').value;
+  applyMode()});
+
+/* one property's answers (multi-asset), as a flat object keyed like the main form */
+function propData(){
+  var out=[], p0={uid:0,pq:{}};
+  p0['Borrower Name']=v('P1 Borrower Entity')||v('Borrower Name'); p0['Loan Amount Requested']=v('P1 Loan Amount'); p0['Loan Type']=v('P1 Loan Type');
+  p0['Current Debt Amount']=v('P1 Current Debt');
+  PROPKEYS.forEach(function(k){p0[k]=v(k)}); p0['Construction Budget']=v('Construction Budget');
+  'abcdefg'.split('').forEach(function(l){p0.pq[l]=radioVal('PQ_'+l)}); out.push(p0);
+  Array.prototype.forEach.call($('extraProps').children,function(b){
+    var o={uid:+b.dataset.uid,pq:{}}; b.querySelectorAll('[data-pk]').forEach(function(e){o[e.dataset.pk]=e.value.trim()});
+    if(!o['Borrower Name']) o['Borrower Name']=v('Borrower Name');
+    'abcdefg'.split('').forEach(function(l){o.pq[l]=radioVal('P'+o.uid+'_PQ_'+l)}); out.push(o)});
+  out.forEach(function(o){o['Property Address']=[o['Street Address'],o['City'],[o['State'],o['Zip']].join(' ').trim()].filter(String).join(', ')});
+  return out}
 
 /* uploads */
 var upl=$('upl'),input=$('files'),list=$('filelist');
 function human(b){return b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB'}
-function renderFiles(){list.innerHTML=picked.map(function(f,i){return '<div class="fileitem"><span>'+f.name+'</span><span>'+human(f.size)+' <button type="button" class="rm" data-i="'+i+'">&times;</button></span></div>'}).join('');
-  list.querySelectorAll('.rm').forEach(function(b){b.onclick=function(){picked.splice(+b.dataset.i,1);renderFiles()}})}
-function addFiles(fs){var skip=[];Array.prototype.forEach.call(fs,function(f){if(f.size>MAX_FILE)skip.push(f.name);else picked.push(f)});
+function propChoices(){var c=[['all','All properties']],P=propData();P.forEach(function(o,i){c.push([String(o.uid),'Property '+(i+1)+(o['Street Address']?': '+o['Street Address']:'')])});return c}
+function renderFiles(){var list=$('filelist');if(!list)return;var multi=structure()==='multi',C=multi?propChoices():[];
+  list.innerHTML=picked.map(function(f,i){
+    if(multi&&!C.some(function(c){return c[0]===f._t}))f._t='all';
+    var t=multi?'<select class="ftarget" data-i="'+i+'" title="Which property is this document for?">'+C.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===f._t?' selected':'')+'>'+c[1].replace(/</g,'&lt;')+'</option>'}).join('')+'</select>':'';
+    return '<div class="fileitem"><span>'+f.name+'</span><span>'+t+human(f.size)+' <button type="button" class="rm" data-i="'+i+'">&times;</button></span></div>'}).join('');
+  list.querySelectorAll('.rm').forEach(function(b){b.onclick=function(){picked.splice(+b.dataset.i,1);renderFiles()}});
+  list.querySelectorAll('.ftarget').forEach(function(s){s.onchange=function(){picked[+s.dataset.i]._t=s.value}})}
+function addFiles(fs){var skip=[];Array.prototype.forEach.call(fs,function(f){if(f.size>MAX_FILE)skip.push(f.name);else{f._t='all';picked.push(f)}});
   if(skip.length)alert('These files are over 5 GB and were not added:\n\n'+skip.join('\n')+'\n\nPlease email them to ben.k@atziadvisory.com.');renderFiles()}
 input.addEventListener('change',function(){addFiles(input.files);input.value=''});
+document.querySelector('[data-k="Street Address"]').addEventListener('change',renderFiles);
+$('extraProps').addEventListener('change',function(e){if(e.target.dataset.pk==='Street Address')renderFiles()});
 ['dragenter','dragover'].forEach(function(e){upl.addEventListener(e,function(ev){ev.preventDefault();upl.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){upl.addEventListener(e,function(ev){ev.preventDefault();upl.classList.remove('over')})});
 upl.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)addFiles(e.dataTransfer.files)});
@@ -436,13 +599,23 @@ function radioVal(n){var r=document.querySelector('input[name="'+n+'"]:checked')
 function validateApp(form){
   var bad=[];form.querySelectorAll('.invalid').forEach(function(e){e.classList.remove('invalid')});
   form.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')});
-  form.querySelectorAll('[required]').forEach(function(e){if(!String(e.value).trim()){e.classList.add('invalid');bad.push(e)}
+  form.querySelectorAll('[required]').forEach(function(e){if(isHidden(e))return;if(!String(e.value).trim()){e.classList.add('invalid');bad.push(e)}
     else if(e.type==='email'&&!/^\S+@\S+\.\S+$/.test(e.value)){e.classList.add('invalid');bad.push(e)}});
-  form.querySelectorAll('.yn[data-req]').forEach(function(y){if(!radioVal(y.dataset.yn)){y.classList.add('bad');bad.push(y)}});
+  form.querySelectorAll('.yn[data-req]').forEach(function(y){if(isHidden(y))return;if(!radioVal(y.dataset.yn)){y.classList.add('bad');bad.push(y)}});
+  var extraMsg='';
+  if(structure()==='portfolio'){
+    var full=0;Array.prototype.forEach.call(pfBody.children,function(tr){
+      var g=function(k){return tr.querySelector('[data-pf="'+k+'"]')}, any=false;
+      tr.querySelectorAll('[data-pf]').forEach(function(e){if(e.value.trim())any=true});
+      if(!any)return;
+      ['address','city','state'].forEach(function(k){if(!g(k).value.trim()){g(k).classList.add('invalid');bad.push(g(k))}});
+      if(g('address').value.trim()&&g('city').value.trim()&&g('state').value.trim())full++});
+    if(full<2){var first=pfBody.querySelector('[data-pf="address"]');first.classList.add('invalid');bad.push(first);extraMsg=' A portfolio needs at least two properties in Section III.'}
+  }
   form.querySelectorAll('.decl[data-decl]').forEach(function(d){if(!radioVal('G1_D_'+d.dataset.decl)){d.classList.add('bad');bad.push(d)}});
   var g2=document.querySelector('[data-k="G2 Name"]').value.trim();
   if(g2){['Guarantor 2 Signature','Guarantor 2 Printed Name'].forEach(function(k){var e=document.querySelector('[data-sig="'+k+'"]');if(!e.value.trim()){e.classList.add('invalid');bad.push(e)}})}
-  if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});show($('msg'),'err','Please complete the highlighted fields ('+bad.length+').');return false}
+  if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});show($('msg'),'err','Please complete the highlighted fields ('+bad.length+').'+extraMsg);return false}
   if(agree.disabled){terms.scrollIntoView({behavior:'smooth',block:'center'});show($('msg'),'err','Please read Section VII to the end before signing.');return false}
   if(!agree.checked){agree.parentNode.scrollIntoView({behavior:'smooth',block:'center'});show($('msg'),'err','Please check the box to confirm your electronic signature.');return false}
   return true}
@@ -451,18 +624,26 @@ function validateApp(form){
 function v(k){var e=document.querySelector('[data-k="'+k+'"]');return e?e.value.trim():''}
 function collect(){
   var F={};
-  document.querySelectorAll('#f-borrower [data-k]').forEach(function(e){if(e.value.trim())F[e.dataset.k]=e.value.trim()});
+  document.querySelectorAll('#f-borrower [data-k]').forEach(function(e){if(!isHidden(e)&&e.value.trim())F[e.dataset.k]=e.value.trim()});
   var pqL='abcdefg', q=[];document.querySelectorAll('.yn[data-yn^="PQ_"]').forEach(function(y,i){q.push(y.querySelector('span').textContent.trim()+' '+(radioVal(y.dataset.yn)||'-'))});
   F['Property Questionnaire']=q.join('\n');
   ['Permit Required','Usage Changing'].forEach(function(n){var r=radioVal(n);if(r)F[n]=r});
   var su=[];document.querySelectorAll('[data-su]').forEach(function(e){if(e.value)su.push(e.dataset.su+': '+e.value)});if(su.length)F['Sources & Uses']=su.join('\n');
-  var rows=[];pfBody.querySelectorAll('tr').forEach(function(tr,i){var cells=[];var any=false;tr.querySelectorAll('input').forEach(function(e){if(e.value)any=true;cells.push(e.dataset.pf+': '+(e.value||'-'))});if(any)rows.push((i+1)+'. '+cells.join(' | '))});
-  if(rows.length)F['Portfolio Schedule']=rows.join('\n');
-  var tot=[];document.querySelectorAll('[data-pft]').forEach(function(e){if(e.value)tot.push(e.dataset.pft+': '+e.value)});if(tot.length)F['Portfolio Totals']=tot.join(' | ');
+  var mode=structure();
+  F['Request Structure']=$('structSel').value;
+  if(mode==='single') F['Number of Properties']='1';
+  if(mode==='portfolio'){
+    var R=pfRows(); F['Number of Properties']=String(R.length); F['Properties JSON']=JSON.stringify(R);
+    F['Portfolio Schedule']=R.map(function(o,i){return (i+1)+'. '+pfLine(o)+' | '+PFK.slice(4).map(function(k){return k[1]+': '+(o[k[0]]||'-')}).join(' | ')}).join('\n');
+    var tot=[];document.querySelectorAll('[data-pft]').forEach(function(e){if(e.value)tot.push(e.dataset.pft+': '+e.value)});if(tot.length)F['Portfolio Totals']=tot.join(' | ');
+    F['Portfolio Addresses']=R.map(pfLine).join('\n');
+  }
   ['G1','G2'].forEach(function(g){var d=[];document.querySelectorAll('.decl[data-decl]').forEach(function(x){var a=radioVal(g+'_D_'+x.dataset.decl);if(a)d.push(x.dataset.decl+'. '+x.firstElementChild.textContent.slice(3)+' '+a)});if(d.length)F[g+' Declarations']=d.join('\n')});
   // fields the backend, portal and admin console already use
   F['Name']=v('G1 Name'); F['Email']=v('G1 Email'); F['Phone']=v('G1 Phone'); F['Company']=v('Borrower Name');
   F['Property Address']=[v('Street Address'),v('City'),[v('State'),v('Zip')].join(' ').trim()].filter(String).join(', ');
+  if(mode==='portfolio'){var R2=pfRows(),n=R2.length;
+    F['Property Address']=v('Portfolio Name')?v('Portfolio Name')+' ('+n+' properties)':'Portfolio of '+n+': '+R2[0].address+', '+R2[0].city+(n>1?' + '+(n-1)+' more':'');}
   F['Loan Purpose']=v('Loan Type'); F['Loan Amount']=v('Loan Amount Requested');
   if(v('Purchase Price')||v('As-Is Value')) F['Value']=v('Purchase Price')||v('As-Is Value');
   if(v('Current Debt Amount')) F['Existing Debt']=v('Current Debt Amount');
@@ -490,40 +671,45 @@ function loadPdfLib(){ if(window.PDFLib) return Promise.resolve(); return new Pr
 function pdfClean(x){ return String(x==null?'':x).replace(/[‐-―]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x0A\x20-\x7E\xA0-\xFF]/g,'').trim() }
 var pdfToday=(function(d){return ('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2)+'/'+d.getFullYear()})(new Date());
 function fmtDate(x){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x||''); return m? m[2]+'/'+m[3]+'/'+m[1] : (x||'') }
-function buildAppPdf(){
+function buildAppPdf(P,ctx){
+  ctx=ctx||{};
+  var g=function(k){return P?String(P[k]||''):v(k)};
   return loadPdfLib().then(function(){return fetch(APP_PDF_URL).then(function(r){if(!r.ok)throw new Error('pdf '+r.status);return r.arrayBuffer()})})
   .then(function(bytes){return PDFLib.PDFDocument.load(bytes)}).then(function(pdf){
-    var form=pdf.getForm();
+    var form=pdf.getForm(), mode=structure();
     function T(n,val,size){ val=pdfClean(val); if(!val) return; try{var f=form.getTextField(n),ml=f.getMaxLength(); if(ml!==undefined&&val.length>ml) f.setMaxLength(undefined); f.setText(val); if(size) f.setFontSize(size)}catch(e){} }
     function D(n,val){ val=pdfClean(val); if(!val) return; try{var d=form.getDropdown(n); if(d.getOptions().indexOf(val)===-1) d.addOptions([val]); d.select(val)}catch(e){} }
     function R(n,val){ if(val!=='Yes'&&val!=='No') return; try{form.getRadioGroup(n).select(val)}catch(e){} }
     var q=function(sel){var e=document.querySelector(sel);return e?e.value.trim():''};
-    T('Borrower_Name',v('Borrower Name')); T('Loan_Amount_Requested',v('Loan Amount Requested'));
-    D('Loan_Product',v('Loan Product')); D('Term_Requested',v('Term Requested')); D('Loan_Type',v('Loan Type'));
-    T('Current_Debt_Amount',v('Current Debt Amount'));
-    T('Property_Address',v('Street Address')); T('Property_City',v('City')); T('Property_State',v('State')); T('Property_Zip',v('Zip'));
-    D('Property_Type',v('Property Type')); T('Number_of_Units',v('Number of Units')); T('Acquisition_Date',fmtDate(v('Acquisition Date')));
+    T('Borrower_Name',g('Borrower Name')); T('Loan_Amount_Requested',g('Loan Amount Requested'));
+    D('Loan_Product',v('Loan Product')); D('Term_Requested',v('Term Requested')); D('Loan_Type',g('Loan Type'));
+    T('Current_Debt_Amount',g('Current Debt Amount'));
+    D('Request_Structure',$('structSel').value); T('Number_of_Properties',$('nProps').value||(mode==='single'?'1':''));
+    if(mode==='portfolio'){ T('Property_Address','Portfolio - see Section III'+(v('Portfolio Name')?' ('+v('Portfolio Name')+')':''),7.5); }
+    else { T('Property_Address',g('Street Address')); T('Property_City',g('City')); T('Property_State',g('State')); T('Property_Zip',g('Zip')); }
+    D('Property_Type',g('Property Type')); T('Number_of_Units',g('Number of Units')); T('Number_of_Lots',g('Number of Lots')); T('Acquisition_Date',fmtDate(g('Acquisition Date')));
     [['Purchase_Price','Purchase Price'],['Annual_Taxes','Annual Taxes'],['Assignment_Fee','Assignment Fee'],['Annual_Insurance','Annual Insurance'],
      ['As_Is_Value','As-Is Value'],['Annual_HOA','Annual HOA'],['ARV','ARV'],['Annualized_Rent','Annualized Rent'],['Construction_Budget','Construction Budget']]
-      .forEach(function(m){T(m[0],v(m[1]))});
-    'abcdefg'.split('').forEach(function(l){R('Property_Q'+l,radioVal('PQ_'+l))});
+      .forEach(function(m){T(m[0],g(m[1]))});
+    'abcdefg'.split('').forEach(function(l){R('Property_Q'+l,P?P.pq[l]:radioVal('PQ_'+l))});
     R('Permit_Required',radioVal('Permit Required')); R('Usage_Changing',radioVal('Usage Changing'));
     var SU={'Source: Senior Loan':'SU_Src_Senior_Loan','Source: Borrower Cash Equity':'SU_Src_Cash_Equity','Source: Land Equity':'SU_Src_Land_Equity',
       'Source: Mezzanine / Preferred Equity':'SU_Src_Mezz_Pref','Source: Seller Financing':'SU_Src_Seller_Financing','Source: Other Sources':'SU_Src_Other',
       'Use: Land / Acquisition':'SU_Use_Land','Use: Hard Costs':'SU_Use_Hard_Costs','Use: Soft Costs':'SU_Use_Soft_Costs','Use: Contingency':'SU_Use_Contingency',
       'Use: Closing & Financing Costs':'SU_Use_Closing_Financing','Use: Interest Reserve / Other':'SU_Use_Interest_Reserve_Other','Total Sources':'SU_Total_Sources','Total Uses':'SU_Total_Uses'};
-    document.querySelectorAll('[data-su]').forEach(function(e){ if(SU[e.dataset.su]) T(SU[e.dataset.su],e.value) });
+    if(!P||P.uid===0) document.querySelectorAll('[data-su]').forEach(function(e){ if(SU[e.dataset.su]) T(SU[e.dataset.su],e.value) });
     var extra=[['Financing type',v('Financing Type')],['Timeline',v('Timeline')],['Sponsor experience',v('Sponsor Experience')],
       ['Presented to other lenders',v('Previously Presented')+(v('Previously Presented')==='Yes'?' ('+[v('Which Lenders'),v('Presented How Long Ago'),v('How Many Lenders')?v('How Many Lenders')+' lenders':''].filter(String).join(', ')+')':'')]]
       .filter(function(x){return x[1]}).map(function(x){return x[0]+': '+x[1]}).join('  |  ');
-    var desc=[v('Project Description'),extra].filter(String).join('\n');
-    T('Project_Description',desc, desc.length>420?6.5:(desc.length>240?7.5:9));
-    T('Portfolio_Property_Count',v('Portfolio Property Count'));
-    var PF={'Address':'Address','Property Type':'Type','Units':'Units','Acq. Date':'Acq_Date','Purchase Price':'Purchase_Price','As-Is Value':'As_Is_Value','Annual Rent':'Annual_Rent','Current Debt':'Current_Debt'};
-    var n=0; pfBody.querySelectorAll('tr').forEach(function(tr){ var any=false; tr.querySelectorAll('input').forEach(function(e){if(e.value.trim())any=true}); if(!any||n>=23) return; n++;
-      var nn=(n<10?'0':'')+n; tr.querySelectorAll('input[data-pf]').forEach(function(e){ var val=e.dataset.pf==='Acq. Date'?fmtDate(e.value):e.value; T('Portfolio_'+nn+'_'+PF[e.dataset.pf],val,7) }) });
-    var PT={'Units':'Units','Purchase Price':'Purchase_Price','As-Is Value':'As_Is_Value','Annual Rent':'Annual_Rent','Current Debt':'Current_Debt'};
-    document.querySelectorAll('[data-pft]').forEach(function(e){T('Portfolio_Total_'+PT[e.dataset.pft],e.value,7)});
+    var multiNote=ctx.multiNote||'';
+    var desc=[P&&P['Property Notes']?'This property: '+P['Property Notes']:'',v('Project Description'),multiNote,extra].filter(String).join('\n');
+    T('Project_Description',desc, desc.length>700?6.5:(desc.length>400?7.5:9));
+    var PF={'address':'Address','type':'Type','units':'Units','lots':'Lots','acqDate':'Acq_Date','price':'Purchase_Price','asIs':'As_Is_Value','rent':'Annual_Rent','debt':'Current_Debt'};
+    var rows=mode==='portfolio'?pfRows():[], MAXR=22;
+    rows.slice(0,MAXR).forEach(function(o,i){ var nn=(i<9?'0':'')+(i+1);
+      Object.keys(PF).forEach(function(k){ var val=k==='address'?pfLine(o):(k==='acqDate'?fmtDate(o[k]):o[k]); T('Portfolio_'+nn+'_'+PF[k],val,k==='address'&&String(val).length>34?5.5:7) }) });
+    var PT={'Units':'Units','Lots':'Lots','Purchase Price':'Purchase_Price','As-Is Value':'As_Is_Value','Annual Rent':'Annual_Rent','Current Debt':'Current_Debt'};
+    if(mode==='portfolio') document.querySelectorAll('[data-pft]').forEach(function(e){T('Portfolio_Total_'+PT[e.dataset.pft],e.value,7)});
     ['G1','G2'].forEach(function(g){
       var GM=[['Name','Name'],['Equity_Ownership','Equity Ownership %'],['DOB','Date of Birth'],['Address','Present Address'],['Phone','Phone'],['Email','Email'],
         ['Credit_Score','Credit Score'],['Liquid_Assets','Liquid Assets'],['Properties_Owned','Number of Properties Owned'],['Properties_Value','Total Value of Properties Owned'],
@@ -543,7 +729,26 @@ function buildAppPdf(){
     pdf.catalog.delete(PDFLib.PDFName.of('AcroForm'));
     pdf.setTitle('ATZI Advisory - Borrower Loan Application'); pdf.setAuthor('ATZI Capital Group LLC d/b/a ATZI Advisory');
     pdf.setSubject('Signed electronically '+new Date().toISOString());
-    return pdf.saveAsBase64();
+    if(rows.length<=MAXR) return pdf.saveAsBase64();
+    return Promise.all([pdf.embedFont(PDFLib.StandardFonts.Helvetica),pdf.embedFont(PDFLib.StandardFonts.HelveticaBold)]).then(function(fs){
+      var fr=fs[0],fb=fs[1],navy=PDFLib.rgb(12/255,26/255,46/255),ink=PDFLib.rgb(27/255,36/255,54/255),mut=PDFLib.rgb(107/255,122/255,147/255);
+      var rest=rows.slice(MAXR), per=38, pages=Math.ceil(rest.length/per);
+      var cols=[['#',22],['Property address',196],['Type',70],['Units',32],['Lots',30],['Purchase',62],['As-is',62],['Rent / yr',50],['Debt',0]];
+      for(var pg=0;pg<pages;pg++){
+        var page=pdf.addPage([612,792]), y=740;
+        page.drawRectangle({x:40,y:y-4,width:532,height:20,color:navy});
+        page.drawText('III.  Portfolio Schedule (continued)'+(pages>1?' - page '+(pg+1)+' of '+pages:''),{x:50,y:y+3,size:9,font:fb,color:PDFLib.rgb(1,1,1)});
+        y-=24; var x=40; cols.forEach(function(c){page.drawText(c[0],{x:x+2,y:y,size:7,font:fb,color:navy});x+=c[1]}); y-=14;
+        rest.slice(pg*per,(pg+1)*per).forEach(function(o,j){
+          var n=MAXR+pg*per+j+1, vals=[String(n),pfLine(o),o.type,o.units,o.lots,o.price,o.asIs,o.rent,o.debt]; x=40;
+          vals.forEach(function(t,k){t=pdfClean(t||'');var w=cols[k][1]||70,sz=7;while(sz>5&&fr.widthOfTextAtSize(t,sz)>w-4)sz-=0.5;
+            while(t&&fr.widthOfTextAtSize(t,sz)>w-4)t=t.slice(0,-1);page.drawText(t,{x:x+2,y:y,size:sz,font:fr,color:k?ink:mut});x+=cols[k][1]});
+          page.drawLine({start:{x:40,y:y-4},end:{x:572,y:y-4},thickness:.4,color:PDFLib.rgb(.89,.91,.95)}); y-=17;
+        });
+        page.drawText('ATZI Capital Group LLC d/b/a ATZI Advisory  -  Confidential  -  Schedule attached to the Borrower Loan Application',{x:40,y:30,size:6.5,font:fr,color:mut});
+      }
+      return pdf.saveAsBase64();
+    });
   });
 }
 
@@ -554,42 +759,95 @@ function step(n){[1,2,3].forEach(function(i){var s=$('st'+i);s.classList.toggle(
 function setBar(p){$('prog').querySelector('i').style.width=Math.max(0,Math.min(100,p))+'%'}
 
 /* submit application */
+function slug(t){return String(t||'').replace(/[^A-Za-z0-9 .,&'-]/g,'').replace(/\s+/g,' ').trim()}
+/* per-property fields for a multi-asset application (each becomes its own deal) */
+function dealFields(base,P,i,all,gid){
+  var F=JSON.parse(JSON.stringify(base)), N=all.length;
+  ['P1 Borrower Entity','P1 Loan Amount','P1 Loan Type','P1 Current Debt'].forEach(function(k){delete F[k]});
+  PROPKEYS.concat(['Construction Budget']).forEach(function(k){if(P[k])F[k]=P[k];else delete F[k]});
+  F['Borrower Name']=P['Borrower Name']; F['Company']=P['Borrower Name'];
+  F['Loan Amount Requested']=P['Loan Amount Requested']; F['Loan Amount']=P['Loan Amount Requested'];
+  F['Loan Type']=P['Loan Type']; F['Loan Purpose']=P['Loan Type'];
+  if(P['Current Debt Amount']){F['Current Debt Amount']=P['Current Debt Amount'];F['Existing Debt']=P['Current Debt Amount']}else{delete F['Current Debt Amount'];delete F['Existing Debt']}
+  F['Property Address']=P['Property Address'];
+  if(P['Purchase Price']||P['As-Is Value']) F['Value']=P['Purchase Price']||P['As-Is Value']; else delete F['Value'];
+  F['Property Questionnaire']=PQ.map(function(q,j){var l='abcdefg'[j];return l+'. '+q+' '+(P.pq[l]||'-')}).join('\n');
+  if(P['Property Notes']) F['Property Notes']=P['Property Notes'];
+  F['Number of Properties']=String(N); F['Group Ref']=gid; F['Group Position']=(i+1)+' of '+N;
+  F['Total Loan Amount (all properties)']=v('Loan Amount Requested');
+  F['Related Properties']=all.map(function(o,j){return (j+1)+'. '+o['Property Address']+(o['Loan Amount Requested']?' - '+o['Loan Amount Requested']:'')}).join('\n');
+  return F}
+
 $('f-borrower').addEventListener('submit',function(e){
   e.preventDefault(); $('msg').className='msg';
+  recalc();
   if(!validateApp(this)) return;
-  var c=collect(), F=c.fields, A=c.agreement, files=picked.slice(), btn=$('submitApp'), lbl=btn.textContent;
-  btn.disabled=true; btn.textContent=files.length?'Uploading 1 of '+files.length+'...':'Submitting...';
-  if(files.length){$('prog').classList.add('on');setBar(3)}
-  var folderId='',folderUrl='',names=[],pdfName='';
-  $('prog').classList.add('on'); setBar(3); btn.textContent='Preparing your application PDF...';
-  var job=post({action:'start',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,agreement:A}).then(function(r){
-    if(!r||!r.success) throw new Error((r&&r.error)||'start failed'); folderId=r.folderId; folderUrl=r.folderUrl;
-    return buildAppPdf().then(function(b64){
-      var nm='ATZI Loan Application - '+(v('Borrower Name')||'Borrower').replace(/[^A-Za-z0-9 .,&'-]/g,'').trim()+'.pdf';
-      return post({action:'file',folderId:folderId,fileName:nm,mimeType:'application/pdf',data:b64}).then(function(x){if(x&&x.success){names.push(nm);pdfName=nm}});
-    }).catch(function(e){ try{console.warn('PDF not created',e)}catch(z){} });
-  }).then(function(){
-    setBar(10); var chain=Promise.resolve();
-    files.forEach(function(f,i){chain=chain.then(function(){btn.textContent='Uploading '+(i+1)+' of '+files.length+'...';
-      var base=10+(i/files.length)*84, step=84/files.length;
+  var c=collect(), A=c.agreement, mode=structure(), files=picked.slice(), btn=$('submitApp'), lbl=btn.textContent;
+  var gid='', props=null, deals;
+  if(mode==='multi'){
+    props=propData(); gid='G'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+    deals=props.map(function(P,i){return {F:dealFields(c.fields,P,i,props,gid),P:P,
+      note:'Multiple-asset request: property '+(i+1)+' of '+props.length+'. Other properties: '+props.filter(function(x,j){return j!==i}).map(function(x){return x['Property Address']}).join('; ')}});
+  } else deals=[{F:c.fields,P:null,note:''}];
+  var N=deals.length;
+  btn.disabled=true; $('prog').classList.add('on'); setBar(3); btn.textContent='Preparing your application'+(N>1?'s':'')+'...';
+  var job=Promise.resolve();
+  // 1) one folder + one signed PDF per deal
+  deals.forEach(function(d,i){ job=job.then(function(){
+    btn.textContent=N>1?'Preparing property '+(i+1)+' of '+N+'...':'Preparing your application PDF...';
+    return post({action:'start',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:d.F,agreement:A}).then(function(r){
+      if(!r||!r.success) throw new Error((r&&r.error)||'start failed'); d.folderId=r.folderId; d.folderUrl=r.folderUrl; d.names=[]; d.copies={};
+      return buildAppPdf(d.P,{multiNote:d.note}).then(function(b64){
+        var who=slug(d.P?d.P['Borrower Name']:v('Borrower Name'))||'Borrower', where=d.P?' - '+slug(d.P['Street Address']):'';
+        var nm='ATZI Loan Application - '+who+where+'.pdf';
+        return post({action:'file',folderId:d.folderId,fileName:nm,mimeType:'application/pdf',data:b64}).then(function(x){if(x&&x.success){d.names.push(nm);d.pdf=nm}});
+      }).catch(function(e){ try{console.warn('PDF not created',e)}catch(z){} });
+    }).then(function(){setBar(3+7*(i+1)/N)});
+  })});
+  // 2) documents: uploaded once, to the first property they belong to; copied to the others by the backend
+  job=job.then(function(){
+    var chain=Promise.resolve(), uidIdx={};
+    if(props) props.forEach(function(P,i){uidIdx[String(P.uid)]=i});
+    files.forEach(function(f,i){chain=chain.then(function(){
+      var targets=(mode!=='multi'||!f._t||f._t==='all'||uidIdx[f._t]===undefined)?deals.map(function(x,j){return j}):[uidIdx[f._t]];
+      var d0=deals[targets[0]];
+      btn.textContent='Uploading '+(i+1)+' of '+files.length+'...';
+      var base=10+(i/files.length)*80, step=80/files.length;
+      var done=function(name){d0.names.push(name);targets.slice(1).forEach(function(j){var cp=deals[j].copies;(cp[d0.folderId]=cp[d0.folderId]||[]).push(name)});setBar(base+step)};
       if(window.ATZIUpload&&ATZIUpload.isLarge(f)){
-        return ATZIUpload.send(f,{ctx:'app',folderId:folderId},post,function(fr){setBar(base+fr*step);btn.textContent='Uploading '+(i+1)+' of '+files.length+' ('+Math.round(fr*100)+'%)...'})
-          .then(function(x){names.push(x.name);setBar(base+step)});
+        return ATZIUpload.send(f,{ctx:'app',folderId:d0.folderId},post,function(fr){setBar(base+fr*step);btn.textContent='Uploading '+(i+1)+' of '+files.length+' ('+Math.round(fr*100)+'%)...'})
+          .then(function(x){done(x.name)});
       }
-      return readFile(f).then(function(b){return post({action:'file',folderId:folderId,fileName:f.name,mimeType:f.type,data:b})})
-        .then(function(x){if(!x||!x.success)throw new Error('upload failed: '+f.name);names.push(f.name);setBar(base+step)})})});
+      return readFile(f).then(function(b){return post({action:'file',folderId:d0.folderId,fileName:f.name,mimeType:f.type,data:b})})
+        .then(function(x){if(!x||!x.success)throw new Error('upload failed: '+f.name);done(f.name)})})});
     return chain;
-  }).then(function(){btn.textContent='Finishing...';return post({action:'finish',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,folderId:folderId,folderUrl:folderUrl,fileNames:names,agreement:A,appPdf:pdfName})});
-  job.then(function(r){
-    if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
-    TOKEN=r.token||''; PORTAL=r.portal||('portal.html?id='+TOKEN); setBar(100);
-    if(!COLLECT_FEE_UPFRONT){
-      if(typeof gtag==='function'){gtag('event','generate_lead',{form_type:'Application',documents:files.length});gtag('event','borrower_application')}
-      $('doneTitle').textContent='Your application has been submitted';
-      $('doneText').innerHTML='Thank you. Your application has been received and is in review. A confirmation with your signed terms has been emailed to you (reference <b>'+TOKEN+'</b>).';
-      $('portalLink').href=PORTAL; $('ask').classList.add('hide'); step(3); $('msg').className='msg'; return;
+  });
+  // 3) finish each deal (multi-asset: linked as one group; one confirmation email at the end)
+  deals.forEach(function(d,i){ job=job.then(function(){
+    btn.textContent=N>1?'Submitting property '+(i+1)+' of '+N+'...':'Finishing...';
+    var copyFiles=Object.keys(d.copies).map(function(fid){return {from:fid,names:d.copies[fid]}});
+    return post({action:'finish',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:d.F,folderId:d.folderId,folderUrl:d.folderUrl,
+      fileNames:d.names,agreement:A,appPdf:d.pdf||'',copyFiles:copyFiles,group:gid?{id:gid,index:i,size:N}:null}).then(function(r){
+      if(!r||!r.success) throw new Error((r&&r.error)||'Failed'); d.token=r.token; d.portal=r.portal||('portal.html?id='+r.token); setBar(90+10*(i+1)/N)});
+  })});
+  job.then(function(){
+    var r=deals[0]; TOKEN=r.token||''; PORTAL=r.portal; setBar(100);
+    if(!COLLECT_FEE_UPFRONT||N>1){
+      if(typeof gtag==='function'){gtag('event','generate_lead',{form_type:'Application',documents:files.length,structure:mode,properties:N});gtag('event','borrower_application')}
+      if(N>1){
+        $('doneTitle').textContent='Your applications have been submitted';
+        $('doneText').innerHTML='Thank you. Your request for <b>'+N+' properties</b> has been received and is in review. Each property is its own loan request with its own portal. A confirmation with every portal link and your signed applications has been emailed to you.';
+        $('doneList').innerHTML=deals.map(function(d,i){return '<div class="dl"><div><b>Property '+(i+1)+'</b> &middot; '+String(d.P['Property Address']).replace(/</g,'&lt;')+'<small>Reference '+d.token+'</small></div><a class="btn sm" href="'+d.portal+'">Open portal</a></div>'}).join('');
+        $('doneList').classList.remove('hide'); $('portalLink').classList.add('hide');
+      } else {
+        $('doneTitle').textContent='Your application has been submitted';
+        $('doneText').innerHTML='Thank you. Your '+(mode==='portfolio'?'portfolio ':'')+'application has been received and is in review. A confirmation with your signed terms has been emailed to you (reference <b>'+TOKEN+'</b>).';
+        $('portalLink').href=PORTAL;
+      }
+      $('ask').classList.add('hide'); step(3); $('msg').className='msg'; return;
     }
     if(typeof gtag==='function'){gtag('event','application_saved',{documents:files.length})}
+    var F=deals[0].F;
     $('payBorrower').value=v('Borrower Name'); $('payAmount').value=v('Loan Amount Requested'); $('payProperty').value=F['Property Address'];
     var em=document.querySelector('[data-c="Email"]'); if(em&&!em.value) em.value=v('G1 Email');
     var ph=document.querySelector('[data-c="Phone"]'); if(ph&&!ph.value) ph.value=v('G1 Phone');

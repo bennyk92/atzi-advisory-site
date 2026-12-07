@@ -59,6 +59,16 @@ input[type=text]{width:100%;padding:13px 15px;border:1px solid var(--line);borde
 .drop input{display:none}
 .drop .t{font-weight:600;color:var(--ink);font-size:.93rem}
 .drop .s{font-size:.79rem;color:var(--muted);margin-top:4px}
+.pscroll{overflow-x:auto}
+.ptab{width:100%;border-collapse:collapse;font-size:.86rem}
+.ptab th{background:#173463;color:#fff;font-weight:600;text-align:left;padding:8px 10px;font-size:.78rem;white-space:nowrap}
+.ptab td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.ptab td.a{white-space:normal;min-width:200px}
+.ptab tr.tot td{font-weight:700;border-top:1.5px solid var(--navy);border-bottom:none}
+.relrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.relrow:last-child{border-bottom:none}
+.relrow small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.relrow .here{font-size:.78rem;font-weight:700;color:#12A87B;text-transform:uppercase;letter-spacing:.06em}
 .note{background:#F4F7FC;border-left:3px solid var(--blue);border-radius:0 9px 9px 0;padding:13px 16px;font-size:.92rem;color:#3a475c}
 .msg{padding:13px 16px;border-radius:9px;font-size:.92rem;margin-bottom:14px;display:none}
 .msg.ok{display:block;background:#E9F6EF;color:#1B6B47;border:1px solid #BFE3D0}
@@ -132,6 +142,18 @@ body{background:var(--soft)}
         <div id="pCloseWrap" class="hide"><div class="l">Target close</div><div class="v" id="pClose">&#8212;</div></div>
       </div>
       <div class="hide" id="pPdfWrap" style="margin-top:16px"><button type="button" class="btn" id="pPdf">Download your application (PDF)</button></div>
+    </div>
+
+    <div class="card hide" id="propsWrap">
+      <h2 id="propsTitle">Properties in this request</h2>
+      <div class="sub" id="propsSub"></div>
+      <div class="pscroll"><table class="ptab" id="propsTab"></table></div>
+    </div>
+
+    <div class="card hide" id="relWrap">
+      <h2>Your other properties</h2>
+      <div class="sub">Each property in your request is handled as its own loan with its own portal. Open any of them here.</div>
+      <div id="relList"></div>
     </div>
 
     <div class="card" id="nextWrap">
@@ -226,6 +248,7 @@ function render(d){
   $('pAmt').textContent=money(d.loanAmount)||'\u2014';
   $('pPurp').textContent=d.purpose||'\u2014';
   renderConds(d.conditions||[]);
+  renderProps(d);
   $('pPdfWrap').classList.toggle('hide',!d.hasPdf);
   $('pStage').textContent=d.stage||'Received';
   if(d.targetClose){$('pClose').textContent=d.targetClose;$('pCloseWrap').classList.remove('hide')}
@@ -259,6 +282,26 @@ function render(d){
   }
 }
 
+function renderProps(d){
+  var P=d.properties||[];
+  if(P.length){
+    $('propsWrap').classList.remove('hide');
+    $('propsTitle').textContent=(d.portfolioName?d.portfolioName+' \u2014 ':'')+'Portfolio of '+P.length+' properties';
+    $('propsSub').textContent='One loan request secured by every property below.';
+    var num=function(x){var n=parseFloat(String(x||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n};
+    var sum=function(k){return P.reduce(function(a,x){return a+num(x[k])},0)};
+    $('propsTab').innerHTML='<tr><th>#</th><th>Property</th><th>Type</th><th>Units</th><th>Lots</th><th>As-is value</th><th>Current debt</th></tr>'+
+      P.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td class="a">'+esc([x.address,x.city,[x.state,x.zip].filter(String).join(' ')].filter(String).join(', '))+'</td><td>'+esc(x.type||'')+'</td><td>'+esc(x.units||'')+'</td><td>'+esc(x.lots||'')+'</td><td>'+esc(money(x.asIs))+'</td><td>'+esc(money(x.debt))+'</td></tr>'}).join('')+
+      '<tr class="tot"><td></td><td>Totals</td><td></td><td>'+(sum('units')||'')+'</td><td>'+(sum('lots')||'')+'</td><td>'+(sum('asIs')?money(sum('asIs')):'')+'</td><td>'+(sum('debt')?money(sum('debt')):'')+'</td></tr>';
+  }
+  var R=d.related||[];
+  if(R.length>1){
+    $('relWrap').classList.remove('hide');
+    $('relList').innerHTML=R.map(function(x,i){
+      return '<div class="relrow"><div><b>Property '+(i+1)+'</b> &middot; '+esc(x.property)+'<small>'+esc(money(x.amount))+(x.amount?' &middot; ':'')+esc(x.stage)+' &middot; Ref '+esc(x.token)+'</small></div>'+
+        (x.current?'<span class="here">You are here</span>':'<a class="btn sm" href="portal.html?id='+encodeURIComponent(x.token)+'">Open portal</a>')+'</div>'}).join('');
+  }
+}
 function money(v){var n=String(v==null?'':v).replace(/[^0-9.]/g,'');if(!n)return v||'';return '$'+Math.round(parseFloat(n)).toLocaleString('en-US')}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function renderConds(list){
