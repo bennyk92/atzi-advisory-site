@@ -163,3 +163,7 @@ footer a:hover{color:#fff}
   .g2,.g3,.g4,.fgrid{grid-template-columns:1fr}
   .prod{flex-direction:column;gap:6px}.prod .meta{text-align:left}
 }
+
+/* hidden admin entry: an invisible spot in the bottom-right corner of the footer */
+footer{position:relative}
+footer a[href="admin.html"]{position:absolute!important;right:0;bottom:0;width:28px;height:28px;margin:0!important;padding:0!important;font-size:0!important;line-height:0;color:transparent!important;background:transparent;cursor:default;display:block!important;overflow:hidden}
