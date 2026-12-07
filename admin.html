@@ -120,6 +120,7 @@ a.folder{font-size:.82rem;color:var(--blue)}
   <div id="list"></div>
 </div>
 
+<script src="js/bigupload.js"></script>
 <script>
 var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
 var pass='', DEALS=[], STAGES=[], OUTCOMES=[], PARTNERS=[], LENDERS=[];
@@ -421,6 +422,7 @@ function bind(){
         var fs=($('aup-'+t)||{}).files||[]; if(!fs.length){alert('Choose the files first.');return}
         var lbl0=b.textContent; b.disabled=true; var chain=Promise.resolve(), n=0;
         Array.prototype.forEach.call(fs,function(f){chain=chain.then(function(){b.textContent='Uploading '+(++n)+'/'+fs.length;
+          if(window.ATZIUpload&&ATZIUpload.isLarge(f)) return ATZIUpload.send(f,{ctx:'admin',token:t},post,function(fr){b.textContent='Uploading '+n+'/'+fs.length+' ('+Math.round(fr*100)+'%)'});
           return new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(){res(String(rd.result).split(',')[1])};rd.onerror=rej;rd.readAsDataURL(f)})
           .then(function(data){return post({action:'adminUpload',token:t,fileName:f.name,mimeType:f.type,data:data})}).then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Upload failed')})})});
         chain.then(function(){note($('msg'),'ok',fs.length+' document(s) added to the deal. Lenders will see them in their deal rooms.')})

@@ -74,6 +74,7 @@ body{background:var(--soft)}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FQ5RT74VH5"></script>
+<script src="js/bigupload.js"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -170,7 +171,7 @@ body{background:var(--soft)}
       <label class="drop" id="drop">
         <input type="file" id="files" multiple>
         <div class="t">Click to choose files, or drag them here</div>
-        <div class="s">Up to 35 MB per file</div>
+        <div class="s">Up to 5 GB per file</div>
       </label>
       <div id="queue" style="margin-top:12px"></div>
       <button class="btn sm hide" id="upBtn" style="margin-top:12px">Upload</button>
@@ -274,10 +275,12 @@ function renderConds(list){
 }
 function readB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(',')[1])};r.onerror=rej;r.readAsDataURL(f)})}
 function upCond(id,fs,inp){
-  var list=Array.prototype.slice.call(fs).filter(function(f){if(f.size>35*1024*1024){alert(f.name+' is over 35 MB. Please email it to us.');return false}return true});
+  var list=Array.prototype.slice.call(fs).filter(function(f){if(f.size>5*1024*1024*1024){alert(f.name+' is over 5 GB. Please email us about it.');return false}return true});
   if(!list.length)return; var lab=inp.parentNode, m=$('condMsg'); m.className='msg';
   lab.style.pointerEvents='none'; var chain=Promise.resolve();
   list.forEach(function(f,i){chain=chain.then(function(){lab.firstChild.textContent='Uploading '+(i+1)+'/'+list.length;
+    if(window.ATZIUpload&&ATZIUpload.isLarge(f)) return ATZIUpload.send(f,{ctx:'portal',token:token,conditionId:id},post,function(fr){lab.firstChild.textContent='Uploading '+(i+1)+'/'+list.length+' ('+Math.round(fr*100)+'%)'})
+      .then(function(x){return post({action:'portalUpload',token:token,conditionId:id,fileName:x.name,prefixed:true})}).then(function(r){if(!r||!r.success)throw new Error('fail')});
     return readB64(f).then(function(b){return post({action:'portalUpload',token:token,conditionId:id,fileName:f.name,mimeType:f.type,data:b})})
       .then(function(r){if(!r||!r.success)throw new Error('fail')})})});
   chain.then(function(){m.className='msg ok';m.textContent=list.length+' file'+(list.length>1?'s':'')+' received. A receipt has been emailed to you and your advisor has been notified.';
@@ -318,7 +321,7 @@ function renderQ(){
 }
 function add(fs){
   Array.prototype.forEach.call(fs,function(f){
-    if(f.size>35*1024*1024){alert(f.name+' is over 35 MB. Please email it to us.');return}
+    if(f.size>5*1024*1024*1024){alert(f.name+' is over 5 GB. Please email us about it.');return}
     queue.push(f);
   });
   renderQ();
@@ -336,6 +339,11 @@ upBtn.onclick=function(){
   list.forEach(function(f,i){
     chain=chain.then(function(){
       upBtn.innerHTML='<span class="spin"></span>Uploading '+(i+1)+' of '+total;
+      if(window.ATZIUpload&&ATZIUpload.isLarge(f)){
+        return ATZIUpload.send(f,{ctx:'portal',token:token},post,function(fr){upBtn.innerHTML='<span class="spin"></span>Uploading '+(i+1)+' of '+total+' ('+Math.round(fr*100)+'%)'})
+          .then(function(x){return post({action:'portalUpload',token:token,fileName:x.name,prefixed:true})})
+          .then(function(res){ if(!res||!res.success) throw new Error('fail'); done++; });
+      }
       return new Promise(function(res,rej){
         var r=new FileReader();
         r.onload=function(){res(r.result.split(',')[1])};

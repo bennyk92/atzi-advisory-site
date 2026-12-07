@@ -110,7 +110,7 @@ textarea{min-height:80px;resize:vertical}
         </div>
         <div class="card">
           <h2>Upload to ATZI</h2>
-          <div class="sub">Term sheets, LOIs or your conditions list. Only you and ATZI see your uploads.</div>
+          <div class="sub">Term sheets, LOIs or your conditions list, up to 5 GB. Only you and ATZI see your uploads.</div>
           <select id="uKind"><option>Term sheet</option><option>LOI</option><option>Conditions list</option><option>Other</option></select>
           <input type="file" id="uFile" style="margin-top:10px">
           <div class="rowb"><button class="btn ghost" id="uSend">Upload</button></div>
@@ -120,6 +120,7 @@ textarea{min-height:80px;resize:vertical}
     <p style="font-size:.78rem;color:var(--muted);margin-top:4px">This deal room is private to you and is provided under ATZI&rsquo;s Lender Network Agreement. Borrower information is confidential.</p>
   </div>
 </div></section>
+<script src="js/bigupload.js"></script>
 <script>
 var URL_='https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
 var R=(new URLSearchParams(location.search).get('r')||'').replace(/[^A-Za-z0-9]/g,''), DATA=null;
@@ -154,6 +155,7 @@ function dl(id,b){
   var l=b?b.textContent:''; if(b){b.disabled=true;b.textContent='Preparing...'}
   return post({action:'roomFile',id:id}).then(function(r){
     if(!r||!r.success) throw new Error((r&&r.error)||'Download failed');
+    if(r.url){ var w=document.createElement('a'); w.href=r.url; w.target='_blank'; w.rel='noopener'; document.body.appendChild(w); w.click(); w.remove(); return; }
     var bin=atob(r.data),arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
     var u=URL.createObjectURL(new Blob([arr],{type:r.mime||'application/octet-stream'})),a=document.createElement('a');
     a.href=u;a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);
@@ -171,8 +173,15 @@ $('bInt').onclick=function(){send('Interested',$('mText').value.trim(),this)};
 $('bPass').onclick=function(){var why=prompt('Optional: tell us why you are passing (it helps us send better deals).',''); if(why===null)return; send('Pass',why,this)};
 $('uSend').onclick=function(){
   var f=$('uFile').files[0], btn=this; if(!f){$('uFile').click();return}
-  if(f.size>30*1024*1024){show('err','Please keep uploads under 30 MB, or email the file to ben.k@atziadvisory.com.');return}
+  if(f.size>5*1024*1024*1024){show('err','Please keep uploads under 5 GB.');return}
   var l=btn.textContent; btn.disabled=true; btn.textContent='Uploading...';
+  if(window.ATZIUpload&&ATZIUpload.isLarge(f)){
+    ATZIUpload.send(f,{ctx:'room',kind:$('uKind').value},post,function(fr){btn.textContent='Uploading '+Math.round(fr*100)+'%'})
+      .then(function(x){return post({action:'roomUpload',kind:$('uKind').value,fileName:x.name,prefixed:true})})
+      .then(function(r){ if(!r||!r.success) throw new Error((r&&r.error)||'Upload failed'); show('ok','Uploaded. ATZI has been notified.'); $('uFile').value=''; load(); })
+      .catch(function(e){show('err',esc(e.message))}).finally(function(){btn.disabled=false;btn.textContent=l});
+    return;
+  }
   var rd=new FileReader(); rd.onload=function(){
     post({action:'roomUpload',kind:$('uKind').value,fileName:f.name,mimeType:f.type,data:String(rd.result).split(',')[1]}).then(function(r){
       if(!r||!r.success) throw new Error((r&&r.error)||'Upload failed'); show('ok','Uploaded. ATZI has been notified.'); $('uFile').value=''; load();
