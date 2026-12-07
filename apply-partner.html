@@ -136,6 +136,7 @@ textarea{resize:vertical;min-height:96px}
       <div>
         <div class="msg" id="msg"></div>
 <form id="f-partner" novalidate>
+          <input type="text" id="hp_web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div class="ptitle">Referral Partner Application &amp; Agreement</div>
           <div class="psec">I. Referral Partner Information</div>
           <div class="fgrid">
@@ -166,7 +167,7 @@ textarea{resize:vertical;min-height:96px}
             <div class="field"><label>Title <span class="req">*</span></label><input data-s="Title" required></div>
             <div class="field"><label>Date</label><input class="today" readonly></div>
           </div>
-          <div class="consent"><input type="checkbox" id="pAgree" disabled><label for="pAgree" style="font-weight:400;margin:0">I have read and agree to the Referral Partner Agreement, including the 20% Referral Fee on ATZI&rsquo;s Advisory Fee only, the hold harmless in Section 5, and ATZI&rsquo;s full communication with the borrower until closing. I intend my typed name to be my electronic signature.</label></div>
+          <div class="consent"><input type="checkbox" id="pAgree" disabled><label for="pAgree" style="font-weight:400;margin:0">I have read and agree to the Referral Partner Agreement, including the 20% Referral Fee on ATZI&rsquo;s Advisory Fee only, the hold harmless in Section 5, and ATZI&rsquo;s full communication with the borrower until closing, and the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>. I intend my typed name to be my electronic signature.</label></div>
           <button type="submit" class="btn lg" id="pSubmit">Sign &amp; become a partner</button>
           <p class="formnote">A signed copy is emailed to you. Referred borrowers apply and sign directly with ATZI Advisory.</p>
         </form>
@@ -383,7 +384,8 @@ function send(form){
 var URL_ = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
 var VERSION = 'referral-2026-12-07';
 function $(i){return document.getElementById(i)}
-function post(b){return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+var T0=Date.now();
+function post(b){b.hp=(document.getElementById('hp_web')||{}).value||'';b.t=Date.now()-T0;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 var form=$('f-partner'), msg=$('msg'); if(!form) return;
 var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
 form.querySelectorAll('.today').forEach(function(i){i.value=today});
@@ -433,7 +435,7 @@ form.addEventListener('submit',function(e){
       <div><h4>Financing</h4>
         <a href="financing.html">Bridge</a><a href="financing.html">Hard Money</a><a href="financing.html">Construction</a><a href="financing.html">Conventional</a><a href="financing.html">Refinance</a></div>
       <div><h4>Company</h4>
-        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a></div>
+        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
       <div><h4>Get Started</h4>
         <a href="apply-borrower.html">Borrower Application</a><a href="apply-lender.html">Lender Registration</a><a href="apply-partner.html">Referral Partners</a><a href="portal.html">Client Portal</a>
         <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a></div>

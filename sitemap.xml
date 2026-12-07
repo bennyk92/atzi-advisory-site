@@ -8,4 +8,6 @@
   <url><loc>https://atziadvisory.com/process.html</loc></url>
   <url><loc>https://atziadvisory.com/what-we-do.html</loc></url>
   <url><loc>https://atziadvisory.com/who-we-serve.html</loc></url>
+  <url><loc>https://atziadvisory.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://atziadvisory.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

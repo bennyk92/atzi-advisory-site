@@ -170,7 +170,8 @@ textarea{resize:vertical;min-height:84px}
         <div class="f"><label>Loan amount</label><input data-q="Loan Amount" data-money placeholder="$"></div>
         <div class="f"><label>Loan type</label><select data-q="Loan Purpose"><option value="">Select&hellip;</option><option>Purchase</option><option>Refinance - Cash Out</option><option>Refinance - Rate and Term</option><option>Construction</option><option>Not sure yet</option></select></div></div>
       <div class="f"><label>What would you like to talk about? <span class="req">*</span></label><textarea data-q="Message" required rows="3"></textarea></div>
-      <div class="actions" style="margin-top:14px"><button type="submit" class="btn" id="askSend">Send request</button><span class="askok hide" id="askOk">Thanks. We&rsquo;ll be in touch within one business day.</span></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:10px">By sending, you agree to our <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
+      <div class="actions" style="margin-top:10px"><button type="submit" class="btn" id="askSend">Send request</button><span class="askok hide" id="askOk">Thanks. We&rsquo;ll be in touch within one business day.</span></div>
     </form>
   </div>
 
@@ -182,6 +183,7 @@ textarea{resize:vertical;min-height:84px}
   <div class="msg" id="msg"></div>
 
 <form id="f-borrower" novalidate autocomplete="on">
+<input type="text" id="hp_web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
  <div class="sheet">
   <div class="bar">Required documents</div>
   <div class="docs">
@@ -258,7 +260,7 @@ textarea{resize:vertical;min-height:84px}
  <div class="sheet">
   <div class="bar">VI. Individual Owner and Guarantor Information</div>
   <div class="gtab"><span class="sp"></span><div class="h">Guarantor 1</div><div class="h">Guarantor 2 <span style="font-weight:400;opacity:.8">(if any)</span></div>
-  <div class="l">Name <span class="req">*</span></div><input type="text" data-k="G1 Name" required><input type="text" data-k="G2 Name"><div class="l">Equity Ownership %</div><input type="text" data-k="G1 Equity Ownership %"><input type="text" data-k="G2 Equity Ownership %"><div class="l">SSN</div><input type="text" data-k="G1 SSN" inputmode="numeric" maxlength="11" placeholder="XXX-XX-XXXX" data-ssn><input type="text" data-k="G2 SSN" inputmode="numeric" maxlength="11" placeholder="XXX-XX-XXXX" data-ssn><div class="l">Date of Birth</div><input type="date" data-k="G1 Date of Birth"><input type="date" data-k="G2 Date of Birth"><div class="l">Present Address</div><input type="text" data-k="G1 Present Address"><input type="text" data-k="G2 Present Address"><div class="l">Phone <span class="req">*</span></div><input type="tel" data-k="G1 Phone" required><input type="tel" data-k="G2 Phone"><div class="l">Email <span class="req">*</span></div><input type="email" data-k="G1 Email" required><input type="email" data-k="G2 Email"><div class="l">Credit Score</div><input type="text" data-k="G1 Credit Score"><input type="text" data-k="G2 Credit Score"><div class="l">Liquid Assets ($)</div><input type="text" data-k="G1 Liquid Assets" data-money><input type="text" data-k="G2 Liquid Assets" data-money><div class="l">Number of properties owned</div><input type="text" data-k="G1 Number of Properties Owned"><input type="text" data-k="G2 Number of Properties Owned"><div class="l">Total value of properties owned ($)</div><input type="text" data-k="G1 Total Value of Properties Owned" data-money><input type="text" data-k="G2 Total Value of Properties Owned" data-money><div class="l">Number of rentals currently owned</div><input type="text" data-k="G1 Rentals Currently Owned"><input type="text" data-k="G2 Rentals Currently Owned"><div class="l">Number of years managing rentals</div><input type="text" data-k="G1 Years Managing Rentals"><input type="text" data-k="G2 Years Managing Rentals"><div class="l">Number of prior projects completed</div><input type="text" data-k="G1 Prior Projects Completed"><input type="text" data-k="G2 Prior Projects Completed">
+  <div class="l">Name <span class="req">*</span></div><input type="text" data-k="G1 Name" required><input type="text" data-k="G2 Name"><div class="l">Equity Ownership %</div><input type="text" data-k="G1 Equity Ownership %"><input type="text" data-k="G2 Equity Ownership %"><div class="l">SSN (last 4 digits)</div><input type="text" data-k="G1 SSN Last 4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Last 4" data-last4><input type="text" data-k="G2 SSN Last 4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Last 4" data-last4><div class="l">Date of Birth</div><input type="date" data-k="G1 Date of Birth"><input type="date" data-k="G2 Date of Birth"><div class="l">Present Address</div><input type="text" data-k="G1 Present Address"><input type="text" data-k="G2 Present Address"><div class="l">Phone <span class="req">*</span></div><input type="tel" data-k="G1 Phone" required><input type="tel" data-k="G2 Phone"><div class="l">Email <span class="req">*</span></div><input type="email" data-k="G1 Email" required><input type="email" data-k="G2 Email"><div class="l">Credit Score</div><input type="text" data-k="G1 Credit Score"><input type="text" data-k="G2 Credit Score"><div class="l">Liquid Assets ($)</div><input type="text" data-k="G1 Liquid Assets" data-money><input type="text" data-k="G2 Liquid Assets" data-money><div class="l">Number of properties owned</div><input type="text" data-k="G1 Number of Properties Owned"><input type="text" data-k="G2 Number of Properties Owned"><div class="l">Total value of properties owned ($)</div><input type="text" data-k="G1 Total Value of Properties Owned" data-money><input type="text" data-k="G2 Total Value of Properties Owned" data-money><div class="l">Number of rentals currently owned</div><input type="text" data-k="G1 Rentals Currently Owned"><input type="text" data-k="G2 Rentals Currently Owned"><div class="l">Number of years managing rentals</div><input type="text" data-k="G1 Years Managing Rentals"><input type="text" data-k="G2 Years Managing Rentals"><div class="l">Number of prior projects completed</div><input type="text" data-k="G1 Prior Projects Completed"><input type="text" data-k="G2 Prior Projects Completed">
   </div>
   <div class="subh">Declarations</div>
   <div class="decl hd"><div></div><span>Guarantor 1</span><span>Guarantor 2</span></div>
@@ -330,7 +332,7 @@ textarea{resize:vertical;min-height:84px}
     <div></div>
     <div class="f"><label>Date</label><input class="today" readonly></div>
   </div>
-  <label class="agree"><input type="checkbox" id="agree" disabled> <span>I have read and agree to all of Section VII, including the fees payable at closing, and I intend my typed name above to be my electronic signature on behalf of the Borrower and, for guarantors, individually.</span></label>
+  <label class="agree"><input type="checkbox" id="agree" disabled> <span>I have read and agree to all of Section VII, including the fees payable at closing, and to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and I intend my typed name above to be my electronic signature on behalf of the Borrower and, for guarantors, individually.</span></label>
   <div class="feedisc"><b>Fee disclosure.</b> Nothing is charged today. At closing, a <b>$350 application fee</b> and a <b>$750 processing fee</b> (<b>$1,100</b> total) are added to the closing statement, in addition to the advisory fee set in your fee agreement (Section VII, 4(b)).</div>
   <div class="actions">
     <button type="submit" class="btn lg" id="submitApp">Sign &amp; submit application</button>
@@ -381,7 +383,8 @@ var COLLECT_FEE_UPFRONT = false;   // true = $350 is paid online before the appl
 var TERMS_VERSION = '2026-12-06b';
 var MAX_FILE = 35*1024*1024, picked = [], TOKEN = '', PORTAL = '';
 function $(id){return document.getElementById(id)}
-function post(body){return fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+var T0=Date.now();
+function post(body){body.hp=(document.getElementById('hp_web')||{}).value||'';body.t=Date.now()-T0;return fetch(GOOGLE_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function show(el,type,html){el.className='msg '+type;el.innerHTML=html;el.scrollIntoView({behavior:'smooth',block:'center'})}
 var todayStr=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
 document.querySelectorAll('.today').forEach(function(i){i.value=todayStr});
@@ -392,8 +395,7 @@ function bindMoney(root){(root||document).querySelectorAll('input[data-money]').
   function fmt(){var d=el.value.replace(/[^0-9]/g,'');el.value=d?'$'+parseInt(d,10).toLocaleString('en-US'):''}
   el.addEventListener('input',fmt); el.addEventListener('blur',fmt);})}
 bindMoney();
-document.querySelectorAll('input[data-ssn]').forEach(function(el){el.addEventListener('input',function(){
-  var d=el.value.replace(/\D/g,'').slice(0,9);el.value=d.length>5?d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5):d.length>3?d.slice(0,3)+'-'+d.slice(3):d})});
+document.querySelectorAll('input[data-last4]').forEach(function(el){el.addEventListener('input',function(){el.value=el.value.replace(/\D/g,'').slice(0,4)})});
 
 /* previously presented */
 (function(){var s=$('prevSel'),c=$('prevCond');function sync(){var y=s.value==='Yes';c.classList.toggle('on',y);
@@ -680,7 +682,7 @@ $('f-ask').addEventListener('submit',function(e){
       <div><h4>Financing</h4>
         <a href="financing.html">Bridge</a><a href="financing.html">Hard Money</a><a href="financing.html">Construction</a><a href="financing.html">Conventional</a><a href="financing.html">Refinance</a></div>
       <div><h4>Company</h4>
-        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a></div>
+        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
       <div><h4>Get Started</h4>
         <a href="apply-borrower.html">Borrower Application</a><a href="apply-lender.html">Lender Registration</a><a href="apply-partner.html">Referral Partners</a><a href="portal.html">Client Portal</a>
         <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a></div>

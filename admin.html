@@ -122,7 +122,7 @@ a.folder{font-size:.82rem;color:var(--blue)}
 
 <script>
 var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
-var pass='', DEALS=[], STAGES=[], OUTCOMES=[];
+var pass='', DEALS=[], STAGES=[], OUTCOMES=[], PARTNERS=[];
 
 function $(i){return document.getElementById(i)}
 function makeWaiver(){
@@ -176,7 +176,7 @@ function load(){
   $('list').innerHTML='<div class="empty">Loading deals&hellip;</div>';
   post({action:'adminDeals'}).then(function(r){
     if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
-    DEALS=r.deals||[]; STAGES=r.stages||[]; OUTCOMES=r.outcomes||[];
+    DEALS=r.deals||[]; STAGES=r.stages||[]; OUTCOMES=r.outcomes||[]; PARTNERS=r.partners||[];
     stats(r.stats||{}); render();
   }).catch(function(err){
     note($('msg'),'err','Could not load deals. '+(err.message||''));
@@ -246,7 +246,7 @@ function card(d){
           '<div class="fld"><div class="lbl">Request documents (emails the client)</div>'+
           '<textarea id="doc-'+d.token+'" placeholder="Rent roll, 2024 tax returns, insurance binder">'+(d.docsRequested||'')+'</textarea>'+
           '<div class="row" style="margin-top:8px"><button class="sbtn" data-a="docs" data-t="'+d.token+'">Send request</button></div></div>'+
-          condBlock(d)+
+          condBlock(d)+refBlock(d)+
         '</div>'+
         '<div>'+
           (d.applicationFee?'<div class="lbl">Application fee (earlier deals)</div><div class="info" style="margin:0 0 8px">'+d.applicationFee+'</div>':'')+
@@ -304,6 +304,24 @@ function condBlock(d){
     (open?'<button class="sbtn" data-a="condSend" data-t="'+d.token+'">Email open conditions</button>':'')+'</div></div>';
 }
 
+function refBlock(d){
+  var r=d.referral||null, h='<div class="fld"><div class="lbl">Referral partner</div>';
+  if(!r){
+    if(!PARTNERS.length) return h+'<div class="info">No referral. Partners who sign the Referral Partner Agreement can be assigned here.</div></div>';
+    return h+'<div class="row"><select id="ref-'+d.token+'" style="flex:1;min-width:180px"><option value="">Not referred</option>'+
+      PARTNERS.map(function(p){return '<option value="'+esc(p.token)+'">'+esc(p.name+(p.company?' - '+p.company:''))+'</option>'}).join('')+
+      '</select><button class="sbtn" data-a="refAssign" data-t="'+d.token+'">Assign</button></div></div>';
+  }
+  var col={Pending:'#A86400',Accepted:'#2F6BEB',Paid:'#1B6B47',Declined:'#8A9AB2'}[r.status]||'#667';
+  h+='<div style="font-size:.88rem"><b>'+esc(r.partner)+'</b> <span style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:'+col+'">'+esc(r.status)+'</span>'+
+     (r.expires?' &middot; protected until '+esc(r.expires):'')+(r.fee?' &middot; 20% referral fee: <b>'+money(r.fee)+'</b>':'')+
+     ' &middot; W-9: '+(r.w9?'<b style="color:#1B6B47">on file</b>':'<b style="color:#A86400">needed</b>')+(r.match?'<div class="info">'+esc(r.match)+'</div>':'')+'</div>';
+  h+='<div class="row" style="margin-top:8px">';
+  if(r.status==='Pending') h+='<button class="sbtn" data-a="refAccept" data-t="'+d.token+'">Accept referral &amp; notify partner</button><button class="sbtn" data-a="refDecline" data-t="'+d.token+'">Decline</button>';
+  if(r.status==='Accepted'&&r.fee) h+='<button class="sbtn" data-a="refPaid" data-t="'+d.token+'">Mark referral fee paid</button>';
+  return h+'</div></div>';
+}
+
 function bind(){
   document.querySelectorAll('[data-toggle]').forEach(function(h){
     h.onclick=function(){document.getElementById('d-'+h.dataset.toggle).classList.toggle('open')};
@@ -312,7 +330,26 @@ function bind(){
     b.onclick=function(e){
       e.stopPropagation();
       var t=b.dataset.t, a=b.dataset.a, body={action:'adminAction',token:t};
-      if(a==='stage'){ body.what='stage'; body.value=b.dataset.v; }
+      if(a==='stage'){
+        body.what='stage'; body.value=b.dataset.v;
+        var dl=DEALS.filter(function(x){return x.token===t})[0]||{};
+        var signed=/^Signed/.test(dl.feeAgreement||''), si=STAGES.indexOf(body.value);
+        if(body.value==='Packaging'&&!signed){
+          var fp=prompt('Advisory fee % for the retainer & fee agreement. It is emailed to the client now for signature. (Leave blank to skip.)', dl.feePct||'');
+          if(fp===null) return; fp=String(fp).replace(/[^0-9.]/g,''); if(fp) body.feePct=fp;
+        }
+        if(si>=STAGES.indexOf('Out to Lenders')&&si<STAGES.indexOf('Closed')&&!signed){
+          if(!confirm('The fee agreement is NOT signed yet. Your exclusivity and lender protection depend on it.\n\nMove to "'+body.value+'" anyway?')) return;
+          body.override=true;
+        }
+        if(body.value==='Cleared to Close'){
+          var te=prompt('Title / closing agent email for ATZI\'s fee invoice. (Leave blank to skip the invoice.)', dl.titleEmail||'');
+          if(te===null) return; te=String(te).trim();
+          if(te){ body.titleEmail=te;
+            var la=prompt('Final loan amount for the invoice', dl.amount||''); if(la===null) return; body.invoiceAmount=la;
+            if(!dl.feePct){ var f2=prompt('Advisory fee % for the invoice',''); if(f2===null) return; body.feePct=String(f2).replace(/[^0-9.]/g,''); } }
+        }
+      }
       else if(a==='outcome'){
         if(!confirm('Mark this deal as "'+b.dataset.v+'"? The file will be archived in Drive.')) return;
         body.what='outcome'; body.value=b.dataset.v;
@@ -335,6 +372,10 @@ function bind(){
       }
       else if(a==='reopen'){ body.what='reopen'; body.value='Under Review'; }
       else if(a==='cond'){ body.what='condStatus'; body.value=b.dataset.v; body.id=b.dataset.id; }
+      else if(a==='refAssign'){ body.what='refAssign'; body.value=($('ref-'+t)||{}).value||''; if(!body.value){alert('Choose a partner first.');return} }
+      else if(a==='refAccept'){ if(!confirm('Accept this referral? The partner is emailed and the 12-month protection starts.')) return; body.what='refAccept'; }
+      else if(a==='refDecline'){ if(!confirm('Decline this referral? The partner is emailed.')) return; body.what='refDecline'; }
+      else if(a==='refPaid'){ if(!confirm('Mark the referral fee as paid? The partner is emailed a confirmation.')) return; body.what='refPaid'; }
       else if(a==='condFwd'){ if(!confirm('Email these documents to the lender?')) return; body.what='condForward'; body.id=b.dataset.id; }
       else if(a==='condAdd'||a==='condAddQuiet'){
         body.what='condAdd'; body.note=($('cond-'+t)||{}).value||''; body.notify=(a==='condAdd');
@@ -367,7 +408,7 @@ function bind(){
             sb.classList.toggle('on', sb.dataset.v===body.value); }); }
         }
         if(body.what==='feeLink'&&r.link){ try{navigator.clipboard.writeText(r.link)}catch(x){} note($('msg'),'ok',(r.message||'')+' &middot; link copied: <a href="'+r.link+'" target="_blank">'+r.link+'</a>'); }
-        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward)$/.test(body.what)) load();
+        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward|stage|refAssign|refAccept|refDecline|refPaid)$/.test(body.what)) load();
         b.disabled=false; b.textContent=label;
       }).catch(function(err){
         note($('msg'),'err','That did not save. '+(err.message||''));

@@ -11,6 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
+.psec{background:var(--navy);color:#fff;border-left:4px solid var(--blue);border-radius:6px;padding:8px 13px;font-weight:600;font-size:.9rem;margin:22px 0 14px}
+.pterms{border:1px solid var(--line);border-radius:10px;background:#FAFCFF;padding:16px 20px;max-height:320px;overflow-y:auto;font-size:.82rem;line-height:1.6;color:var(--body)}
+.pterms p{margin-bottom:9px;text-align:justify}.pterms b{color:var(--ink)}
+.pscroll{font-size:.8rem;color:#B7791F;font-weight:600;margin:8px 0 10px}
+.pcert{font-weight:600;color:var(--ink);font-size:.88rem;margin-bottom:12px}
+.sigtyped{font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-size:1.2rem!important;color:var(--navy)!important}
+.invalid{border-color:#D9534F!important;background:#FFF7F6!important}
+
 form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:16px}.field.full{grid-column:1/-1}
@@ -126,6 +134,7 @@ textarea{resize:vertical;min-height:96px}
       <div>
         <div class="msg" id="msg"></div>
 <form id="f-lender" class="pane" data-pane="lender" novalidate>
+          <input type="text" id="hp_web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
           <input type="hidden" name="subject" value="New Lender Registration &#8212; ATZI Advisory">
           <input type="hidden" name="from_name" value="ATZI Advisory Website">
@@ -156,8 +165,21 @@ textarea{resize:vertical;min-height:96px}
             <div class="field"><label>Typical close timeline</label><input name="Close Timeline" placeholder="e.g. 21 days"></div>
             <div class="field full"><label>Lending box / notes</label><textarea name="Notes" placeholder="Credit parameters, sponsor requirements, deal breakers, and anything that helps us send you only deals that fit."></textarea></div>
           </div>
+<!--LENDER-AGREEMENT-->
+          <div class="psec">Lender Registration &amp; Non-Circumvention Agreement</div>
+          <div class="pterms" id="lterms"><p>This Lender Registration &amp; Non-Circumvention Agreement (the &ldquo;Agreement&rdquo;) is between <b>ATZI Capital Group LLC d/b/a ATZI Advisory</b> (&ldquo;ATZI&rdquo;) and the lender or capital source signing below (&ldquo;Lender&rdquo;). It governs every borrower, property and financing request ATZI presents to Lender (each an &ldquo;Introduced Transaction&rdquo;).</p><p><b>1. Introductions.</b> ATZI may present financing opportunities that fit Lender&rsquo;s stated criteria. Lender will review them in good faith but has no obligation to lend, and ATZI has no obligation to present any transaction.</p><p><b>2. Non-Circumvention.</b> For twenty-four (24) months after ATZI introduces a borrower or property, Lender shall not, directly or through any affiliate, solicit, negotiate or close any financing with that borrower, its principals or affiliates for the introduced property, or for any financing the borrower requested through ATZI, except through ATZI, and shall not encourage the borrower to bypass ATZI. If Lender does, Lender shall pay ATZI, as liquidated damages and not a penalty, the full compensation ATZI would have earned on that financing, including ATZI&rsquo;s advisory fee under its agreement with the borrower and any compensation agreed with Lender.</p><p><b>3. ATZI&rsquo;s Fees.</b> Lender acknowledges that the borrower pays ATZI an advisory fee and other fees under the borrower&rsquo;s agreements with ATZI. Lender shall not object to, reduce or remove ATZI&rsquo;s fees, and shall instruct its closing agent to include them on the settlement statement where permitted. Any compensation Lender pays ATZI is agreed in writing for each transaction and paid at closing.</p><p><b>4. Confidentiality.</b> Borrower and transaction information ATZI provides is confidential. Lender shall use it only to evaluate and close the Introduced Transaction, share it only with its own advisors, investors, participants and counsel who are bound to keep it confidential, and return or destroy it on request, subject to regulatory record-keeping.</p><p><b>5. Communication.</b> Through closing, Lender shall copy ATZI on its communications with the borrower about an Introduced Transaction and send ATZI each term sheet, conditions list and closing statement.</p><p><b>6. Independent Parties; Underwriting.</b> ATZI and Lender are independent parties; neither is the agent of the other. ATZI does not verify borrower information and makes no representation about it. Lender relies solely on its own underwriting, diligence and credit decisions.</p><p><b>7. Hold Harmless.</b> Lender shall indemnify and hold harmless ATZI Capital Group LLC and its members, managers, employees and agents from all claims, losses and costs, including attorneys&rsquo; fees, arising from Lender&rsquo;s lending decisions, loan terms or breach of this Agreement.</p><p><b>8. General.</b> Florida law governs, with exclusive venue in the state or federal courts in Miami-Dade County, Florida, and the prevailing party recovers reasonable attorneys&rsquo; fees. This is the entire agreement on its subject, may be changed only in a writing signed by both parties, and may be signed electronically and in counterparts. Either party may end it on written notice; Sections 2, 3, 4, 7 and 8 survive for every transaction introduced before then.</p></div>
+          <div class="pscroll" id="lscroll">Scroll to the end of the agreement to enable signing.</div>
+          <p class="pcert">By signing below, Lender agrees to this Agreement and confirms that the signer is authorized to bind Lender.</p>
+          <div class="fgrid">
+            <div class="field"><label>Signature (type full name) <span class="req">*</span></label><input class="sigtyped" id="lSig"></div>
+            <div class="field"><label>Printed name <span class="req">*</span></label><input id="lName"></div>
+            <div class="field"><label>Title <span class="req">*</span></label><input id="lTitle"></div>
+            <div class="field"><label>Date</label><input id="lDate" readonly></div>
+          </div>
+          <div class="consent"><input type="checkbox" id="lAgree" disabled><label for="lAgree" style="font-weight:400;margin:0">I have read and agree to the Lender Registration &amp; Non-Circumvention Agreement and the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, on behalf of the lender named above, and I intend my typed name to be my electronic signature.</label></div>
+<!--/LENDER-AGREEMENT-->
           <div class="consent"><input type="checkbox" required id="c2"><label for="c2" style="font-weight:400;margin:0">I would like to receive deal flow from ATZI Advisory that matches these parameters.</label></div>
-          <button type="submit" class="btn lg">Join the Lender Network</button>
+          <button type="submit" class="btn lg">Sign &amp; join the Lender Network</button>
           <p class="formnote">We only send deals that match your stated box. You can update your parameters or opt out at any time.</p>
         </form>
       </div>
@@ -241,7 +263,8 @@ function readFile(f){
     r.readAsDataURL(f);
   });
 }
-function post(body){
+var T0=Date.now();
+function post(body){body.hp=(document.getElementById('hp_web')||{}).value||'';body.t=Date.now()-T0;
   return fetch(GOOGLE_SCRIPT_URL,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -295,7 +318,28 @@ document.querySelectorAll('form.pane').forEach(function(form){
   });
 });
 
+var LVERSION='lender-2026-12-07';
+(function(){var t=document.getElementById('lterms');if(!t)return;
+  var d=document.getElementById('lDate'); if(d) d.value=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  function chk(){if(t.scrollTop+t.clientHeight>=t.scrollHeight-12){document.getElementById('lAgree').disabled=false;document.getElementById('lscroll').style.display='none'}}
+  t.addEventListener('scroll',chk); setTimeout(chk,300);})();
+function lenderReady(){
+  var bad=[];['lSig','lName','lTitle'].forEach(function(i){var e=document.getElementById(i);e.classList.remove('invalid');if(!e.value.trim()){e.classList.add('invalid');bad.push(e)}});
+  var m=document.getElementById('msg');
+  if(bad.length){m.className='msg err';m.textContent='Please sign the agreement (signature, printed name and title).';bad[0].scrollIntoView({behavior:'smooth',block:'center'});return false}
+  if(document.getElementById('lAgree').disabled){m.className='msg err';m.textContent='Please read the agreement to the end before signing.';document.getElementById('lterms').scrollIntoView({behavior:'smooth',block:'center'});return false}
+  if(!document.getElementById('lAgree').checked){m.className='msg err';m.textContent='Please check the box to confirm your electronic signature.';return false}
+  return true}
+function lenderAgreement(fields){
+  var g=function(i){return document.getElementById(i).value.trim()}, now=new Date().toISOString(), today=document.getElementById('lDate').value;
+  fields['Agreement Accepted']='Accepted'; fields['Agreement Accepted At']=now; fields['Agreement Version']=LVERSION; fields['Signer Name']=g('lName'); fields['Signer Title']=g('lTitle');
+  return {version:LVERSION,acceptedAt:now,signerName:g('lName'),signerTitle:g('lTitle'),userAgent:navigator.userAgent,
+    text:'LENDER REGISTRATION & NON-CIRCUMVENTION AGREEMENT\n\n'+document.getElementById('lterms').innerText+'\n\n'+document.querySelector('#f-lender .pcert').innerText+
+      '\n\nLENDER: '+(fields['Institution']||'')+'\n/s/ '+g('lSig')+'  |  Name: '+g('lName')+'  |  Title: '+g('lTitle')+'  |  Date: '+today+
+      '\nATZI CAPITAL GROUP LLC d/b/a ATZI ADVISORY: /s/ Benny Katz, Authorized Signatory  |  Date: '+today};
+}
 function send(form){
+    if(form.id==='f-lender'&&!lenderReady()) return;
     var btn=form.querySelector('button[type=submit]'), original=btn.textContent;
     var isApp=form.id==='f-borrower';
     var files=isApp?picked.slice():[];
@@ -317,7 +361,7 @@ function send(form){
 
     var job;
     if(!files.length){
-      job=post({action:'submit',formType:type,fields:fields});
+      job=post({action:'submit',formType:type,fields:fields,agreement:(form.id==='f-lender'?lenderAgreement(fields):undefined)});
     }else{
       var folderId='', folderUrl='', names=[];
       job=post({action:'start',formType:type,fields:fields}).then(function(res){
@@ -381,7 +425,7 @@ function send(form){
       <div><h4>Financing</h4>
         <a href="financing.html">Bridge</a><a href="financing.html">Hard Money</a><a href="financing.html">Construction</a><a href="financing.html">Conventional</a><a href="financing.html">Refinance</a></div>
       <div><h4>Company</h4>
-        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a></div>
+        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
       <div><h4>Get Started</h4>
         <a href="apply-borrower.html">Borrower Application</a><a href="apply-lender.html">Lender Registration</a><a href="apply-partner.html">Referral Partners</a><a href="portal.html">Client Portal</a>
         <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a></div>
