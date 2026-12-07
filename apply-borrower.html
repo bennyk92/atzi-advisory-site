@@ -95,6 +95,10 @@ textarea{resize:vertical;min-height:84px}
 .authp{font-size:.88rem;line-height:1.6;color:var(--body);text-align:justify}
 .done{text-align:center;padding:48px 30px}
 .done .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.paynote{font-size:.86rem;color:var(--muted);margin:0 0 14px}
+#paypal-buttons{max-width:420px}
+#paypal-buttons.locked{opacity:.45}
+.paybusy{font-weight:600;color:var(--blue);margin-top:12px}
 .hide{display:none!important}
 @media(max-width:860px){.c3,.c4,.su,.docs{grid-template-columns:1fr}.sig{grid-template-columns:1fr 1fr}.sig .who{grid-column:1/-1}.decl{grid-template-columns:1fr 110px 110px}}
 @media(max-width:640px){.c2{grid-template-columns:1fr}.sheet{padding:22px 18px}.gtab{grid-template-columns:1fr 1fr}.gtab .l{grid-column:1/-1;margin-top:6px}.gtab .sp{display:none}.decl{grid-template-columns:1fr}.decl.hd{display:none}.decl .o{justify-content:flex-start}}
@@ -305,41 +309,33 @@ textarea{resize:vertical;min-height:84px}
 </form>
 
 <div class="sheet hide" id="pay">
-  <div class="bar">Credit Card Authorization &mdash; Application Fee</div>
-  <div class="amount"><div><div class="k">Amount to be charged</div><div class="v">$350.00</div></div><div><div class="k">Description</div><div class="d">Loan Application Fee &middot; one-time charge</div></div></div>
-  <form id="f-pay" novalidate autocomplete="on">
+  <div class="bar">Payment Authorization &mdash; Application Fee</div>
+  <div class="amount"><div><div class="k">Amount</div><div class="v">$350.00</div></div><div><div class="k">Description</div><div class="d">Loan Application Fee &middot; one-time payment</div></div></div>
+  <form id="f-pay" novalidate autocomplete="on" onsubmit="return false">
   <div class="subh">I. Payment details</div>
   <div class="row c2"><div class="f"><label>Borrower / Entity Name</label><input id="payBorrower" data-c="Borrower Name"></div><div class="f"><label>Loan Amount Requested</label><input id="payAmount" data-c="Loan Amount Requested" data-money></div></div>
   <div class="row"><div class="f"><label>Property Address</label><input id="payProperty" data-c="Property Address"></div></div>
-  <div class="subh">II. Cardholder information</div>
-  <div class="f" style="margin-bottom:12px"><label>Card Type <span class="req">*</span></label><div class="cardtypes">
-    <label><input type="radio" name="cardType" value="Visa"> Visa</label><label><input type="radio" name="cardType" value="Mastercard"> Mastercard</label>
-    <label><input type="radio" name="cardType" value="American Express"> American Express</label><label><input type="radio" name="cardType" value="Discover"> Discover</label></div></div>
-  <div class="row c2"><div class="f"><label>Name on Card <span class="req">*</span></label><input data-c="Name on Card" required autocomplete="cc-name"></div><div class="f"><label>Phone <span class="req">*</span></label><input type="tel" data-c="Phone" required></div></div>
-  <div class="row c3"><div class="f"><label>Card Number <span class="req">*</span></label><input id="ccnum" data-c="Card Number" required inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;"></div>
-    <div class="f"><label>Expiration (MM/YY) <span class="req">*</span></label><input id="ccexp" data-c="Expiration" required inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY"></div>
-    <div class="f"><label>CVV <span class="req">*</span></label><input id="cccvv" data-c="CVV" required inputmode="numeric" autocomplete="cc-csc" maxlength="4"></div></div>
-  <div class="row"><div class="f"><label>Billing Address <span class="req">*</span></label><input data-c="Billing Address" required autocomplete="billing street-address"></div></div>
-  <div class="row c3"><div class="f"><label>City <span class="req">*</span></label><input data-c="Billing City" required></div><div class="f"><label>State <span class="req">*</span></label><input data-c="Billing State" required maxlength="2"></div><div class="f"><label>Zip <span class="req">*</span></label><input data-c="Billing Zip" required maxlength="10"></div></div>
-  <div class="row"><div class="f"><label>Email <span class="req">*</span></label><input type="email" data-c="Email" required></div></div>
-  <div class="subh">III. Authorization</div>
+  <div class="subh">II. Authorization</div>
   <div class="authp" id="authText">
-    <p>I authorize <b>ATZI Capital Group LLC d/b/a ATZI Advisory</b> (&ldquo;ATZI&rdquo;) to charge the card above a one-time amount of <b>$350.00</b> for the loan application fee for the borrower and property listed above.</p>
-    <p>I confirm that I am the cardholder, or am authorized to use this card, and that the billing information is correct. I agree not to dispute this authorized charge with my card issuer.</p>
-    <p>The application fee is earned when the application is received and is <b>non-refundable</b>, whether or not financing is approved, offered or closed. It covers ATZI&rsquo;s review of the application only and is separate from any advisory or processing fee. If paid by card, it will not be charged again at closing.</p>
-    <p>Card information is kept confidential and used only to process this payment. This authorization is not a loan approval or a commitment to lend.</p>
+    <p>I authorize <b>ATZI Capital Group LLC d/b/a ATZI Advisory</b> (&ldquo;ATZI&rdquo;) to collect a one-time payment of <b>$350.00</b> for the loan application fee for the borrower and property listed above.</p>
+    <p>I confirm that I am the account holder or cardholder for the payment method I use, or am authorized to use it. I agree not to dispute this authorized payment with my card issuer or PayPal.</p>
+    <p>The application fee is earned when the application is received and is <b>non-refundable</b>, whether or not financing is approved, offered or closed. It covers ATZI&rsquo;s review of the application only and is separate from any advisory or processing fee. Once paid, it will not be charged again at closing.</p>
+    <p>Payment is processed securely by PayPal. ATZI does not receive or store card numbers. This authorization is not a loan approval or a commitment to lend.</p>
   </div>
-  <div class="subh">IV. Cardholder signature</div>
-  <div class="row c3"><div class="f"><label>Signature (type full name) <span class="req">*</span></label><input class="sigtyped" data-c="Cardholder Signature" required></div><div class="f"><label>Printed Name <span class="req">*</span></label><input data-c="Printed Name" required></div><div class="f"><label>Date</label><input class="today" readonly></div></div>
-  <label class="agree"><input type="checkbox" id="payAgree"> <span>I authorize this one-time $350.00 charge and agree to the terms above.</span></label>
-  <div class="actions"><button type="submit" class="btn lg" id="submitPay">Submit Payment</button></div>
+  <div class="subh">III. Signature</div>
+  <div class="row c3"><div class="f"><label>Signature (type full name) <span class="req">*</span></label><input class="sigtyped" id="paySig" data-c="Signature" required></div><div class="f"><label>Printed Name <span class="req">*</span></label><input id="payName" data-c="Printed Name" required></div><div class="f"><label>Date</label><input class="today" readonly></div></div>
+  <div class="row c2"><div class="f"><label>Email for receipt <span class="req">*</span></label><input type="email" id="payEmail" data-c="Email" required></div><div class="f"><label>Phone</label><input type="tel" id="payPhone" data-c="Phone"></div></div>
+  <label class="agree"><input type="checkbox" id="payAgree"> <span>I authorize this one-time $350.00 payment and agree to the terms above.</span></label>
+  <div class="subh">IV. Submit payment</div>
+  <p class="paynote" id="payNote">Complete the signature and check the box above, then pay with PayPal or a debit or credit card. No PayPal account is needed to pay by card.</p>
+  <div id="paypal-buttons"></div>
+  <div class="paybusy hide" id="payBusy">Processing your payment&hellip; please don&rsquo;t close this page.</div>
   </form>
 </div>
-
 <div class="sheet done hide" id="done">
   <div class="tick">&#10003;</div>
-  <h2 style="margin-bottom:10px">Your payment has been submitted</h2>
-  <p style="max-width:560px;margin:0 auto 10px">Thank you. Your application and your $350 application fee authorization have been received. Your card will be charged within one business day and a receipt will be emailed to you.</p>
+  <h2 style="margin-bottom:10px">Your payment has gone through</h2>
+  <p style="max-width:560px;margin:0 auto 10px">Thank you. Your $350.00 application fee has been paid and your application is complete. A receipt has been emailed to you<span id="doneRef"></span>.</p>
   <p style="max-width:560px;margin:0 auto 22px;color:var(--muted)">We review every application personally and will be in touch within one business day.</p>
   <a class="btn" id="portalLink" href="portal.html">Track your file</a>
 </div>
@@ -489,36 +485,57 @@ $('f-borrower').addEventListener('submit',function(e){
   }).finally(function(){btn.disabled=false;btn.textContent=lbl;setTimeout(function(){$('prog').classList.remove('on');setBar(0)},900)});
 });
 
-/* card helpers */
-function luhn(n){var s=0,a=false;for(var i=n.length-1;i>=0;i--){var d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return n.length>=13&&s%10===0}
-$('ccnum').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,19);this.value=d.replace(/(.{4})/g,'$1 ').trim()});
-$('ccexp').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,4);this.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d});
-$('cccvv').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4)});
-
-$('f-pay').addEventListener('submit',function(e){
-  e.preventDefault(); $('msg').className='msg';
-  var form=this,bad=[];form.querySelectorAll('.invalid').forEach(function(x){x.classList.remove('invalid')});
-  form.querySelectorAll('[required]').forEach(function(x){if(!x.value.trim()){x.classList.add('invalid');bad.push(x)}});
-  var num=$('ccnum').value.replace(/\D/g,''); if(num&&!luhn(num)){$('ccnum').classList.add('invalid');bad.push($('ccnum'))}
-  var ex=$('ccexp').value.split('/'); var mm=+ex[0], yy=+ex[1];
-  var now=new Date(), expOk=ex.length===2&&mm>=1&&mm<=12&&(2000+yy>now.getFullYear()||(2000+yy===now.getFullYear()&&mm>=now.getMonth()+1));
-  if($('ccexp').value&&!expOk){$('ccexp').classList.add('invalid');bad.push($('ccexp'))}
-  if($('cccvv').value&&!/^\d{3,4}$/.test($('cccvv').value)){$('cccvv').classList.add('invalid');bad.push($('cccvv'))}
-  var ct=radioVal('cardType');
-  if(bad.length||!ct){show($('msg'),'err',!ct&&!bad.length?'Please choose a card type.':'Please check the highlighted fields.');if(bad[0])bad[0].focus();return}
-  if(!$('payAgree').checked){show($('msg'),'err','Please check the box to authorize the charge.');return}
-  var P={}; form.querySelectorAll('[data-c]').forEach(function(x){P[x.dataset.c]=x.value.trim()}); P['Card Type']=ct; P['Amount']='$350.00';
-  P['Authorized At']=new Date().toISOString(); P['Authorization Text']=$('authText').innerText;
-  var btn=$('submitPay'),lbl=btn.textContent; btn.disabled=true; btn.textContent='Submitting payment...';
-  post({action:'cardAuth',token:TOKEN,card:P}).then(function(r){
-    if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
-    $('ccnum').value='';$('cccvv').value='';
-    $('portalLink').href=PORTAL||('portal.html?id='+TOKEN);
-    if(typeof gtag==='function') gtag('event','application_fee_authorized');
-    step(3); $('msg').className='msg';
-  }).catch(function(){show($('msg'),'err','Your payment could not be submitted. Please try again, or call (347) 307-4023.')})
-    .finally(function(){btn.disabled=false;btn.textContent=lbl});
-});
+/* PayPal checkout - the order is created and captured by the backend, so the amount cannot be changed in the browser */
+var PAYPAL_CLIENT_ID='BAAiWWXfzyOKY785TU93Rv3p_AZ8mpHXjoGGVJkpAGjToshDR-x_21MF5BgEL7rjlMIBg2zh6FQ7wEICzA';
+var ppLoaded=false;
+function payValid(quiet){
+  var f=$('f-pay'),bad=[];f.querySelectorAll('.invalid').forEach(function(x){x.classList.remove('invalid')});
+  f.querySelectorAll('[required]').forEach(function(x){if(!x.value.trim()){bad.push(x)}});
+  var em=$('payEmail'); if(em.value&&!/^\S+@\S+\.\S+$/.test(em.value)) bad.push(em);
+  var ok=!bad.length&&$('payAgree').checked;
+  if(!quiet&&!ok){bad.forEach(function(x){x.classList.add('invalid')});
+    show($('msg'),'err',bad.length?'Please complete the highlighted fields before paying.':'Please check the box to authorize the payment.');}
+  return ok}
+function payDetails(){var P={};$('f-pay').querySelectorAll('[data-c]').forEach(function(x){P[x.dataset.c]=x.value.trim()});
+  P['Amount']='$350.00';P['Authorized At']=new Date().toISOString();P['Authorization Text']=$('authText').innerText;return P}
+function loadPayPal(){
+  if(ppLoaded) return; ppLoaded=true;
+  var sc=document.createElement('script');
+  sc.src='https://www.paypal.com/sdk/js?client-id='+PAYPAL_CLIENT_ID+'&currency=USD&intent=capture&components=buttons&disable-funding=paylater,credit';
+  sc.onerror=function(){show($('msg'),'err','PayPal could not load. Please refresh the page, or call (347) 307-4023.')};
+  sc.onload=function(){
+    var box=$('paypal-buttons'); box.classList.add('locked');
+    paypal.Buttons({
+      style:{layout:'vertical',color:'blue',shape:'rect',label:'pay',height:46},
+      onInit:function(d,actions){
+        function sync(){var ok=payValid(true);box.classList.toggle('locked',!ok);if(ok)actions.enable();else actions.disable()}
+        sync(); $('f-pay').addEventListener('input',sync); $('payAgree').addEventListener('change',sync);
+      },
+      onClick:function(){ if(!payValid(false)) return false; $('msg').className='msg'; },
+      createOrder:function(){
+        return post({action:'ppCreate',token:TOKEN}).then(function(r){
+          if(!r||!r.success||!r.id) throw new Error((r&&r.error)||'Could not start payment'); return r.id});
+      },
+      onApprove:function(data,actions){
+        $('payBusy').classList.remove('hide');
+        return post({action:'ppCapture',token:TOKEN,orderID:data.orderID,details:payDetails()}).then(function(r){
+          if(r&&r.declined){show($('msg'),'err','That card was declined. Please try another card or payment method.');return actions.restart();}
+          if(!r||!r.success) throw new Error((r&&r.error)||'Payment not completed');
+          $('portalLink').href=PORTAL||('portal.html?id='+TOKEN);
+          if(TOKEN) $('doneRef').textContent=' (reference '+TOKEN+')';
+          if(typeof gtag==='function') gtag('event','application_fee_paid',{value:350,currency:'USD'});
+          step(3); $('msg').className='msg';
+        }).catch(function(e){
+          show($('msg'),'err','Your payment did not go through ('+(e.message||'error')+'). You have not been charged. Please try again or use another card.');
+        }).finally(function(){$('payBusy').classList.add('hide')});
+      },
+      onCancel:function(){show($('msg'),'err','Payment was cancelled. You have not been charged. You can try again below.')},
+      onError:function(){show($('msg'),'err','Something went wrong with the payment. You have not been charged. Please try again, or call (347) 307-4023.')}
+    }).render('#paypal-buttons');
+  };
+  document.head.appendChild(sc);
+}
+var _step=step; step=function(n){_step(n); if(n===2) loadPayPal();};
 
 /* resume at the payment step from a link: apply-borrower.html?pay=TOKEN */
 (function(){var m=location.search.match(/[?&]pay=([A-Za-z0-9]+)/);if(!m)return;TOKEN=m[1];PORTAL='portal.html?id='+TOKEN;step(2);
