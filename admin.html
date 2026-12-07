@@ -115,7 +115,27 @@ a.folder{font-size:.82rem;color:var(--blue)}
       <option value="dead">Not proceeding</option>
     </select>
     <button class="btn" id="refresh">Refresh</button>
-
+    <button class="btn" id="impOpen" style="background:#fff;color:var(--blue);border:1.5px solid var(--blue)">Import existing deal</button>
+  </div>
+  <div id="imp" class="hide" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:20px 22px;margin:0 0 18px">
+    <div style="font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.1rem">Import an existing deal from Google Drive</div>
+    <div class="info" style="margin:4px 0 12px">The folder stays where it is. The deal gets a reference number, a client portal and lender deal rooms, and its documents show in deal rooms right away.</div>
+    <div class="row"><input id="impLink" placeholder="Paste the Google Drive folder link" style="flex:1;min-width:260px"><button class="sbtn" id="impPrev">Preview folder</button></div>
+    <div id="impBody" class="hide" style="margin-top:14px">
+      <div id="impFiles"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+        <input id="impProp" placeholder="Property address *"><input id="impName" placeholder="Borrower contact name">
+        <input id="impCo" placeholder="Borrower entity / company"><input id="impEmail" placeholder="Borrower email">
+        <input id="impPhone" placeholder="Borrower phone"><input id="impAmt" placeholder="Loan amount">
+        <select id="impPurpose"><option value="">Loan type</option><option>Purchase</option><option>Refinance - Cash Out</option><option>Refinance - Rate and Term</option><option>Construction</option><option>Bridge</option></select>
+        <input id="impType" placeholder="Property type (e.g. Multifamily)">
+        <select id="impStage"></select><input id="impPct" placeholder="Advisory fee % (if agreed)">
+      </div>
+      <textarea id="impNotes" placeholder="Deal notes (optional)" style="margin-top:10px"></textarea>
+      <label style="display:flex;gap:8px;align-items:center;font-size:.86rem;margin:10px 0 4px"><input type="checkbox" id="impFee" style="width:auto"> Fee agreement already signed (outside the website)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:.86rem;margin:4px 0 12px"><input type="checkbox" id="impNotify" style="width:auto"> Email the borrower their client portal link now</label>
+      <button class="btn" id="impGo">Import deal</button>
+    </div>
   </div>
   <div id="list"></div>
 </div>
@@ -169,6 +189,39 @@ $('out').onclick=function(){
   $('app').classList.add('hide'); $('out').classList.add('hide'); $('gate').classList.remove('hide'); $('pass').value='';
 };
 $('refresh').onclick=function(){load()};
+$('impOpen').onclick=function(){$('imp').classList.toggle('hide');
+  $('impStage').innerHTML=(STAGES.length?STAGES:['Received','Under Review','Packaging','Out to Lenders','Term Sheet Issued','In Diligence','Cleared to Close']).filter(function(x){return x!=='Closed'})
+    .map(function(x){return '<option>'+x+'</option>'}).join('')};
+var IMP=null;
+function kb(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'}
+$('impPrev').onclick=function(){
+  var b=this,l=b.textContent; b.disabled=true; b.textContent='Reading folder...';
+  post({action:'adminImportPreview',link:$('impLink').value}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'Could not read the folder');
+    IMP=r; $('impBody').classList.remove('hide'); if(!$('impProp').value) $('impProp').value=r.name;
+    var fl=r.files.filter(function(f){return f.flagged}).length;
+    $('impFiles').innerHTML='<div class="lbl">'+r.files.length+' file(s) in "'+esc(r.name)+'"</div>'+
+      '<div class="info" style="margin:2px 0 8px">Checked files will be moved into "Internal - not shared" so lenders never see them. '+(fl?(fl===1?'1 looks private and is pre-checked.':fl+' look private and are pre-checked.'):'Check anything lenders should not see (term sheets from other lenders, your fee agreement, invoices).')+'</div>'+
+      '<div style="max-height:260px;overflow-y:auto;border:1px solid #E3E9F2;border-radius:8px;padding:4px 10px">'+r.files.map(function(f){
+        return '<label style="display:flex;gap:8px;align-items:center;font-size:.84rem;padding:5px 0;border-bottom:1px solid #F0F3F8"><input type="checkbox" class="impInt" value="'+esc(f.id)+'" style="width:auto"'+(f.flagged?' checked':'')+'>'+
+          '<span style="flex:1">'+(f.path?'<span style="color:#8A9AB2">'+esc(f.path)+' / </span>':'')+esc(f.name)+'</span><span style="color:#8A9AB2">'+kb(f.size)+'</span></label>'}).join('')+'</div>'+
+      (r.hiddenFolders.length?'<div class="info">Already hidden from lenders: '+esc(r.hiddenFolders.join(', '))+'</div>':'');
+  }).catch(function(e){note($('msg'),'err',e.message)}).finally(function(){b.disabled=false;b.textContent=l});
+};
+$('impGo').onclick=function(){
+  if(!IMP) return; if(!$('impProp').value.trim()){alert('Enter the property address.');return}
+  var internal=[].map.call(document.querySelectorAll('.impInt:checked'),function(c){return c.value});
+  if(!confirm('Import "'+$('impProp').value+'" as a deal'+(internal.length?' and move '+internal.length+' file(s) into "Internal - not shared"':'')+'?')) return;
+  var b=this,l=b.textContent; b.disabled=true; b.textContent='Importing...';
+  post({action:'adminImport',link:IMP.folderId,stage:$('impStage').value,feeSigned:$('impFee').checked,feePct:$('impPct').value,notify:$('impNotify').checked,internal:internal,
+    fields:{'Property Address':$('impProp').value,'Name':$('impName').value,'Company':$('impCo').value,'Email':$('impEmail').value,'Phone':$('impPhone').value,
+            'Loan Amount':$('impAmt').value,'Loan Purpose':$('impPurpose').value,'Property Type':$('impType').value,'Deal Summary':$('impNotes').value}})
+  .then(function(r){ if(!r||!r.success) throw new Error((r&&r.error)||'Import failed');
+    note($('msg'),'ok',esc(r.message)+' &middot; client portal: <a href="'+r.portal+'" target="_blank">'+r.portal+'</a>');
+    IMP=null; $('impBody').classList.add('hide'); ['impLink','impProp','impName','impCo','impEmail','impPhone','impAmt','impType','impPct','impNotes'].forEach(function(i){$(i).value=''});
+    $('impFee').checked=false; $('impNotify').checked=false; $('imp').classList.add('hide'); load();
+  }).catch(function(e){note($('msg'),'err',e.message)}).finally(function(){b.disabled=false;b.textContent=l});
+};
 
 $('q').oninput=render; $('filter').onchange=render;
 

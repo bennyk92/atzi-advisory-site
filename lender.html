@@ -140,7 +140,9 @@ function load(){
       .filter(function(x){return x[1]}).map(function(x){return '<div><div class="l">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>'}).join('');
     $('rGrid').innerHTML=g;
     var cats={}; d.docs.forEach(function(x){(cats[x.category]=cats[x.category]||[]).push(x)});
-    var order=['Application','Entity documents','Financials & sponsor','Property & transaction','Construction','Conditions','Other documents','Uploaded by you'];
+    var order=['Application','Entity documents','Financials & sponsor','Property & transaction','Construction','Conditions'];
+    Object.keys(cats).sort().forEach(function(c){ if(order.indexOf(c)===-1&&c!=='Other documents'&&c!=='Uploaded by you') order.push(c) });
+    order.push('Other documents','Uploaded by you');
     $('docs').innerHTML=d.docs.length?order.filter(function(c){return cats[c]}).map(function(c){
       return '<div class="cat">'+c+'</div>'+cats[c].map(function(x){return '<div class="doc"><div class="nm">'+esc(x.name)+(x.isNew?'<span class="badge">New</span>':'')+
         '</div><div class="mt">'+size(x.size)+' &middot; '+esc(x.updated)+'</div><button class="dl" data-id="'+esc(x.id)+'">Download</button></div>'}).join('')}).join('')
