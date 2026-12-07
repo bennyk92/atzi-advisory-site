@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lender Deal Room &mdash; ATZI Advisory</title>
+<meta name="description" content="ATZI Advisory lender deal room."><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23fff'/><polygon points='22,7 3,57 41,57' fill='%230C1A2E'/><polygon points='42,7 23,57 61,57' fill='%232F6BEB'/><polygon points='32,33.3 41,57 23,57' fill='%23173463'/><rect x='11' y='38.5' width='22' height='3.8' fill='%23fff'/><rect x='31' y='38.5' width='22' height='3.8' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FQ5RT74VH5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FQ5RT74VH5');
+</script>
+<style>
+.room{max-width:1080px;margin:0 auto}
+.rhead{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:24px 26px;margin:26px 0 20px}
+.rhead .eyebrow{margin-bottom:6px}
+.rhead h1{color:var(--navy);font-size:1.5rem;margin-bottom:4px}
+.rhead .meta{color:var(--muted);font-size:.88rem}
+.rgrid{display:flex;gap:30px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rgrid .l{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rgrid .v{font-family:var(--serif);font-size:1.08rem;color:var(--navy);font-weight:700;margin-top:3px}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+.card h2{font-size:1.15rem;margin-bottom:4px}.card .sub{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.cat{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin:16px 0 6px}
+.doc{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.doc .nm{flex:1;min-width:0;word-break:break-word;color:var(--ink)}
+.doc .mt{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.badge{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#E6F6EE;color:#1B6B47;border-radius:20px;padding:2px 8px;margin-left:6px}
+.dl{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:5px 11px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:var(--sans)}
+.dl:hover{background:#F2F7FF}
+.thread{max-height:380px;overflow-y:auto;margin-bottom:12px}
+.m{padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:.88rem;line-height:1.5;white-space:pre-wrap}
+.m.atzi{background:var(--soft);border:1px solid var(--line)}.m.lender{background:#F2F7FF;border:1px solid #D6E3FA}
+.m .h{font-size:.72rem;color:var(--muted);margin-bottom:3px;white-space:normal}.m .h b{color:var(--navy)}
+textarea,select,input[type=text]{width:100%;padding:10px 12px;border:1px solid #D5DFEC;border-radius:8px;font-family:var(--sans);font-size:.9rem;background:#F7FAFE}
+textarea{min-height:80px;resize:vertical}
+.rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.pass{background:#fff;color:#A33A28;border:1.5px solid #E5B4AB}
+.msg{display:none;padding:12px 14px;border-radius:9px;font-size:.9rem;margin-bottom:14px}
+.msg.ok{display:block;background:#E9F6EF;color:#1B6B47;border:1px solid #BFE3D0}.msg.err{display:block;background:#FDEDEA;color:#A33A28;border:1px solid #F3CFC8}
+.status{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:4px 10px;background:#EAF1FE;color:var(--blue)}
+.hide{display:none!important}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><polygon points="22,7 3,57 41,57" fill="#0C1A2E"/><polygon points="42,7 23,57 61,57" fill="#2F6BEB"/><polygon points="32,33.3 41,57 23,57" fill="#173463"/><rect x="11" y="38.5" width="22" height="3.8" fill="#fff"/><rect x="31" y="38.5" width="22" height="3.8" fill="#fff"/></svg>
+      <span><span class="n1">ATZI</span><span class="n2">ADVISORY</span></span></a>
+    <nav class="menu" id="menu">
+      <a href="what-we-do.html">What We Do</a>
+      <a href="process.html">Our Process</a>
+      <a href="financing.html">Financing</a>
+      <a href="who-we-serve.html">Who We Serve</a>
+      <div class="drop">
+        <span class="dt" tabindex="0">Apply Now <span class="car">&#9660;</span></span>
+        <div class="panel">
+          <a href="apply-borrower.html"><span class="ic">B</span><span><span class="tt">Borrower Application</span><span class="ds">You have a deal and need capital. Submit it for review.</span></span></a>
+          <a href="apply-lender.html"><span class="ic">L</span><span><span class="tt">Lender Registration</span><span class="ds">Tell us your box and receive deals that match it.</span></span></a>
+          <a href="apply-partner.html"><span class="ic">R</span><span><span class="tt">Referral Partners</span><span class="ds">Refer a client who needs debt and earn on every close.</span></span></a>
+        </div>
+      </div>
+      <a href="portal.html">Client Portal</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<section class="first" style="padding-top:10px"><div class="wrap room">
+  <div class="msg" id="msg"></div>
+  <div id="loading" style="padding:60px 0;text-align:center;color:var(--muted)">Loading your deal room&hellip;</div>
+  <div id="room" class="hide">
+    <div class="rhead">
+      <div class="eyebrow">Lender deal room &middot; <span id="rLender"></span></div>
+      <h1 id="rProp"></h1>
+      <div class="meta">ATZI ref <span id="rRef"></span> &middot; Your status: <span class="status" id="rStatus"></span></div>
+      <div class="rgrid" id="rGrid"></div>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="card">
+          <h2>Documents</h2>
+          <div class="sub">Always current: new documents appear here automatically. <a href="#" id="dlAll">Download all</a></div>
+          <div id="docs"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h2>Your decision</h2>
+          <div class="sub">Let us know where you stand. Only ATZI sees this.</div>
+          <div class="rowb"><button class="btn" id="bInt">Interested / reviewing</button><button class="btn pass" id="bPass">Pass</button></div>
+        </div>
+        <div class="card">
+          <h2>Messages &amp; requests</h2>
+          <div class="sub">Ask questions or request items. ATZI coordinates everything with the borrower.</div>
+          <div class="thread" id="thread"></div>
+          <select id="mType"><option value="Message">Message</option><option value="Request">Request documents or information</option></select>
+          <textarea id="mText" placeholder="Type your message or list the items you need" style="margin-top:8px"></textarea>
+          <div class="rowb"><button class="btn" id="mSend">Send</button></div>
+        </div>
+        <div class="card">
+          <h2>Upload to ATZI</h2>
+          <div class="sub">Term sheets, LOIs or your conditions list. Only you and ATZI see your uploads.</div>
+          <select id="uKind"><option>Term sheet</option><option>LOI</option><option>Conditions list</option><option>Other</option></select>
+          <input type="file" id="uFile" style="margin-top:10px">
+          <div class="rowb"><button class="btn ghost" id="uSend">Upload</button></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:4px">This deal room is private to you and is provided under ATZI&rsquo;s Lender Network Agreement. Borrower information is confidential.</p>
+  </div>
+</div></section>
+<script>
+var URL_='https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
+var R=(new URLSearchParams(location.search).get('r')||'').replace(/[^A-Za-z0-9]/g,''), DATA=null;
+function $(i){return document.getElementById(i)}
+function post(b){b.r=R;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(t,h){var m=$('msg');m.className='msg '+t;m.innerHTML=h;m.scrollIntoView({behavior:'smooth',block:'center'})}
+function size(b){return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB'}
+function load(){
+  if(!R){$('loading').classList.add('hide');show('err','This link is incomplete. Please use the link in your email from ATZI Advisory.');return}
+  post({action:'room'}).then(function(d){
+    $('loading').classList.add('hide');
+    if(!d||!d.success){show('err',esc((d&&d.error)||'This deal room could not be opened.'));return}
+    DATA=d; $('room').classList.remove('hide');
+    $('rLender').textContent=d.lender; $('rProp').textContent=d.deal.property; $('rRef').textContent=d.deal.ref; $('rStatus').textContent=d.status;
+    var g=[['Loan amount',d.deal.amount],['Loan type',d.deal.purpose],['Product',d.deal.product],['Property type',d.deal.propertyType],['Term',d.deal.term],['Borrower',d.deal.borrower],['Timeline',d.deal.timeline]]
+      .filter(function(x){return x[1]}).map(function(x){return '<div><div class="l">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>'}).join('');
+    $('rGrid').innerHTML=g;
+    var cats={}; d.docs.forEach(function(x){(cats[x.category]=cats[x.category]||[]).push(x)});
+    var order=['Application','Entity documents','Financials & sponsor','Property & transaction','Construction','Conditions','Other documents','Uploaded by you'];
+    $('docs').innerHTML=d.docs.length?order.filter(function(c){return cats[c]}).map(function(c){
+      return '<div class="cat">'+c+'</div>'+cats[c].map(function(x){return '<div class="doc"><div class="nm">'+esc(x.name)+(x.isNew?'<span class="badge">New</span>':'')+
+        '</div><div class="mt">'+size(x.size)+' &middot; '+esc(x.updated)+'</div><button class="dl" data-id="'+esc(x.id)+'">Download</button></div>'}).join('')}).join('')
+      :'<p class="sub">Documents will appear here as soon as they are ready.</p>';
+    $('docs').querySelectorAll('.dl').forEach(function(b){b.onclick=function(){dl(b.dataset.id,b)}});
+    $('thread').innerHTML=d.messages.length?d.messages.map(function(m){return '<div class="m '+(m.from==='ATZI'?'atzi':'lender')+'"><div class="h"><b>'+(m.from==='ATZI'?'ATZI Advisory':'You')+'</b> &middot; '+esc(m.type)+' &middot; '+esc(m.time)+'</div>'+esc(m.text)+(m.files?'<div class="h">'+esc(m.files)+'</div>':'')+'</div>'}).join('')
+      :'<p class="sub">No messages yet.</p>';
+    var t=$('thread'); t.scrollTop=t.scrollHeight;
+  }).catch(function(){$('loading').classList.add('hide');show('err','The deal room could not be loaded. Please refresh, or contact ben.k@atziadvisory.com.')});
+}
+function dl(id,b){
+  var l=b?b.textContent:''; if(b){b.disabled=true;b.textContent='Preparing...'}
+  return post({action:'roomFile',id:id}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'Download failed');
+    var bin=atob(r.data),arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var u=URL.createObjectURL(new Blob([arr],{type:r.mime||'application/octet-stream'})),a=document.createElement('a');
+    a.href=u;a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);
+  }).catch(function(e){show('err',esc(e.message))}).finally(function(){if(b){b.disabled=false;b.textContent=l}});
+}
+$('dlAll').onclick=function(e){e.preventDefault(); if(!DATA)return; var ids=DATA.docs.map(function(x){return x.id}), c=Promise.resolve();
+  ids.forEach(function(id){c=c.then(function(){return dl(id,null)})}); c.then(function(){show('ok','All documents downloaded.')})};
+function send(type,text,btn){
+  var l=btn.textContent; btn.disabled=true; btn.textContent='Sending...';
+  return post({action:'roomPost',type:type,message:text}).then(function(r){ if(!r||!r.success) throw new Error((r&&r.error)||'Not sent'); show('ok','Sent to ATZI Advisory.'); load(); })
+    .catch(function(e){show('err',esc(e.message))}).finally(function(){btn.disabled=false;btn.textContent=l});
+}
+$('mSend').onclick=function(){var t=$('mText').value.trim(); if(!t){$('mText').focus();return} send($('mType').value,t,this).then(function(){$('mText').value=''})};
+$('bInt').onclick=function(){send('Interested',$('mText').value.trim(),this)};
+$('bPass').onclick=function(){var why=prompt('Optional: tell us why you are passing (it helps us send better deals).',''); if(why===null)return; send('Pass',why,this)};
+$('uSend').onclick=function(){
+  var f=$('uFile').files[0], btn=this; if(!f){$('uFile').click();return}
+  if(f.size>30*1024*1024){show('err','Please keep uploads under 30 MB, or email the file to ben.k@atziadvisory.com.');return}
+  var l=btn.textContent; btn.disabled=true; btn.textContent='Uploading...';
+  var rd=new FileReader(); rd.onload=function(){
+    post({action:'roomUpload',kind:$('uKind').value,fileName:f.name,mimeType:f.type,data:String(rd.result).split(',')[1]}).then(function(r){
+      if(!r||!r.success) throw new Error((r&&r.error)||'Upload failed'); show('ok','Uploaded. ATZI has been notified.'); $('uFile').value=''; load();
+    }).catch(function(e){show('err',esc(e.message))}).finally(function(){btn.disabled=false;btn.textContent=l});
+  }; rd.readAsDataURL(f);
+};
+load();
+</script>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div style="display:flex;align-items:center;gap:11px">
+          <svg width="34" height="34" viewBox="0 0 64 64"><polygon points="22,7 3,57 41,57" fill="#fff" opacity=".92"/><polygon points="42,7 23,57 61,57" fill="#2F6BEB"/><polygon points="32,33.3 41,57 23,57" fill="#23457F"/><rect x="11" y="38.5" width="22" height="3.8" fill="#0C1A2E"/><rect x="31" y="38.5" width="22" height="3.8" fill="#0C1A2E"/></svg>
+          <span class="n1">ATZI ADVISORY</span>
+        </div>
+        <p>Commercial real estate financing advisory. We structure and place bridge, hard money, construction and conventional debt from $1M to $20M.</p>
+      </div>
+      <div><h4>Financing</h4>
+        <a href="financing.html">Bridge</a><a href="financing.html">Hard Money</a><a href="financing.html">Construction</a><a href="financing.html">Conventional</a><a href="financing.html">Refinance</a></div>
+      <div><h4>Company</h4>
+        <a href="what-we-do.html">What We Do</a><a href="process.html">Our Process</a><a href="who-we-serve.html">Who We Serve</a><a href="index.html#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
+      <div><h4>Get Started</h4>
+        <a href="apply-borrower.html">Borrower Application</a><a href="apply-lender.html">Lender Registration</a><a href="apply-partner.html">Referral Partners</a><a href="portal.html">Client Portal</a>
+        <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a></div>
+    </div>
+    <div class="legal">
+      <p>&copy; <span id="yr">2026</span> ATZI Capital Group LLC d/b/a ATZI Advisory. All rights reserved. Use of this website and any engagement with ATZI Capital Group LLC are governed by the laws of the State of Florida, and all disputes and legal claims arising from or relating to them shall be brought exclusively in the state or federal courts located in Miami-Dade County, Florida, to whose jurisdiction and venue every user and client irrevocably submits. <a href="admin.html" style="display:inline;color:#3D4E68;font-size:.72rem;margin-left:8px">&middot;</a></p>
+      <p>ATZI Advisory is a commercial real estate financing advisory firm. We are not a lender and do not make loan commitments. All financing is subject to lender approval, underwriting and final documentation. Loan terms, rates and availability are determined by third-party lenders and are subject to change. Nothing on this site constitutes a commitment to lend, an offer of credit, or legal, tax, investment or accounting advice. Information submitted is treated confidentially and shared only with lenders considered for the transaction.</p>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var bg=document.getElementById('burger');
+if(bg) bg.onclick=function(){document.getElementById('menu').classList.toggle('open')};
+var dd=document.querySelector('.drop');
+if(dd){
+  var dt=dd.querySelector('.dt');
+  dt.addEventListener('click',function(e){e.stopPropagation();dd.classList.toggle('open')});
+  dt.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();dd.classList.toggle('open')}});
+  document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.classList.remove('open')});
+}
+
+</script>
+</body>
+</html>

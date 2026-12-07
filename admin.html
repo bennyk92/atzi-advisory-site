@@ -309,14 +309,34 @@ function renderLenderList(){
   dl.innerHTML=LENDERS.map(function(l){return '<option value="'+esc(l.email)+'">'+esc((l.institution||l.name)+(l.signed?' (network agreement signed)':''))+'</option>'}).join('');
 }
 function sendBlock(d){
-  var h='<div class="fld"><div class="lbl">Application PDF &amp; lenders</div>';
-  if(!d.appPdf) return h+'<div class="info">No application PDF on file (submitted before PDFs were added).</div></div>';
-  return h+'<div class="row" style="margin-bottom:8px"><a class="sbtn" href="'+esc(d.appPdf)+'" target="_blank" style="text-decoration:none">Open application PDF</a></div>'+
-    '<input id="lend-'+d.token+'" list="lenderList" placeholder="Lender email(s), comma separated" style="width:100%">'+
-    '<textarea id="lmsg-'+d.token+'" placeholder="Optional message to the lender" style="margin-top:8px"></textarea>'+
-    '<label style="display:flex;gap:8px;align-items:center;font-size:.84rem;margin:8px 0"><input type="checkbox" id="ldocs-'+d.token+'" style="width:auto" checked> Include the borrower&rsquo;s uploaded documents (up to 20 MB)</label>'+
-    '<div class="row"><button class="sbtn" data-a="toLender" data-t="'+d.token+'">Send to lender</button></div>'+
-    (d.lendersSent?'<div class="info">Sent so far: '+esc(d.lendersSent)+'</div>':'')+'</div>';
+  var h='<div class="fld"><div class="lbl">Lender deal rooms</div>';
+  h+=(d.appPdf?'<div class="row" style="margin-bottom:8px"><a class="sbtn" href="'+esc(d.appPdf)+'" target="_blank" style="text-decoration:none">Open application PDF</a>'+
+      (d.folder?'<a class="sbtn" href="'+esc(d.folder)+'" target="_blank" style="text-decoration:none">Open Drive folder</a>':'')+'</div>':'');
+  var rooms=d.rooms||[];
+  h+=rooms.map(function(r){
+    var col={Passed:'#A33A28',Quoted:'#1B6B47',Reviewing:'#2F6BEB'}[r.status]||'#6B7A93';
+    return '<div style="border:1px solid #E3E9F2;border-radius:10px;padding:10px 12px;margin-bottom:8px">'+
+      '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>'+esc(r.lender)+'</b> <span style="font-size:.74rem;color:#6B7A93">'+esc(r.email)+'</span>'+
+      (r.unread?' <span style="background:#2F6BEB;color:#fff;border-radius:20px;padding:1px 8px;font-size:.7rem;font-weight:700">'+r.unread+' new</span>':'')+'</div>'+
+      '<div style="font-size:.72rem;font-weight:700;text-transform:uppercase;color:'+col+'">'+esc(r.status)+'</div></div>'+
+      '<div style="font-size:.74rem;color:#8A9AB2;margin:2px 0 6px">Last opened: '+esc(r.viewed)+'</div>'+
+      (r.messages.length?'<div style="max-height:160px;overflow-y:auto;margin-bottom:6px">'+r.messages.map(function(m){
+        return '<div style="font-size:.8rem;padding:5px 8px;margin-bottom:4px;border-radius:6px;background:'+(m.from==='ATZI'?'#F5F8FC':'#F2F7FF')+';white-space:pre-wrap"><b>'+(m.from==='ATZI'?'You':esc(r.lender))+'</b> &middot; '+esc(m.type)+' &middot; '+esc(m.time)+'<br>'+esc(m.text)+'</div>'}).join('')+'</div>':'')+
+      '<textarea id="rr-'+esc(r.id)+'" placeholder="Reply to '+esc(r.lender)+'" style="min-height:50px"></textarea>'+
+      '<div class="row" style="margin-top:6px"><button class="sbtn" data-a="roomReply" data-id="'+esc(r.id)+'" data-t="'+d.token+'">Send reply</button>'+
+      '<a class="sbtn" href="'+esc(r.link)+'" target="_blank" style="text-decoration:none">View as lender</a>'+
+      '<button class="sbtn" data-a="roomCopy" data-link="'+esc(r.link)+'" data-t="'+d.token+'">Copy link</button>'+
+      '<button class="sbtn" data-a="roomRevoke" data-id="'+esc(r.id)+'" data-t="'+d.token+'">Close room</button></div></div>';
+  }).join('');
+  h+='<input id="lend-'+d.token+'" list="lenderList" placeholder="Invite lender email(s), comma separated" style="width:100%;margin-top:4px">'+
+     '<textarea id="lmsg-'+d.token+'" placeholder="Optional note to the lender" style="margin-top:8px;min-height:50px"></textarea>'+
+     (d.appPdf?'<label style="display:flex;gap:8px;align-items:center;font-size:.84rem;margin:8px 0"><input type="checkbox" id="lpdf-'+d.token+'" style="width:auto" checked> Also attach the application PDF to the email</label>':'')+
+     '<div class="row" style="margin-top:6px"><button class="sbtn" data-a="roomInvite" data-t="'+d.token+'">Send deal room link</button></div>'+
+     (d.lendersSent?'<div class="info">Sent so far: '+esc(d.lendersSent)+'</div>':'')+
+     '<div class="lbl" style="margin-top:14px">Add documents to this deal</div>'+
+     '<div class="row"><input type="file" id="aup-'+d.token+'" multiple style="flex:1"><button class="sbtn" data-a="adminUpload" data-t="'+d.token+'">Upload</button></div>'+
+     '<div class="info">Uploaded documents appear in every lender&rsquo;s deal room for this deal. Lender uploads stay private to each lender.</div></div>';
+  return h;
 }
 
 function refBlock(d){
@@ -387,6 +407,26 @@ function bind(){
       }
       else if(a==='reopen'){ body.what='reopen'; body.value='Under Review'; }
       else if(a==='cond'){ body.what='condStatus'; body.value=b.dataset.v; body.id=b.dataset.id; }
+      else if(a==='roomInvite'){
+        body.what='roomInvite'; body.value=($('lend-'+t)||{}).value||''; body.note=($('lmsg-'+t)||{}).value||''; body.attachPdf=!!(($('lpdf-'+t)||{}).checked);
+        if(!body.value.trim()){alert('Enter at least one lender email.');return}
+        var dl3=DEALS.filter(function(x){return x.token===t})[0]||{};
+        if(!/^Signed/.test(dl3.feeAgreement||'')){ if(!confirm('The fee agreement is NOT signed yet. Send the deal room link anyway?')) return; body.override=true; }
+        else if(!confirm('Send the deal room link to '+body.value+'?')) return;
+      }
+      else if(a==='roomReply'){ body.what='roomReply'; body.id=b.dataset.id; body.note=($('rr-'+b.dataset.id)||{}).value||''; if(!body.note.trim()){alert('Type a reply first.');return} }
+      else if(a==='roomRevoke'){ if(!confirm('Close this lender\'s deal room? Their link will stop working.')) return; body.what='roomRevoke'; body.id=b.dataset.id; }
+      else if(a==='roomCopy'){ try{navigator.clipboard.writeText(b.dataset.link)}catch(x){} note($('msg'),'ok','Deal room link copied: '+b.dataset.link); return; }
+      else if(a==='adminUpload'){
+        var fs=($('aup-'+t)||{}).files||[]; if(!fs.length){alert('Choose the files first.');return}
+        var lbl0=b.textContent; b.disabled=true; var chain=Promise.resolve(), n=0;
+        Array.prototype.forEach.call(fs,function(f){chain=chain.then(function(){b.textContent='Uploading '+(++n)+'/'+fs.length;
+          return new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(){res(String(rd.result).split(',')[1])};rd.onerror=rej;rd.readAsDataURL(f)})
+          .then(function(data){return post({action:'adminUpload',token:t,fileName:f.name,mimeType:f.type,data:data})}).then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Upload failed')})})});
+        chain.then(function(){note($('msg'),'ok',fs.length+' document(s) added to the deal. Lenders will see them in their deal rooms.')})
+          .catch(function(e){note($('msg'),'err',e.message)}).finally(function(){b.disabled=false;b.textContent=lbl0});
+        return;
+      }
       else if(a==='toLender'){
         body.what='sendToLender'; body.value=($('lend-'+t)||{}).value||''; body.note=($('lmsg-'+t)||{}).value||''; body.includeDocs=!!(($('ldocs-'+t)||{}).checked);
         if(!body.value.trim()){alert('Enter at least one lender email.');return}
@@ -430,7 +470,7 @@ function bind(){
             sb.classList.toggle('on', sb.dataset.v===body.value); }); }
         }
         if(body.what==='feeLink'&&r.link){ try{navigator.clipboard.writeText(r.link)}catch(x){} note($('msg'),'ok',(r.message||'')+' &middot; link copied: <a href="'+r.link+'" target="_blank">'+r.link+'</a>'); }
-        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward|stage|refAssign|refAccept|refDecline|refPaid|sendToLender)$/.test(body.what)) load();
+        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward|stage|refAssign|refAccept|refDecline|refPaid|sendToLender|roomInvite|roomReply|roomRevoke)$/.test(body.what)) load();
         b.disabled=false; b.textContent=label;
       }).catch(function(err){
         note($('msg'),'err','That did not save. '+(err.message||''));
