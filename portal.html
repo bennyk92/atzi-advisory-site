@@ -130,6 +130,7 @@ body{background:var(--soft)}
         <div><div class="l">Current stage</div><div class="v" id="pStage">&#8212;</div></div>
         <div id="pCloseWrap" class="hide"><div class="l">Target close</div><div class="v" id="pClose">&#8212;</div></div>
       </div>
+      <div class="hide" id="pPdfWrap" style="margin-top:16px"><button type="button" class="btn" id="pPdf">Download your application (PDF)</button></div>
     </div>
 
     <div class="card" id="nextWrap">
@@ -224,6 +225,7 @@ function render(d){
   $('pAmt').textContent=money(d.loanAmount)||'\u2014';
   $('pPurp').textContent=d.purpose||'\u2014';
   renderConds(d.conditions||[]);
+  $('pPdfWrap').classList.toggle('hide',!d.hasPdf);
   $('pStage').textContent=d.stage||'Received';
   if(d.targetClose){$('pClose').textContent=d.targetClose;$('pCloseWrap').classList.remove('hide')}
   if(d.nextStep) $('pNext').textContent=d.nextStep;
@@ -284,6 +286,17 @@ function upCond(id,fs,inp){
   .catch(function(){m.className='msg err';m.innerHTML='Upload failed. Please try again or email the files to <a href="mailto:ben.k@atziadvisory.com">ben.k@atziadvisory.com</a>.'})
   .finally(function(){lab.style.pointerEvents=''});
 }
+
+$('pPdf').onclick=function(){
+  var b=this,l=b.textContent; b.disabled=true; b.textContent='Preparing...';
+  post({action:'appPdf',token:token}).then(function(r){
+    if(!r||!r.success) throw 0;
+    var bin=atob(r.data), arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([arr],{type:'application/pdf'})), a=document.createElement('a');
+    a.href=url; a.download=r.name||'ATZI Loan Application.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  }).catch(function(){alert('The PDF could not be downloaded. Please email ben.k@atziadvisory.com for a copy.')})
+  .finally(function(){b.disabled=false;b.textContent=l});
+};
 
 // gate
 $('go').onclick=function(){

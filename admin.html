@@ -122,7 +122,7 @@ a.folder{font-size:.82rem;color:var(--blue)}
 
 <script>
 var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwl72XOJgQqp5CdjNwdPgGH-TFCU66S0xQmhcrYjqAW0HTujvffWWw7p2ywflWH3Vv/exec';
-var pass='', DEALS=[], STAGES=[], OUTCOMES=[], PARTNERS=[];
+var pass='', DEALS=[], STAGES=[], OUTCOMES=[], PARTNERS=[], LENDERS=[];
 
 function $(i){return document.getElementById(i)}
 function makeWaiver(){
@@ -176,7 +176,7 @@ function load(){
   $('list').innerHTML='<div class="empty">Loading deals&hellip;</div>';
   post({action:'adminDeals'}).then(function(r){
     if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
-    DEALS=r.deals||[]; STAGES=r.stages||[]; OUTCOMES=r.outcomes||[]; PARTNERS=r.partners||[];
+    DEALS=r.deals||[]; STAGES=r.stages||[]; OUTCOMES=r.outcomes||[]; PARTNERS=r.partners||[]; LENDERS=r.lenders||[]; renderLenderList();
     stats(r.stats||{}); render();
   }).catch(function(err){
     note($('msg'),'err','Could not load deals. '+(err.message||''));
@@ -246,7 +246,7 @@ function card(d){
           '<div class="fld"><div class="lbl">Request documents (emails the client)</div>'+
           '<textarea id="doc-'+d.token+'" placeholder="Rent roll, 2024 tax returns, insurance binder">'+(d.docsRequested||'')+'</textarea>'+
           '<div class="row" style="margin-top:8px"><button class="sbtn" data-a="docs" data-t="'+d.token+'">Send request</button></div></div>'+
-          condBlock(d)+refBlock(d)+
+          sendBlock(d)+condBlock(d)+refBlock(d)+
         '</div>'+
         '<div>'+
           (d.applicationFee?'<div class="lbl">Application fee (earlier deals)</div><div class="info" style="margin:0 0 8px">'+d.applicationFee+'</div>':'')+
@@ -302,6 +302,21 @@ function condBlock(d){
     '<div class="row" style="margin-top:8px"><button class="sbtn" data-a="condAdd" data-t="'+d.token+'">Add &amp; email client</button>'+
     '<button class="sbtn" data-a="condAddQuiet" data-t="'+d.token+'">Add only</button>'+
     (open?'<button class="sbtn" data-a="condSend" data-t="'+d.token+'">Email open conditions</button>':'')+'</div></div>';
+}
+
+function renderLenderList(){
+  var dl=$('lenderList'); if(!dl){dl=document.createElement('datalist');dl.id='lenderList';document.body.appendChild(dl)}
+  dl.innerHTML=LENDERS.map(function(l){return '<option value="'+esc(l.email)+'">'+esc((l.institution||l.name)+(l.signed?' (network agreement signed)':''))+'</option>'}).join('');
+}
+function sendBlock(d){
+  var h='<div class="fld"><div class="lbl">Application PDF &amp; lenders</div>';
+  if(!d.appPdf) return h+'<div class="info">No application PDF on file (submitted before PDFs were added).</div></div>';
+  return h+'<div class="row" style="margin-bottom:8px"><a class="sbtn" href="'+esc(d.appPdf)+'" target="_blank" style="text-decoration:none">Open application PDF</a></div>'+
+    '<input id="lend-'+d.token+'" list="lenderList" placeholder="Lender email(s), comma separated" style="width:100%">'+
+    '<textarea id="lmsg-'+d.token+'" placeholder="Optional message to the lender" style="margin-top:8px"></textarea>'+
+    '<label style="display:flex;gap:8px;align-items:center;font-size:.84rem;margin:8px 0"><input type="checkbox" id="ldocs-'+d.token+'" style="width:auto" checked> Include the borrower&rsquo;s uploaded documents (up to 20 MB)</label>'+
+    '<div class="row"><button class="sbtn" data-a="toLender" data-t="'+d.token+'">Send to lender</button></div>'+
+    (d.lendersSent?'<div class="info">Sent so far: '+esc(d.lendersSent)+'</div>':'')+'</div>';
 }
 
 function refBlock(d){
@@ -372,6 +387,13 @@ function bind(){
       }
       else if(a==='reopen'){ body.what='reopen'; body.value='Under Review'; }
       else if(a==='cond'){ body.what='condStatus'; body.value=b.dataset.v; body.id=b.dataset.id; }
+      else if(a==='toLender'){
+        body.what='sendToLender'; body.value=($('lend-'+t)||{}).value||''; body.note=($('lmsg-'+t)||{}).value||''; body.includeDocs=!!(($('ldocs-'+t)||{}).checked);
+        if(!body.value.trim()){alert('Enter at least one lender email.');return}
+        var dl2=DEALS.filter(function(x){return x.token===t})[0]||{};
+        if(!/^Signed/.test(dl2.feeAgreement||'')){ if(!confirm('The fee agreement is NOT signed yet. Send to the lender anyway?')) return; body.override=true; }
+        else if(!confirm('Email the application PDF'+(body.includeDocs?' and documents':'')+' to '+body.value+'?')) return;
+      }
       else if(a==='refAssign'){ body.what='refAssign'; body.value=($('ref-'+t)||{}).value||''; if(!body.value){alert('Choose a partner first.');return} }
       else if(a==='refAccept'){ if(!confirm('Accept this referral? The partner is emailed and the 12-month protection starts.')) return; body.what='refAccept'; }
       else if(a==='refDecline'){ if(!confirm('Decline this referral? The partner is emailed.')) return; body.what='refDecline'; }
@@ -408,7 +430,7 @@ function bind(){
             sb.classList.toggle('on', sb.dataset.v===body.value); }); }
         }
         if(body.what==='feeLink'&&r.link){ try{navigator.clipboard.writeText(r.link)}catch(x){} note($('msg'),'ok',(r.message||'')+' &middot; link copied: <a href="'+r.link+'" target="_blank">'+r.link+'</a>'); }
-        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward|stage|refAssign|refAccept|refDecline|refPaid)$/.test(body.what)) load();
+        if(/^(outcome|reopen|feeCharged|feeLink|condAdd|condStatus|condForward|stage|refAssign|refAccept|refDecline|refPaid|sendToLender)$/.test(body.what)) load();
         b.disabled=false; b.textContent=label;
       }).catch(function(err){
         note($('msg'),'err','That did not save. '+(err.message||''));

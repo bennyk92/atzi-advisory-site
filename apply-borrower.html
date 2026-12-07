@@ -482,6 +482,70 @@ function collect(){
     text:'SECTION VII - DISCLOSURES, AUTHORIZATIONS AND ENGAGEMENT TERMS\n\n'+terms.innerText+'\n\n'+signText};
   return {fields:F,agreement:agreement}}
 
+
+/* ---- official PDF: the online answers are filled into the same fillable PDF and flattened ---- */
+var APP_PDF_URL='forms/ATZI-Borrower-Loan-Application.pdf';
+function loadPdfLib(){ if(window.PDFLib) return Promise.resolve(); return new Promise(function(res,rej){var s=document.createElement('script');s.src='js/pdf-lib.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}) }
+function pdfClean(x){ return String(x==null?'':x).replace(/[‐-―]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x0A\x20-\x7E\xA0-\xFF]/g,'').trim() }
+var pdfToday=(function(d){return ('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2)+'/'+d.getFullYear()})(new Date());
+function fmtDate(x){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x||''); return m? m[2]+'/'+m[3]+'/'+m[1] : (x||'') }
+function buildAppPdf(){
+  return loadPdfLib().then(function(){return fetch(APP_PDF_URL).then(function(r){if(!r.ok)throw new Error('pdf '+r.status);return r.arrayBuffer()})})
+  .then(function(bytes){return PDFLib.PDFDocument.load(bytes)}).then(function(pdf){
+    var form=pdf.getForm();
+    function T(n,val,size){ val=pdfClean(val); if(!val) return; try{var f=form.getTextField(n),ml=f.getMaxLength(); if(ml!==undefined&&val.length>ml) f.setMaxLength(undefined); f.setText(val); if(size) f.setFontSize(size)}catch(e){} }
+    function D(n,val){ val=pdfClean(val); if(!val) return; try{var d=form.getDropdown(n); if(d.getOptions().indexOf(val)===-1) d.addOptions([val]); d.select(val)}catch(e){} }
+    function R(n,val){ if(val!=='Yes'&&val!=='No') return; try{form.getRadioGroup(n).select(val)}catch(e){} }
+    var q=function(sel){var e=document.querySelector(sel);return e?e.value.trim():''};
+    T('Borrower_Name',v('Borrower Name')); T('Loan_Amount_Requested',v('Loan Amount Requested'));
+    D('Loan_Product',v('Loan Product')); D('Term_Requested',v('Term Requested')); D('Loan_Type',v('Loan Type'));
+    T('Current_Debt_Amount',v('Current Debt Amount'));
+    T('Property_Address',v('Street Address')); T('Property_City',v('City')); T('Property_State',v('State')); T('Property_Zip',v('Zip'));
+    D('Property_Type',v('Property Type')); T('Number_of_Units',v('Number of Units')); T('Acquisition_Date',fmtDate(v('Acquisition Date')));
+    [['Purchase_Price','Purchase Price'],['Annual_Taxes','Annual Taxes'],['Assignment_Fee','Assignment Fee'],['Annual_Insurance','Annual Insurance'],
+     ['As_Is_Value','As-Is Value'],['Annual_HOA','Annual HOA'],['ARV','ARV'],['Annualized_Rent','Annualized Rent'],['Construction_Budget','Construction Budget']]
+      .forEach(function(m){T(m[0],v(m[1]))});
+    'abcdefg'.split('').forEach(function(l){R('Property_Q'+l,radioVal('PQ_'+l))});
+    R('Permit_Required',radioVal('Permit Required')); R('Usage_Changing',radioVal('Usage Changing'));
+    var SU={'Source: Senior Loan':'SU_Src_Senior_Loan','Source: Borrower Cash Equity':'SU_Src_Cash_Equity','Source: Land Equity':'SU_Src_Land_Equity',
+      'Source: Mezzanine / Preferred Equity':'SU_Src_Mezz_Pref','Source: Seller Financing':'SU_Src_Seller_Financing','Source: Other Sources':'SU_Src_Other',
+      'Use: Land / Acquisition':'SU_Use_Land','Use: Hard Costs':'SU_Use_Hard_Costs','Use: Soft Costs':'SU_Use_Soft_Costs','Use: Contingency':'SU_Use_Contingency',
+      'Use: Closing & Financing Costs':'SU_Use_Closing_Financing','Use: Interest Reserve / Other':'SU_Use_Interest_Reserve_Other','Total Sources':'SU_Total_Sources','Total Uses':'SU_Total_Uses'};
+    document.querySelectorAll('[data-su]').forEach(function(e){ if(SU[e.dataset.su]) T(SU[e.dataset.su],e.value) });
+    var extra=[['Financing type',v('Financing Type')],['Timeline',v('Timeline')],['Sponsor experience',v('Sponsor Experience')],
+      ['Presented to other lenders',v('Previously Presented')+(v('Previously Presented')==='Yes'?' ('+[v('Which Lenders'),v('Presented How Long Ago'),v('How Many Lenders')?v('How Many Lenders')+' lenders':''].filter(String).join(', ')+')':'')]]
+      .filter(function(x){return x[1]}).map(function(x){return x[0]+': '+x[1]}).join('  |  ');
+    var desc=[v('Project Description'),extra].filter(String).join('\n');
+    T('Project_Description',desc, desc.length>420?6.5:(desc.length>240?7.5:9));
+    T('Portfolio_Property_Count',v('Portfolio Property Count'));
+    var PF={'Address':'Address','Property Type':'Type','Units':'Units','Acq. Date':'Acq_Date','Purchase Price':'Purchase_Price','As-Is Value':'As_Is_Value','Annual Rent':'Annual_Rent','Current Debt':'Current_Debt'};
+    var n=0; pfBody.querySelectorAll('tr').forEach(function(tr){ var any=false; tr.querySelectorAll('input').forEach(function(e){if(e.value.trim())any=true}); if(!any||n>=23) return; n++;
+      var nn=(n<10?'0':'')+n; tr.querySelectorAll('input[data-pf]').forEach(function(e){ var val=e.dataset.pf==='Acq. Date'?fmtDate(e.value):e.value; T('Portfolio_'+nn+'_'+PF[e.dataset.pf],val,7) }) });
+    var PT={'Units':'Units','Purchase Price':'Purchase_Price','As-Is Value':'As_Is_Value','Annual Rent':'Annual_Rent','Current Debt':'Current_Debt'};
+    document.querySelectorAll('[data-pft]').forEach(function(e){T('Portfolio_Total_'+PT[e.dataset.pft],e.value,7)});
+    ['G1','G2'].forEach(function(g){
+      var GM=[['Name','Name'],['Equity_Ownership','Equity Ownership %'],['DOB','Date of Birth'],['Address','Present Address'],['Phone','Phone'],['Email','Email'],
+        ['Credit_Score','Credit Score'],['Liquid_Assets','Liquid Assets'],['Properties_Owned','Number of Properties Owned'],['Properties_Value','Total Value of Properties Owned'],
+        ['Rentals_Owned','Rentals Currently Owned'],['Years_Managing','Years Managing Rentals'],['Prior_Projects','Prior Projects Completed']];
+      GM.forEach(function(m){ var val=v(g+' '+m[1]); T(g+'_'+m[0], m[0]==='DOB'?fmtDate(val):val) });
+      var l4=v(g+' SSN Last 4'); if(l4) T(g+'_SSN','XXX-XX-'+l4);
+      'abcdefghij'.split('').forEach(function(l){R(g+'_Decl_'+l,radioVal(g+'_D_'+l))});
+    });
+    var sg=function(k){return q('[data-sig="'+k+'"]')};
+    T('Sig_Borrower_Entity',v('Borrower Entity')); T('Sig_Borrower_Signature',sg('Borrower Signature')); T('Sig_Borrower_Printed_Name',sg('Borrower Printed Name'));
+    T('Sig_Borrower_Title',sg('Borrower Title')); T('Sig_Borrower_Date',pdfToday);
+    T('Sig_G1_Signature',sg('Guarantor 1 Signature')); T('Sig_G1_Printed_Name',sg('Guarantor 1 Printed Name')); T('Sig_G1_Date',pdfToday);
+    if(sg('Guarantor 2 Signature')){T('Sig_G2_Signature',sg('Guarantor 2 Signature'));T('Sig_G2_Printed_Name',sg('Guarantor 2 Printed Name'));T('Sig_G2_Date',pdfToday)}
+    try{form.getCheckBox('Doc_01').check()}catch(e){}
+    form.flatten();
+    pdf.getPages().forEach(function(pg){pg.node.delete(PDFLib.PDFName.of('Annots'))});
+    pdf.catalog.delete(PDFLib.PDFName.of('AcroForm'));
+    pdf.setTitle('ATZI Advisory - Borrower Loan Application'); pdf.setAuthor('ATZI Capital Group LLC d/b/a ATZI Advisory');
+    pdf.setSubject('Signed electronically '+new Date().toISOString());
+    return pdf.saveAsBase64();
+  });
+}
+
 /* steps */
 function step(n){[1,2,3].forEach(function(i){var s=$('st'+i);s.classList.toggle('on',i===n);s.classList.toggle('done',i<n)});
   $('f-borrower').classList.toggle('hide',n!==1);$('pay').classList.toggle('hide',n!==2);$('done').classList.toggle('hide',n!==3);
@@ -495,19 +559,21 @@ $('f-borrower').addEventListener('submit',function(e){
   var c=collect(), F=c.fields, A=c.agreement, files=picked.slice(), btn=$('submitApp'), lbl=btn.textContent;
   btn.disabled=true; btn.textContent=files.length?'Uploading 1 of '+files.length+'...':'Submitting...';
   if(files.length){$('prog').classList.add('on');setBar(3)}
-  var job;
-  if(!files.length){ job=post({action:'submit',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,agreement:A}); }
-  else{
-    var folderId='',folderUrl='',names=[];
-    job=post({action:'start',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,agreement:A}).then(function(r){
-      if(!r||!r.success) throw new Error('start failed'); folderId=r.folderId; folderUrl=r.folderUrl;
-      var chain=Promise.resolve();
-      files.forEach(function(f,i){chain=chain.then(function(){btn.textContent='Uploading '+(i+1)+' of '+files.length+'...';
-        return readFile(f).then(function(b){return post({action:'file',folderId:folderId,fileName:f.name,mimeType:f.type,data:b})})
-          .then(function(x){if(!x||!x.success)throw new Error('upload failed: '+f.name);names.push(f.name);setBar(5+((i+1)/files.length)*88)})})});
-      return chain;
-    }).then(function(){btn.textContent='Finishing...';return post({action:'finish',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,folderId:folderId,folderUrl:folderUrl,fileNames:names,agreement:A})});
-  }
+  var folderId='',folderUrl='',names=[],pdfName='';
+  $('prog').classList.add('on'); setBar(3); btn.textContent='Preparing your application PDF...';
+  var job=post({action:'start',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,agreement:A}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'start failed'); folderId=r.folderId; folderUrl=r.folderUrl;
+    return buildAppPdf().then(function(b64){
+      var nm='ATZI Loan Application - '+(v('Borrower Name')||'Borrower').replace(/[^A-Za-z0-9 .,&'-]/g,'').trim()+'.pdf';
+      return post({action:'file',folderId:folderId,fileName:nm,mimeType:'application/pdf',data:b64}).then(function(x){if(x&&x.success){names.push(nm);pdfName=nm}});
+    }).catch(function(e){ try{console.warn('PDF not created',e)}catch(z){} });
+  }).then(function(){
+    setBar(10); var chain=Promise.resolve();
+    files.forEach(function(f,i){chain=chain.then(function(){btn.textContent='Uploading '+(i+1)+' of '+files.length+'...';
+      return readFile(f).then(function(b){return post({action:'file',folderId:folderId,fileName:f.name,mimeType:f.type,data:b})})
+        .then(function(x){if(!x||!x.success)throw new Error('upload failed: '+f.name);names.push(f.name);setBar(10+((i+1)/files.length)*84)})})});
+    return chain;
+  }).then(function(){btn.textContent='Finishing...';return post({action:'finish',formType:'Application',holdForPayment:COLLECT_FEE_UPFRONT,fields:F,folderId:folderId,folderUrl:folderUrl,fileNames:names,agreement:A,appPdf:pdfName})});
   job.then(function(r){
     if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
     TOKEN=r.token||''; PORTAL=r.portal||('portal.html?id='+TOKEN); setBar(100);
