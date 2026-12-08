@@ -52,6 +52,25 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .chip.stage{background:#EAF1FE;color:var(--blue)}
 .chip.won{background:#E4F6EE;color:var(--ok)}
 .chip.dead{background:#FBEAE7;color:var(--bad)}
+.tsbox{font-size:.85rem}
+.tsrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tsrow .n{flex:1;min-width:0}.tsrow .n small{display:block;color:var(--muted);font-size:.76rem}
+.tsup{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.tsup input[type=text]{width:180px;padding:7px 9px;font-size:.82rem}
+#tsModal{position:fixed;inset:0;background:rgba(12,26,46,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+#tsModal.on{display:flex}
+#tsModal .box{background:#fff;border-radius:14px;max-width:920px;width:100%;padding:24px 26px 18px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#tsModal h3{font-family:var(--serif);color:var(--navy);margin:0 0 4px;font-size:1.3rem}
+#tsModal .sub{color:var(--muted);font-size:.84rem;margin-bottom:14px}
+#tsModal input,#tsModal textarea{width:100%;font-family:var(--sans);font-size:.85rem;padding:7px 9px;border:1px solid var(--line);border-radius:7px;box-sizing:border-box}
+#tsModal textarea{resize:vertical;min-height:34px}
+.tsg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.tsg label{font-size:.74rem;color:var(--muted);font-weight:600;display:block;margin-bottom:3px}
+.tssec{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#FAFCFF}
+.tssec .hd{display:flex;gap:8px;margin-bottom:8px}.tssec .hd input{font-weight:700;color:var(--navy)}
+.tsit{display:grid;grid-template-columns:30% 1fr 28px;gap:6px;margin-bottom:6px;align-items:start}
+.tsit.tspara,.tsit.tstab{grid-template-columns:1fr 28px}
+.tsx{background:none;border:none;color:#B4402F;font-size:1.1rem;cursor:pointer;padding:4px}
+.tsadd{display:flex;gap:6px;margin-top:6px}
+.tsfoot{display:flex;gap:10px;justify-content:flex-end;align-items:center;position:sticky;bottom:-18px;background:#fff;padding:12px 0 4px;border-top:1px solid var(--line);margin-top:10px;flex-wrap:wrap}
 .ssnrow{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:.86rem;border-bottom:1px solid var(--line)}
 .ssnrow span:first-child{flex:1}.ssnv{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}.mut{color:var(--muted)}
 .chip.pf{background:#EEF0FE;color:#4B4FD6;margin-left:6px}
@@ -336,6 +355,8 @@ function card(d){
             (d.folder?'<a class="folder" href="'+d.folder+'" target="_blank">Open Drive folder &rarr;</a>':'')+
           '</div>'+
           ssnBlock(d)+
+          '<div class="lbl" style="margin-top:18px">Term sheets</div>'+
+          '<div class="tsbox" id="ts-'+d.token+'"><button class="sbtn" data-tsload="'+d.token+'">Show term sheets &amp; generate ATZI term sheet</button></div>'+
           '<div class="lbl" style="margin-top:18px">Underwriting model</div>'+
           '<div class="row">'+
             '<button class="sbtn" data-a="uw-download" data-t="'+d.token+'">Download underwriting</button>'+
@@ -349,6 +370,96 @@ function card(d){
     '</div></div>';
 }
 
+/* ---------- term sheets ---------- */
+var TS_CUR=null;
+function tsLoad(t){
+  var box=$('ts-'+t); box.innerHTML='<span class="mut">Loading&hellip;</span>';
+  post({action:'adminAction',token:t,what:'tsList'}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+    var h='';
+    if(!r.candidates.length) h+='<div class="mut" style="margin-bottom:6px">No lender term sheets found in this deal yet. They are picked up automatically from lender emails and deal rooms, or upload one below.</div>';
+    h+=r.candidates.map(function(c){var dt=new Date(c.date).toLocaleDateString();
+      return '<div class="tsrow"><div class="n">'+esc(c.name)+'<small>'+(c.lender?esc(c.lender)+' &middot; ':'')+esc(c.path||'Deal folder')+' &middot; '+dt+'</small></div>'+
+        '<button class="sbtn on" data-tsgen="'+c.id+'" data-t="'+t+'" data-l="'+esc(c.lender)+'">'+(c.draft?'Review &amp; create':'Generate ATZI term sheet')+'</button>'+
+        (c.draft?'<button class="sbtn" data-tsgen="'+c.id+'" data-t="'+t+'" data-l="'+esc(c.lender)+'" data-fresh="1" title="Read the lender file again from scratch">Re-read</button>':'')+'</div>'}).join('');
+    if(r.generated.length) h+='<div class="lbl" style="margin:14px 0 4px">ATZI term sheets</div>'+r.generated.map(function(g){
+      return '<div class="tsrow"><div class="n">'+esc(g.name)+'</div>'+(g.docUrl?'<a class="sbtn" target="_blank" href="'+g.docUrl+'">Edit in Docs</a>':'')+
+        (g.pdfId?'<a class="sbtn" target="_blank" href="https://drive.google.com/file/d/'+g.pdfId+'/view">PDF</a><button class="sbtn" data-tsshare="'+g.pdfId+'" data-t="'+t+'">Share with borrower</button>':'')+'</div>'}).join('');
+    h+='<div class="tsup"><input type="file" id="tsf-'+t+'" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"><input type="text" id="tsl-'+t+'" placeholder="Lender name"><button class="sbtn" data-tsup="'+t+'">Upload lender term sheet</button></div>'+
+      '<div class="mut" style="font-size:.76rem;margin-top:6px">'+(r.ai?'Reading mode: AI (Claude) &mdash; every term transcribed verbatim.':'Reading mode: Google Drive text and table reading. Add an ANTHROPIC_API_KEY script property for AI reading (best for scans and complex layouts).')+
+      ' You review and edit every term before anything is created. Nothing goes to the borrower until you click Share.</div>';
+    box.innerHTML=h; tsBind(box);
+  }).catch(function(e){box.innerHTML='<span class="mut">'+esc(e.message)+'</span> <button class="sbtn" data-tsload="'+t+'">Retry</button>';tsBind(box)});
+}
+function tsBind(root){
+  root.querySelectorAll('[data-tsload]').forEach(function(b){b.onclick=function(e){e.stopPropagation();tsLoad(b.dataset.tsload)}});
+  root.querySelectorAll('[data-tsgen]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var lb=b.textContent;b.disabled=true;b.textContent='Reading the term sheet...';
+    post({action:'adminAction',token:b.dataset.t,what:'tsExtract',value:b.dataset.tsgen,fresh:!!b.dataset.fresh,lender:b.dataset.l||''}).then(function(r){
+      if(!r||!r.success) throw new Error((r&&r.error)||'Failed'); tsOpen(b.dataset.t,r.ts)}).catch(function(x){alert(x.message)}).finally(function(){b.disabled=false;b.textContent=lb})}});
+  root.querySelectorAll('[data-tsshare]').forEach(function(b){b.onclick=function(e){e.stopPropagation();
+    var em=confirm('Add this term sheet to the borrower portal.\n\nOK = also email it to the borrower now\nCancel = choose portal only');
+    if(!em&&!confirm('Add it to the borrower portal without emailing?'))return;
+    b.disabled=true;post({action:'adminAction',token:b.dataset.t,what:'tsShare',value:b.dataset.tsshare,notify:em}).then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Failed');note($('msg'),'ok',r.message)}).catch(function(x){alert(x.message)}).finally(function(){b.disabled=false})}});
+  root.querySelectorAll('[data-tsup]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.dataset.tsup,f=($('tsf-'+t).files||[])[0],ln=$('tsl-'+t).value.trim();
+    if(!f){alert('Choose the lender term sheet file first.');return} if(f.size>20*1024*1024){alert('Please use a file under 20 MB.');return}
+    b.disabled=true;b.textContent='Uploading...';
+    new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(){res(String(rd.result).split(',')[1])};rd.onerror=rej;rd.readAsDataURL(f)})
+    .then(function(data){return post({action:'adminAction',token:t,what:'tsUpload',fileName:f.name,mimeType:f.type,data:data,lender:ln})})
+    .then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Upload failed');b.textContent='Reading the term sheet...';
+      return post({action:'adminAction',token:t,what:'tsExtract',value:r.fileId,fresh:true,lender:r.lender})})
+    .then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Failed');tsOpen(t,r.ts);tsLoad(t)})
+    .catch(function(x){alert(x.message);b.disabled=false;b.textContent='Upload lender term sheet'})}});
+}
+function tsModal(){var m=$('tsModal');if(m)return m;m=document.createElement('div');m.id='tsModal';m.innerHTML='<div class="box" id="tsBox"></div>';document.body.appendChild(m);
+  m.addEventListener('click',function(e){if(e.target===m&&confirm('Close without creating? Use "Save draft" to keep your edits.'))m.classList.remove('on')});return m}
+function tsField(lab,id,val,area){return '<div><label>'+lab+'</label>'+(area?'<textarea id="'+id+'" rows="2">':'<input id="'+id+'" value="')+esc(val||'')+(area?'</textarea>':'">')+'</div>'}
+function tsItemHtml(it){
+  var x='<button class="tsx" data-tsdel title="Remove">&times;</button>';
+  if(it.type==='row') return '<div class="tsit tsrowi"><input data-f="label" value="'+esc(it.label)+'" placeholder="Term"><textarea data-f="value" rows="'+Math.min(8,Math.max(1,String(it.value||'').split('\n').length))+'" placeholder="Value">'+esc(it.value)+'</textarea>'+x+'</div>';
+  if(it.type==='table') return '<div class="tsit tstab"><textarea data-f="table" rows="'+Math.min(10,(it.rows||[]).length+1)+'" placeholder="One row per line, cells separated by |">'+esc((it.rows||[]).map(function(r){return r.join(' | ')}).join('\n'))+'</textarea>'+x+'</div>';
+  return '<div class="tsit tspara"><textarea data-f="text" rows="'+Math.min(8,Math.max(2,Math.ceil(String(it.text||'').length/110)))+'" placeholder="Paragraph">'+esc(it.text)+'</textarea>'+x+'</div>';
+}
+function tsSecHtml(s){return '<div class="tssec"><div class="hd"><input data-f="heading" value="'+esc(s.heading)+'" placeholder="Section heading (optional)"><button class="tsx" data-tssecdel title="Remove section">&times;</button></div><div class="its">'+
+  (s.items||[]).map(tsItemHtml).join('')+'</div><div class="tsadd"><button class="sbtn" data-tsadd="row">+ Term</button><button class="sbtn" data-tsadd="para">+ Paragraph</button><button class="sbtn" data-tsadd="table">+ Table</button></div></div>'}
+function tsOpen(t,ts){
+  TS_CUR={t:t,ts:ts}; var m=tsModal(), d=ts.deal||{}, n=(ts.sections||[]).reduce(function(a,s){return a+(s.items||[]).length},0);
+  $('tsBox').innerHTML='<h3>ATZI term sheet</h3><div class="sub">From <b>'+esc(ts.source?ts.source.name:'')+'</b> &middot; '+n+' terms read'+(ts.extractedBy==='ai'?' by AI':' from the document text')+
+    (ts.aiError?' (AI reading failed: '+esc(ts.aiError)+'; used document text instead)':'')+'. Check every term against the lender&rsquo;s original before creating.</div>'+
+    '<div class="tsg">'+tsField('Title','tsT',ts.title)+tsField('Capital source (lender) name','tsLN',ts.lenderName)+
+      tsField('Property','tsP',d.property)+tsField('Borrower','tsB',d.borrower)+tsField('Prepared for','tsPF',d.preparedFor)+tsField('Date','tsD',d.date)+'</div>'+
+    '<label style="display:flex;gap:8px;align-items:center;font-size:.86rem;margin:0 0 6px"><input type="checkbox" id="tsHide" style="width:auto"'+(ts.hideLender!==false?' checked':'')+'> Hide the lender&rsquo;s name (shown as &ldquo;Lender&rdquo; / &ldquo;Institutional capital source&rdquo;)</label>'+
+    (ts.lenderContacts?'<div class="mut" style="font-size:.78rem;margin-bottom:8px">Lender letterhead left out: '+esc(ts.lenderContacts)+'</div>':'')+
+    '<div id="tsSecs">'+(ts.sections||[]).map(tsSecHtml).join('')+'</div><button class="sbtn" id="tsAddSec">+ Section</button>'+
+    '<div class="tsfoot"><span class="mut" id="tsMsg" style="flex:1;font-size:.82rem"></span><button class="sbtn" id="tsCancel">Close</button><button class="sbtn" id="tsSave">Save draft</button><button class="btn" id="tsMake">Create ATZI term sheet</button></div>';
+  m.classList.add('on'); m.scrollTop=0;
+  var box=$('tsBox');
+  box.onclick=function(e){var b=e.target;
+    if(b.hasAttribute('data-tsdel')){b.parentNode.remove()}
+    else if(b.hasAttribute('data-tssecdel')){if(confirm('Remove this whole section?'))b.closest('.tssec').remove()}
+    else if(b.dataset.tsadd){var w=document.createElement('div');w.innerHTML=tsItemHtml({type:b.dataset.tsadd,label:'',value:'',text:'',rows:[]});b.closest('.tssec').querySelector('.its').appendChild(w.firstChild)}
+  };
+  $('tsAddSec').onclick=function(){var w=document.createElement('div');w.innerHTML=tsSecHtml({heading:'',items:[{type:'row',label:'',value:''}]});$('tsSecs').appendChild(w.firstChild)};
+  $('tsCancel').onclick=function(){m.classList.remove('on')};
+  $('tsSave').onclick=function(){var b=this;b.disabled=true;post({action:'adminAction',token:t,what:'tsSave',ts:tsCollect()}).then(function(r){$('tsMsg').textContent=r&&r.success?'Draft saved.':'Could not save: '+((r&&r.error)||'')}).finally(function(){b.disabled=false})};
+  $('tsMake').onclick=function(){var b=this;b.disabled=true;b.textContent='Creating...';var T=tsCollect();
+    post({action:'adminAction',token:t,what:'tsSave',ts:T}).then(function(){return post({action:'adminAction',token:t,what:'tsBuild',ts:T})}).then(function(r){
+      if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+      $('tsMsg').innerHTML='Created. '+(r.docUrl?'<a target="_blank" href="'+r.docUrl+'">Edit in Google Docs</a> &middot; ':'')+'<a target="_blank" href="https://drive.google.com/file/d/'+r.pdfId+'/view">Open PDF</a>';
+      tsLoad(t);
+    }).catch(function(x){$('tsMsg').textContent=x.message}).finally(function(){b.disabled=false;b.textContent='Create ATZI term sheet'})};
+}
+function tsCollect(){
+  var ts=JSON.parse(JSON.stringify(TS_CUR.ts)), g=function(id){return $(id).value.trim()};
+  ts.title=g('tsT');ts.lenderName=g('tsLN');ts.hideLender=$('tsHide').checked;
+  ts.deal=Object.assign(ts.deal||{},{property:g('tsP'),borrower:g('tsB'),preparedFor:g('tsPF'),date:g('tsD')});
+  ts.sections=Array.prototype.map.call(document.querySelectorAll('#tsSecs .tssec'),function(sec){
+    return {heading:sec.querySelector('[data-f="heading"]').value.trim(),items:Array.prototype.map.call(sec.querySelectorAll('.tsit'),function(it){
+      if(it.classList.contains('tsrowi')) return {type:'row',label:it.querySelector('[data-f="label"]').value.trim(),value:it.querySelector('[data-f="value"]').value.trim()};
+      if(it.classList.contains('tstab')) return {type:'table',rows:it.querySelector('[data-f="table"]').value.split('\n').filter(function(l){return l.trim()}).map(function(l){return l.split('|').map(function(c){return c.trim()})})};
+      return {type:'para',text:it.querySelector('[data-f="text"]').value.trim()};
+    }).filter(function(it){return it.type==='row'?(it.label||it.value):(it.type==='table'?it.rows.length:it.text)})}});
+  return ts;
+}
 function ssnBlock(d){
   var S=d.ssn||[]; if(!S.length) return '';
   return '<div class="lbl" style="margin-top:18px">Guarantor SSN (for credit &amp; background checks)</div>'+
@@ -462,6 +573,7 @@ function bind(){
       }).catch(function(x){alert(x.message);b.disabled=false});
     };
   });
+  tsBind(document);
   document.querySelectorAll('[data-jump]').forEach(function(b){
     b.onclick=function(e){e.stopPropagation();var t=b.dataset.jump,el=document.getElementById('d-'+t);
       if(!el){$('q').value='';if($('filter'))$('filter').value='all';render();el=document.getElementById('d-'+t)}
