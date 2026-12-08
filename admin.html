@@ -52,6 +52,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .chip.stage{background:#EAF1FE;color:var(--blue)}
 .chip.won{background:#E4F6EE;color:var(--ok)}
 .chip.dead{background:#FBEAE7;color:var(--bad)}
+.ssnrow{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:.86rem;border-bottom:1px solid var(--line)}
+.ssnrow span:first-child{flex:1}.ssnv{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}.mut{color:var(--muted)}
 .chip.pf{background:#EEF0FE;color:#4B4FD6;margin-left:6px}
 .ptab{width:100%;border-collapse:collapse;font-size:.8rem;margin:6px 0 4px}
 .ptab th{background:#173463;color:#fff;text-align:left;padding:6px 8px;font-weight:600;white-space:nowrap}
@@ -333,6 +335,7 @@ function card(d){
             (d.closedAmount?'<b>Closed:</b> '+money(d.closedAmount)+' &middot; fee '+money(d.feeEarned)+'<br>':'')+
             (d.folder?'<a class="folder" href="'+d.folder+'" target="_blank">Open Drive folder &rarr;</a>':'')+
           '</div>'+
+          ssnBlock(d)+
           '<div class="lbl" style="margin-top:18px">Underwriting model</div>'+
           '<div class="row">'+
             '<button class="sbtn" data-a="uw-download" data-t="'+d.token+'">Download underwriting</button>'+
@@ -346,6 +349,13 @@ function card(d){
     '</div></div>';
 }
 
+function ssnBlock(d){
+  var S=d.ssn||[]; if(!S.length) return '';
+  return '<div class="lbl" style="margin-top:18px">Guarantor SSN (for credit &amp; background checks)</div>'+
+    S.map(function(x){return '<div class="ssnrow"><span>'+esc(x.name)+'</span><span class="ssnv" id="ssn-'+d.token+'-'+x.g+'">XXX-XX-'+esc(x.last4||'????')+'</span>'+
+      (x.full?'<button class="sbtn" data-ssn="'+x.g+'" data-t="'+d.token+'">Reveal full SSN</button>':'<span class="mut">last 4 only</span>')+'</div>'}).join('')+
+    '<div class="mut" style="font-size:.78rem;margin-top:4px">'+esc(d.ssnStatus||'')+(S.some(function(x){return x.full})?' &middot; each view is logged; shown for 30 seconds':'')+'</div>';
+}
 function propsBlock(d){
   var P=d.properties||[], R=d.related||[], h='';
   if(P.length){
@@ -440,6 +450,17 @@ function refBlock(d){
 function bind(){
   document.querySelectorAll('[data-toggle]').forEach(function(h){
     h.onclick=function(){document.getElementById('d-'+h.dataset.toggle).classList.toggle('open')};
+  });
+  document.querySelectorAll('[data-ssn]').forEach(function(b){
+    b.onclick=function(e){e.stopPropagation();var t=b.dataset.t,g=b.dataset.ssn,el=$('ssn-'+t+'-'+g),orig=el.textContent;
+      if(!confirm('Show the full Social Security number? Only use it to run a credit or background check. This view is logged.'))return;
+      b.disabled=true;
+      post({action:'adminAction',token:t,what:'ssnReveal',value:g}).then(function(r){
+        if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+        el.textContent=r.ssn; b.textContent='Hiding in 30s';
+        setTimeout(function(){el.textContent=orig;b.textContent='Reveal full SSN';b.disabled=false},30000);
+      }).catch(function(x){alert(x.message);b.disabled=false});
+    };
   });
   document.querySelectorAll('[data-jump]').forEach(function(b){
     b.onclick=function(e){e.stopPropagation();var t=b.dataset.jump,el=document.getElementById('d-'+t);
