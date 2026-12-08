@@ -53,6 +53,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .chip.won{background:#E4F6EE;color:var(--ok)}
 .chip.dead{background:#FBEAE7;color:var(--bad)}
 .tsbox{font-size:.85rem}
+.dfold{border-left:2px solid #DCE5F3;padding:4px 0 4px 10px;margin:4px 0}
+.dfh{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--navy);font-size:.84rem;padding:3px 0}.dfh a{font-weight:500;font-size:.76rem}
+.dfile{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:4px 0 4px 6px;border-bottom:1px dashed #E8EDF5;font-size:.82rem}
+.dfile a{color:var(--ink);text-decoration:none;font-weight:500}.dfile a:hover{color:var(--blue);text-decoration:underline}.dfile .mut{font-size:.74rem}
+.newb{background:#E6F6EF;color:#1B6B47;font-size:.66rem;font-weight:700;border-radius:4px;padding:1px 5px}
 .tsrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
 .tsrow .n{flex:1;min-width:0}.tsrow .n small{display:block;color:var(--muted);font-size:.76rem}
 .tsup{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.tsup input[type=text]{width:180px;padding:7px 9px;font-size:.82rem}
@@ -355,6 +360,8 @@ function card(d){
             (d.folder?'<a class="folder" href="'+d.folder+'" target="_blank">Open Drive folder &rarr;</a>':'')+
           '</div>'+
           ssnBlock(d)+
+          '<div class="lbl" style="margin-top:18px">Documents</div>'+
+          '<div class="tsbox" id="docs-'+d.token+'"><button class="sbtn" data-docload="'+d.token+'">Show all folders &amp; documents</button></div>'+
           '<div class="lbl" style="margin-top:18px">Term sheets</div>'+
           '<div class="tsbox" id="ts-'+d.token+'"><button class="sbtn" data-tsload="'+d.token+'">Show term sheets &amp; generate ATZI term sheet</button></div>'+
           '<div class="lbl" style="margin-top:18px">Underwriting model</div>'+
@@ -384,22 +391,37 @@ function tsLoad(t){
         (c.draft?'<button class="sbtn" data-tsgen="'+c.id+'" data-t="'+t+'" data-l="'+esc(c.lender)+'" data-fresh="1" title="Read the lender file again from scratch">Re-read</button>':'')+'</div>'}).join('');
     if(r.generated.length) h+='<div class="lbl" style="margin:14px 0 4px">ATZI term sheets</div>'+r.generated.map(function(g){
       return '<div class="tsrow"><div class="n">'+esc(g.name)+'</div>'+(g.docUrl?'<a class="sbtn" target="_blank" href="'+g.docUrl+'">Edit in Docs</a>':'')+
-        (g.pdfId?'<a class="sbtn" target="_blank" href="https://drive.google.com/file/d/'+g.pdfId+'/view">PDF</a><button class="sbtn" data-tsshare="'+g.pdfId+'" data-t="'+t+'">Share with borrower</button>':'')+'</div>'}).join('');
+        (g.pdfId?'<a class="sbtn" target="_blank" href="https://drive.google.com/file/d/'+g.pdfId+'/view">PDF</a><button class="sbtn" data-tsshare="'+g.pdfId+'" data-t="'+t+'">Email to borrower</button>':'')+'</div>'}).join('');
     h+='<div class="tsup"><input type="file" id="tsf-'+t+'" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"><input type="text" id="tsl-'+t+'" placeholder="Lender name"><button class="sbtn" data-tsup="'+t+'">Upload lender term sheet</button></div>'+
       '<div class="mut" style="font-size:.76rem;margin-top:6px">'+(r.ai?'Reading mode: AI (Claude) &mdash; every term transcribed verbatim.':'Reading mode: Google Drive text and table reading. Add an ANTHROPIC_API_KEY script property for AI reading (best for scans and complex layouts).')+
-      ' You review and edit every term before anything is created. Nothing goes to the borrower until you click Share.</div>';
+      ' You review and edit every term before anything is created. Nothing goes to the borrower until you click Email to borrower.</div>';
     box.innerHTML=h; tsBind(box);
   }).catch(function(e){box.innerHTML='<span class="mut">'+esc(e.message)+'</span> <button class="sbtn" data-tsload="'+t+'">Retry</button>';tsBind(box)});
 }
+function docLoad(t){
+  var box=$('docs-'+t); box.innerHTML='<span class="mut">Loading&hellip;</span>';
+  post({action:'adminAction',token:t,what:'docTree'}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+    var kb=function(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'};
+    var wk=Date.now()-7*864e5;
+    var h='<div class="mut" style="font-size:.78rem;margin-bottom:6px">'+r.total+' file(s) in '+r.folders.length+' folder(s) &middot; <a href="'+r.folderUrl+'" target="_blank">Open deal folder in Drive &rarr;</a></div>';
+    h+=r.folders.map(function(f){
+      return '<div class="dfold" style="margin-left:'+(f.depth*16)+'px"><div class="dfh"><span>&#128193; '+esc(f.path.split(' / ').pop())+' <span class="mut">('+f.files.length+')</span></span><a href="'+f.url+'" target="_blank">Open in Drive</a></div>'+
+        f.files.map(function(x){return '<div class="dfile"><a href="'+x.url+'" target="_blank">'+esc(x.name)+'</a>'+(x.date>wk?' <span class="newb">New</span>':'')+
+          '<span class="mut">'+(x.src?esc(x.src)+' &middot; ':'')+esc(x.seen)+' &middot; '+new Date(x.date).toLocaleDateString()+' &middot; '+kb(x.size)+'</span></div>'}).join('')+'</div>'}).join('');
+    h+='<div style="margin-top:8px"><button class="sbtn" data-docload="'+t+'">Refresh</button></div>';
+    box.innerHTML=h; tsBind(box);
+  }).catch(function(e){box.innerHTML='<span class="mut">'+esc(e.message)+'</span> <button class="sbtn" data-docload="'+t+'">Retry</button>';tsBind(box)});
+}
 function tsBind(root){
+  root.querySelectorAll('[data-docload]').forEach(function(b){b.onclick=function(e){e.stopPropagation();docLoad(b.dataset.docload)}});
   root.querySelectorAll('[data-tsload]').forEach(function(b){b.onclick=function(e){e.stopPropagation();tsLoad(b.dataset.tsload)}});
   root.querySelectorAll('[data-tsgen]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var lb=b.textContent;b.disabled=true;b.textContent='Reading the term sheet...';
     post({action:'adminAction',token:b.dataset.t,what:'tsExtract',value:b.dataset.tsgen,fresh:!!b.dataset.fresh,lender:b.dataset.l||''}).then(function(r){
       if(!r||!r.success) throw new Error((r&&r.error)||'Failed'); tsOpen(b.dataset.t,r.ts)}).catch(function(x){alert(x.message)}).finally(function(){b.disabled=false;b.textContent=lb})}});
   root.querySelectorAll('[data-tsshare]').forEach(function(b){b.onclick=function(e){e.stopPropagation();
-    var em=confirm('Add this term sheet to the borrower portal.\n\nOK = also email it to the borrower now\nCancel = choose portal only');
-    if(!em&&!confirm('Add it to the borrower portal without emailing?'))return;
-    b.disabled=true;post({action:'adminAction',token:b.dataset.t,what:'tsShare',value:b.dataset.tsshare,notify:em}).then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Failed');note($('msg'),'ok',r.message)}).catch(function(x){alert(x.message)}).finally(function(){b.disabled=false})}});
+    if(!confirm('Email this ATZI term sheet (PDF) to the borrower now?'))return;
+    b.disabled=true;post({action:'adminAction',token:b.dataset.t,what:'tsShare',value:b.dataset.tsshare,notify:true}).then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Failed');note($('msg'),'ok',r.message)}).catch(function(x){alert(x.message)}).finally(function(){b.disabled=false})}});
   root.querySelectorAll('[data-tsup]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.dataset.tsup,f=($('tsf-'+t).files||[])[0],ln=$('tsl-'+t).value.trim();
     if(!f){alert('Choose the lender term sheet file first.');return} if(f.size>20*1024*1024){alert('Please use a file under 20 MB.');return}
     b.disabled=true;b.textContent='Uploading...';
