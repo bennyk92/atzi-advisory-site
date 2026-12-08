@@ -366,10 +366,10 @@ function card(d){
           '<div class="tsbox" id="ts-'+d.token+'"><button class="sbtn" data-tsload="'+d.token+'">Show term sheets &amp; generate ATZI term sheet</button></div>'+
           '<div class="lbl" style="margin-top:18px">Underwriting model</div>'+
           '<div class="row">'+
-            '<button class="sbtn" data-a="uw-download" data-t="'+d.token+'">Download underwriting</button>'+
-            '<label class="sbtn" style="cursor:pointer">Upload filled underwriting'+
-              '<input type="file" id="uwf-'+d.token+'" data-t="'+d.token+'" accept=".xlsx" style="display:none">'+
-            '</label>'+
+            '<button class="sbtn on" data-a="uw-download" data-t="'+d.token+'">Open underwriting model</button>'+
+            '<button class="sbtn" data-uw="uwRefresh" data-t="'+d.token+'">Update from documents now</button>'+
+            '<button class="sbtn" data-uw="uwInfo" data-t="'+d.token+'">Recent updates</button>'+
+            '<button class="sbtn" data-uw="uwRebuild" data-t="'+d.token+'">Rebuild from template</button>'+
           '</div>'+
           '<div class="info" id="uwmsg-'+d.token+'" style="margin-top:8px"></div>'+
         '</div>'+
@@ -728,10 +728,28 @@ function bind(){
         b.disabled=false; b.textContent=lbl;
         if(!r||!r.success){ m.innerHTML='<span style="color:#B4402F">'+((r&&r.error)||'Error')+'</span>'; return; }
         if(!r.hasTemplate){ m.innerHTML='<span style="color:#C9822C">'+r.message+'</span>'; return; }
-        window.open(r.downloadUrl,'_blank');
-        m.innerHTML='Downloaded <b>'+r.fileName+'</b>';
+        window.open(r.viewUrl||r.downloadUrl,'_blank');
+        m.innerHTML='Opened the model in Google Sheets. <a href="'+(r.viewUrl||r.downloadUrl)+'" target="_blank">Open again</a>';
       }).catch(function(err){ b.disabled=false; b.textContent=lbl;
         m.innerHTML='<span style="color:#B4402F">'+(err.message||'Error')+'</span>'; });
+    };
+  });
+  document.querySelectorAll('[data-uw]').forEach(function(b){
+    b.onclick=function(e){
+      e.stopPropagation();
+      var t=b.dataset.t, w=b.dataset.uw, m=$('uwmsg-'+t), lbl=b.textContent;
+      if(w==='uwRebuild'&&!confirm('Make a fresh model for this deal from the current template?\n\nThe current model is kept (renamed "superseded"); the new one is filled from the application and every document in the folder is read again.'))return;
+      b.disabled=true; b.textContent=w==='uwRefresh'?'Reading documents (can take a few minutes)...':(w==='uwRebuild'?'Rebuilding...':'Loading...');
+      post({action:'adminAction',token:t,what:w}).then(function(r){
+        if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+        var h='';
+        if(r.template) h+='<div class="mut" style="font-size:.78rem">Model: <b>'+esc(r.template)+'</b>'+(r.ai?'':' &middot; <span style="color:#B4402F">ANTHROPIC_API_KEY not set: documents are not being read</span>')+(r.legacy?' &middot; <span style="color:#C9822C">made from the old template; click Rebuild from template to switch to the automatic one</span>':'')+'</div>';
+        if(r.message) h+='<div>'+esc(r.message)+'</div>';
+        if(r.log&&r.log.length) h+='<div style="margin-top:6px">'+r.log.map(function(l){return '<div class="dfile"><b>'+esc(l[1]||'')+'</b><span class="mut">'+esc(l[2]||'')+'</span><span>'+esc(l[3]||'')+'</span>'+(l[4]?'<span class="mut">'+esc(l[4])+'</span>':'')+'</div>'}).join('')+'</div>';
+        else if(w==='uwInfo') h+='<div class="mut">No updates logged yet.</div>';
+        if(r.url) h+='<div style="margin-top:6px"><a href="'+r.url+'" target="_blank">Open model &rarr;</a></div>';
+        m.innerHTML=h;
+      }).catch(function(x){m.innerHTML='<span style="color:#B4402F">'+esc(x.message)+'</span>'}).finally(function(){b.disabled=false;b.textContent=lbl});
     };
   });
   document.querySelectorAll('input[type=file][id^="uwf-"]').forEach(function(inp){
