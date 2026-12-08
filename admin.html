@@ -53,6 +53,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .chip.won{background:#E4F6EE;color:var(--ok)}
 .chip.dead{background:#FBEAE7;color:var(--bad)}
 .tsbox{font-size:.85rem}
+.lpanel{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.lfil{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;margin:10px 0}
+#llist{max-height:600px;overflow-y:auto;padding-right:4px}
+.lcard{border:1px solid #E3E9F2;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:.84rem;cursor:pointer}
+.lcard .lt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lcard .lb{color:#41506A;margin-top:3px}.lcard .ld{display:none;margin-top:8px;border-top:1px solid #EEF2F8;padding-top:8px}
+.lcard.open .ld{display:block}.ld table{width:100%;border-collapse:collapse}.ld td{padding:3px 6px 3px 0;vertical-align:top;font-size:.8rem}.ld td:first-child{color:#6B7A93;width:150px}
+.chip{display:inline-block;background:#EEF3FB;color:#1A2E50;border-radius:20px;padding:1px 8px;font-size:.72rem;margin:2px 3px 0 0}
+.fit{font-size:.7rem;font-weight:700;text-transform:uppercase;border-radius:20px;padding:2px 9px;color:#fff}
+.lmrow{display:grid;grid-template-columns:22px 52px 1fr;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.score{font-weight:700;color:var(--navy);font-size:1rem}
+.flag{padding:6px 10px;border-radius:8px;margin-bottom:5px;font-size:.83rem}.flag.High{background:#FBEDEA;color:#8A2E1F}.flag.Medium{background:#FDF4E6;color:#7A4E12}.flag.Low{background:#EEF3FB;color:#1A2E50}
+.cmp{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}.cmp th{background:var(--navy);color:#fff;text-align:left;padding:6px}.cmp td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}.cmp td:first-child{font-weight:700;color:#41506A;background:#F5F8FC}
+@media(max-width:760px){.lfil{grid-template-columns:1fr 1fr}}
 .dfold{border-left:2px solid #DCE5F3;padding:4px 0 4px 10px;margin:4px 0}
 .dfh{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--navy);font-size:.84rem;padding:3px 0}.dfh a{font-weight:500;font-size:.76rem}
 .dfile{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:4px 0 4px 6px;border-bottom:1px dashed #E8EDF5;font-size:.82rem}
@@ -148,6 +162,25 @@ a.folder{font-size:.82rem;color:var(--blue)}
     </select>
     <button class="btn" id="refresh">Refresh</button>
     <button class="btn" id="impOpen" style="background:#fff;color:var(--blue);border:1.5px solid var(--blue)">Import existing deal</button>
+    <button class="btn" id="lendOpen" style="background:#fff;color:var(--navy);border:1.5px solid var(--navy)">Lender list</button>
+  </div>
+  <div id="lenders" class="lpanel hide">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline">
+      <div style="font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.1rem">Lender list</div>
+      <div class="mut" id="lstat" style="font-size:.8rem"></div>
+    </div>
+    <div class="lfil">
+      <input type="search" id="lq" placeholder="Search name, contact, known for">
+      <select id="lprog"><option value="">Any program</option><option>Bridge</option><option>Fix &amp; Flip</option><option>Ground-Up Construction</option><option>Rental / DSCR</option><option>Stabilized / Permanent</option><option>Land</option><option>Mezzanine / Preferred Equity</option><option>SBA</option><option>Equity / JV</option></select>
+      <select id="lasset"><option value="">Any asset</option><option>Multifamily</option><option>Single Family</option><option>2-4 Units</option><option>Mixed-Use</option><option>Retail</option><option>Office</option><option>Industrial</option><option>Hospitality</option><option>Land</option><option>Self Storage</option></select>
+      <input id="lstate" placeholder="State (e.g. FL)" maxlength="2">
+      <input id="lamt" placeholder="Loan size $" inputmode="numeric">
+    </div>
+    <div id="llist"><span class="mut">Loading&hellip;</span></div>
+    <div class="lbl" style="margin-top:14px">Add a lender</div>
+    <div class="row"><input id="lnName" placeholder="Lender / company (or person - company)" style="flex:2;min-width:200px"><input id="lnType" placeholder="Type (Lender, Broker, Liaison)" style="flex:1;min-width:140px"><input id="lnContact" placeholder="Contact phone / email" style="flex:1;min-width:160px"></div>
+    <div class="row" style="margin-top:6px"><input id="lnNotes" placeholder="Your notes (optional)" style="flex:1"><button class="sbtn on" id="lnAdd">Add &amp; research now</button><button class="sbtn" id="lnAddQ">Add (research within 15 min)</button></div>
+    <div class="info" style="font-size:.78rem">You can also add lenders straight on the Google Sheet (My List tab). Claude picks them up every 15 minutes and builds the profile. Your edits on the Lender Profiles tab are never overwritten.</div>
   </div>
   <div id="imp" class="hide" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:20px 22px;margin:0 0 18px">
     <div style="font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.1rem">Import an existing deal from Google Drive</div>
@@ -370,8 +403,14 @@ function card(d){
             '<button class="sbtn" data-uw="uwRefresh" data-t="'+d.token+'">Update from documents now</button>'+
             '<button class="sbtn" data-uw="uwInfo" data-t="'+d.token+'">Recent updates</button>'+
             '<button class="sbtn" data-uw="uwRebuild" data-t="'+d.token+'">Rebuild from template</button>'+
+            '<button class="sbtn" data-ai="redFlags" data-t="'+d.token+'">Red flags</button>'+
           '</div>'+
           '<div class="info" id="uwmsg-'+d.token+'" style="margin-top:8px"></div>'+
+          '<div class="lbl" style="margin-top:18px">Deal summary (one page, for lenders)</div>'+
+          '<div class="row"><button class="sbtn on" data-ai="dealSummary" data-t="'+d.token+'">Create / refresh deal summary</button></div>'+
+          '<div class="info" id="summsg-'+d.token+'" style="margin-top:6px">Saved in the deal folder, shown in every lender deal room and attached to deal room invites.</div>'+
+          '<div class="lbl" style="margin-top:18px">Suggested lenders</div>'+
+          '<div class="tsbox" id="lm-'+d.token+'"><button class="sbtn" data-lm="'+d.token+'">Show best lenders for this deal</button></div>'+
         '</div>'+
       '</div>'+
     '</div></div>';
@@ -392,10 +431,11 @@ function tsLoad(t){
     if(r.generated.length) h+='<div class="lbl" style="margin:14px 0 4px">ATZI term sheets</div>'+r.generated.map(function(g){
       return '<div class="tsrow"><div class="n">'+esc(g.name)+'</div>'+(g.docUrl?'<a class="sbtn" target="_blank" href="'+g.docUrl+'">Edit in Docs</a>':'')+
         (g.pdfId?'<a class="sbtn" target="_blank" href="https://drive.google.com/file/d/'+g.pdfId+'/view">PDF</a><button class="sbtn" data-tsshare="'+g.pdfId+'" data-t="'+t+'">Email to borrower</button>':'')+'</div>'}).join('');
+    if(r.candidates.length>1) h+='<div style="margin-top:10px"><button class="sbtn on" data-ai="tsCompare" data-t="'+t+'">Compare these term sheets</button><div id="cmp-'+t+'"></div></div>';
     h+='<div class="tsup"><input type="file" id="tsf-'+t+'" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"><input type="text" id="tsl-'+t+'" placeholder="Lender name"><button class="sbtn" data-tsup="'+t+'">Upload lender term sheet</button></div>'+
       '<div class="mut" style="font-size:.76rem;margin-top:6px">'+(r.ai?'Reading mode: AI (Claude) &mdash; every term transcribed verbatim.':'Reading mode: Google Drive text and table reading. Add an ANTHROPIC_API_KEY script property for AI reading (best for scans and complex layouts).')+
       ' You review and edit every term before anything is created. Nothing goes to the borrower until you click Email to borrower.</div>';
-    box.innerHTML=h; tsBind(box);
+    box.innerHTML=h; tsBind(box); aiBind(box);
   }).catch(function(e){box.innerHTML='<span class="mut">'+esc(e.message)+'</span> <button class="sbtn" data-tsload="'+t+'">Retry</button>';tsBind(box)});
 }
 function docLoad(t){
@@ -752,6 +792,7 @@ function bind(){
       }).catch(function(x){m.innerHTML='<span style="color:#B4402F">'+esc(x.message)+'</span>'}).finally(function(){b.disabled=false;b.textContent=lbl});
     };
   });
+  aiBind(document);
   document.querySelectorAll('input[type=file][id^="uwf-"]').forEach(function(inp){
     inp.onchange=function(){
       var t=inp.dataset.t, m=$('uwmsg-'+t), file=inp.files[0];
@@ -771,6 +812,121 @@ function bind(){
       reader.readAsDataURL(file);
     };
   });
+}
+
+/* ---------- lender list, lender matching, deal summary, red flags, term sheet comparison ---------- */
+var LPROF=null;
+function lnum(v){var n=parseFloat(String(v==null?'':v).replace(/[^0-9.]/g,''));return isNaN(n)?0:n}
+function lmoney(v){var n=lnum(v);if(!n)return '';return n>=1e6?'$'+(Math.round(n/1e5)/10)+'M':'$'+Math.round(n/1e3)+'K'}
+function lpct(v){var n=lnum(v);if(!n)return '';return (n<=1.5?Math.round(n*100):Math.round(n))+'%'}
+function lendersLoad(){
+  $('llist').innerHTML='<span class="mut">Loading&hellip;</span>';
+  post({action:'adminLenders'}).then(function(r){
+    if(!r||!r.success){$('llist').innerHTML='<div class="msg err" style="display:block">'+esc((r&&r.error)||'Failed')+'</div>';return}
+    LPROF=r; $('lstat').innerHTML=r.listed+' on your list &middot; '+r.lenders.length+' profiled'+(r.pending?' &middot; '+r.pending+' being researched':'')+
+      (r.sheetUrl?' &middot; <a href="'+r.sheetUrl+'" target="_blank">Open Google Sheet &rarr;</a>':'')+(r.aiOn?'':' &middot; <span style="color:#B4402F">ANTHROPIC_API_KEY not set</span>');
+    lendersRender();
+  }).catch(function(e){$('llist').innerHTML='<span class="mut">'+esc(e.message)+'</span>'});
+}
+function lendersRender(){
+  if(!LPROF) return;
+  var q=$('lq').value.toLowerCase().trim(), pg=$('lprog').value.toLowerCase(), as=$('lasset').value.toLowerCase(), st=$('lstate').value.toUpperCase().trim(), amt=lnum($('lamt').value);
+  var L=LPROF.lenders.filter(function(l){
+    var hay=[l['Lender / Company'],l['Best Contact'],l['Best Known For'],l['Send Them'],l['Other Contacts'],l['Your Notes']].join(' ').toLowerCase();
+    if(q&&hay.indexOf(q)<0) return false;
+    if(pg&&String(l['Programs']||'').toLowerCase().indexOf(pg.split(' ')[0])<0) return false;
+    if(as&&String(l['Asset Types']||'').toLowerCase().indexOf(as.split(' ')[0])<0) return false;
+    var g=String(l['Geography']||''); if(st&&g&&!/nation|all states|national|us-wide/i.test(g)&&g.toUpperCase().indexOf(st)<0) return false;
+    if(amt){var mn=lnum(l['Min Loan']),mx=lnum(l['Max Loan']); if((mn&&amt<mn)||(mx&&amt>mx)) return false}
+    return true;
+  });
+  var F=['Title','Email','Phone','Other Contacts','Relationship','Lender Type','Typical Rate','Points','Term','Recourse','Max LTC','Max LTARV','Min FICO','Speed to Close','Send Them','Avoid','Website','Your Notes','Deals Sent','Quotes','Passed','Closed','Last Email','Confidence','Researched'];
+  $('llist').innerHTML=(L.length?'':'<div class="mut">No lenders match these filters.</div>')+L.map(function(l){
+    var chips=String(l['Programs']||'').split(/,\s*/).filter(String).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+
+      String(l['Asset Types']||'').split(/,\s*/).filter(String).map(function(x){return '<span class="chip" style="background:#F3EFE6">'+esc(x)+'</span>'}).join('');
+    var rng=[lmoney(l['Min Loan']),lmoney(l['Max Loan'])].filter(String).join(' &ndash; '), lv=lpct(l['Max LTV']);
+    return '<div class="lcard"><div class="lt"><div><b>'+esc(l['Lender / Company'])+'</b>'+(l['Best Contact']?' <span class="mut">&middot; '+esc(l['Best Contact'])+'</span>':'')+'</div>'+
+      '<div class="mut" style="font-size:.78rem">'+[rng,lv?lv+' LTV':'',esc(l['Geography']||'')].filter(String).join(' &middot; ')+'</div></div>'+
+      (l['Best Known For']?'<div class="lb">'+esc(l['Best Known For'])+'</div>':'')+'<div>'+chips+'</div>'+
+      '<div class="ld"><table>'+F.filter(function(k){return l[k]!==''&&l[k]!=null}).map(function(k){var v=l[k];
+        if(k==='Email') v='<a href="mailto:'+esc(v)+'">'+esc(v)+'</a>'; else if(k==='Website') v='<a href="'+esc(v)+'" target="_blank">'+esc(v)+'</a>';
+        else if(/LTC|LTARV/.test(k)) v=lpct(v); else v=esc(v); return '<tr><td>'+k+'</td><td>'+v+'</td></tr>'}).join('')+'</table>'+
+      '<div class="row" style="margin-top:6px"><button class="sbtn" data-lredo="'+esc(l['Key'])+'">Re-research now</button></div></div></div>';
+  }).join('');
+  $('llist').querySelectorAll('.lcard').forEach(function(c){c.onclick=function(e){if(e.target.closest('a,button'))return;c.classList.toggle('open')}});
+  $('llist').querySelectorAll('[data-lredo]').forEach(function(b){b.onclick=function(e){e.stopPropagation();b.disabled=true;b.textContent='Researching (up to a minute)...';
+    post({action:'adminLenders',what:'redo',key:b.dataset.lredo,now:true}).then(function(r){if(!r||!r.success)throw new Error((r&&r.error)||'Failed');
+      note($('msg'),'ok',r.message);if(r.lenders){LPROF.lenders=r.lenders;lendersRender()}else{b.textContent='Queued'}}).catch(function(x){b.disabled=false;b.textContent='Re-research now';note($('msg'),'err',esc(x.message))})}});
+}
+$('lendOpen').onclick=function(){var p=$('lenders');p.classList.toggle('hide');if(!p.classList.contains('hide')&&!LPROF)lendersLoad()};
+['lq','lprog','lasset','lstate','lamt'].forEach(function(id){$(id).oninput=lendersRender;$(id).onchange=lendersRender});
+function lnAdd(now){
+  var n=$('lnName').value.trim(); if(!n){alert('Enter the lender name');return}
+  var b=now?$('lnAdd'):$('lnAddQ'),lb=b.textContent; b.disabled=true; b.textContent=now?'Researching (up to a minute)...':'Adding...';
+  post({action:'adminLenders',what:'add',name:n,type:$('lnType').value.trim()||'Lender',contact:$('lnContact').value.trim(),notes:$('lnNotes').value.trim(),now:now}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+    note($('msg'),'ok',esc(r.message)); ['lnName','lnType','lnContact','lnNotes'].forEach(function(i){$(i).value=''});
+    if(r.lenders&&LPROF){LPROF.lenders=r.lenders;LPROF.listed++;lendersRender()} else lendersLoad();
+  }).catch(function(x){note($('msg'),'err',esc(x.message))}).finally(function(){b.disabled=false;b.textContent=lb});
+}
+$('lnAdd').onclick=function(){lnAdd(true)}; $('lnAddQ').onclick=function(){lnAdd(false)};
+
+function lmLoad(t,rank){
+  var box=$('lm-'+t); box.innerHTML='<span class="mut">'+(rank?'Claude is ranking the best fits (about 30 seconds)&hellip;':'Matching against your lender list&hellip;')+'</span>';
+  post({action:'adminAction',token:t,what:rank?'lenderRank':'lenderMatch'}).then(function(r){
+    if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+    var N=r.needs||{}, h='<div class="mut" style="font-size:.78rem;margin-bottom:6px">Looking for: '+[(N.programs||[]).join(' / '),N.asset,N.amount?lmoney(N.amount):'',N.ltv?Math.round(N.ltv*100)+'% LTV':'',N.state].filter(function(x){return x}).map(esc).join(' &middot; ')+' &middot; '+r.total+' lenders checked</div>';
+    if(!r.total) h+='<div class="mut">Your lender list is empty or not connected yet. Open <b>Lender list</b> above.</div>';
+    var byKey={}; r.lenders.forEach(function(l){byKey[l.key]=l});
+    var list=r.lenders.filter(function(l){return l.score>=50}).slice(0,12), ai=r.ai&&r.ai.ranked&&r.ai.ranked.length?r.ai:null;
+    if(ai){ h+='<div style="background:#F2F7FF;border-radius:8px;padding:8px 10px;margin-bottom:8px"><b>Claude&rsquo;s pick</b> <span class="mut" style="font-size:.74rem">'+esc(ai.when||'')+'</span><div>'+esc(ai.summary||'')+'</div></div>';
+      list=ai.ranked.map(function(a){var l=byKey[a.key]||{key:a.key,company:a.key,why:[],warn:[],score:''};l.fit=a.fit;l.aiWhy=a.why;if(a.contact)l.aiContact=a.contact;return l}); }
+    if(!list.length&&r.total) h+='<div class="mut">No strong matches yet. Profiles may still be researching, or the list has no lender for this deal type.</div>';
+    h+=list.map(function(l){var col={Strong:'#1B6B47',Good:'#2F6BEB',Possible:'#C9822C'}[l.fit]||'';
+      return '<div class="lmrow"><input type="checkbox" class="lmc" data-t="'+t+'" value="'+esc(l.email||'')+'"'+(l.email?'':' disabled title="No email on file"')+' style="width:auto;margin-top:3px">'+
+        '<div class="score">'+(l.fit?'<span class="fit" style="background:'+col+'">'+esc(l.fit)+'</span>':esc(l.score))+'</div><div><b>'+esc(l.company)+'</b>'+(l.sent?' <span class="chip" style="background:#E6F4EC">already sent</span>':'')+
+        '<div>Send to: <b>'+esc(l.aiContact||l.contact||'no contact on file')+'</b>'+(l.title?' <span class="mut">('+esc(l.title)+')</span>':'')+(l.email?' &middot; <a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a>':'')+(l.phone?' &middot; '+esc(l.phone):'')+'</div>'+
+        (l.aiWhy?'<div style="color:#1A2E50">'+esc(l.aiWhy)+'</div>':'')+(l.bestKnownFor?'<div class="mut">'+esc(l.bestKnownFor)+'</div>':'')+
+        ((l.why||[]).length?'<div>'+l.why.map(function(w){return '<span class="chip" style="background:#E6F4EC">'+esc(w)+'</span>'}).join('')+'</div>':'')+
+        ((l.warn||[]).length?'<div>'+l.warn.map(function(w){return '<span class="chip" style="background:#FBEDEA">'+esc(w)+'</span>'}).join('')+'</div>':'')+'</div></div>'}).join('');
+    h+='<div class="row" style="margin-top:8px">'+(r.aiOn?'<button class="sbtn on" data-lmrank="'+t+'">'+(ai?'Re-rank with Claude':'Rank with Claude')+'</button>':'')+
+      '<button class="sbtn" data-lmsend="'+t+'">Send deal room link to selected</button><button class="sbtn" data-lm="'+t+'">Refresh</button></div>'+
+      '<div class="mut" style="font-size:.74rem;margin-top:4px">Selected lenders are added to the invite box under Lender deal rooms. The deal summary is attached to the invite.</div>';
+    box.innerHTML=h; aiBind(box);
+  }).catch(function(e){box.innerHTML='<span class="mut">'+esc(e.message)+'</span> <button class="sbtn" data-lm="'+t+'">Retry</button>';aiBind(box)});
+}
+function aiBind(root){
+  root.querySelectorAll('[data-lm]').forEach(function(b){b.onclick=function(e){e.stopPropagation();lmLoad(b.dataset.lm,false)}});
+  root.querySelectorAll('[data-lmrank]').forEach(function(b){b.onclick=function(e){e.stopPropagation();lmLoad(b.dataset.lmrank,true)}});
+  root.querySelectorAll('.lmc').forEach(function(c){c.onclick=function(e){e.stopPropagation()}});
+  root.querySelectorAll('[data-lmsend]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.dataset.lmsend;
+    var em=[].map.call(document.querySelectorAll('.lmc[data-t="'+t+'"]:checked'),function(c){return c.value}).filter(String);
+    if(!em.length){alert('Tick at least one lender first.');return}
+    var inp=$('lend-'+t); if(!inp){alert('Open the Lender deal rooms section of this deal.');return}
+    var cur=inp.value.split(/[,;\s]+/).filter(String); em.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x)}); inp.value=cur.join(', ');
+    inp.scrollIntoView({behavior:'smooth',block:'center'}); inp.focus();
+    note($('msg'),'ok',em.length+' lender(s) added. Add an optional note, then click Send deal room link.')}});
+  root.querySelectorAll('[data-ai]').forEach(function(b){b.onclick=function(e){e.stopPropagation();
+    var t=b.dataset.t,w=b.dataset.ai,lb=b.textContent;
+    var out=w==='redFlags'?$('uwmsg-'+t):w==='dealSummary'?$('summsg-'+t):$('cmp-'+t);
+    b.disabled=true; b.textContent={redFlags:'Checking the model...',dealSummary:'Writing the one-page summary (about a minute)...',tsCompare:'Reading and comparing (1-2 minutes)...'}[w];
+    post({action:'adminAction',token:t,what:w}).then(function(r){
+      if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
+      if(w==='redFlags') out.innerHTML='<div style="margin-bottom:4px"><b>'+esc(r.message)+'</b>'+(r.url?' &middot; <a href="'+r.url+'" target="_blank">Open model (Red Flags tab) &rarr;</a>':'')+'</div>'+
+        (r.flags||[]).map(function(f){return '<div class="flag '+esc(f[0])+'"><b>'+esc(f[1])+'</b> &mdash; '+esc(f[2])+'</div>'}).join('');
+      else if(w==='dealSummary') out.innerHTML=esc(r.message)+' <a href="'+r.url+'" target="_blank">Open PDF &rarr;</a>';
+      else { window._CMP=window._CMP||{}; window._CMP[t]=r;
+        out.innerHTML='<div style="background:#F2F7FF;border-radius:8px;padding:8px 10px;margin-top:8px">'+esc(r.takeaway||'')+'</div><div style="overflow-x:auto"><table class="cmp"><tr><th></th>'+
+          (r.lenders||[]).map(function(l){return '<th>'+esc(l.lender)+'</th>'}).join('')+'</tr>'+(r.rows||[]).map(function(row,i){return '<tr><td>'+esc(row)+'</td>'+
+          (r.lenders||[]).map(function(l){return '<td>'+esc((l.values||[])[i]||'')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'+
+          '<label style="display:flex;gap:8px;align-items:center;font-size:.82rem;margin:8px 0"><input type="checkbox" id="cmph-'+t+'" checked style="width:auto"> Hide lender names in the PDF (Lender A, B, C)</label>'+
+          '<button class="sbtn" data-cmppdf="'+t+'">Save comparison PDF for the borrower</button> <span id="cmpm-'+t+'" class="mut"></span>';
+        out.querySelector('[data-cmppdf]').onclick=function(ev){ev.stopPropagation();var c=window._CMP[t];c.hideLenders=$('cmph-'+t).checked;$('cmpm-'+t).textContent='Saving...';
+          post({action:'adminAction',token:t,what:'tsComparePdf',cmp:c}).then(function(x){if(!x||!x.success)throw new Error((x&&x.error)||'Failed');$('cmpm-'+t).innerHTML=esc(x.message)+' <a href="'+x.url+'" target="_blank">Open &rarr;</a>'})
+          .catch(function(er){$('cmpm-'+t).textContent=er.message})};
+      }
+    }).catch(function(x){out.innerHTML='<span style="color:#B4402F">'+esc(x.message)+'</span>'}).finally(function(){b.disabled=false;b.textContent=lb});
+  }});
 }
 
 /* resume a session on refresh */
