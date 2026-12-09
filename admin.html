@@ -406,9 +406,9 @@ function card(d){
             '<button class="sbtn" data-ai="redFlags" data-t="'+d.token+'">Red flags</button>'+
           '</div>'+
           '<div class="info" id="uwmsg-'+d.token+'" style="margin-top:8px"></div>'+
-          '<div class="lbl" style="margin-top:18px">Deal summary (one page, for lenders)</div>'+
-          '<div class="row"><button class="sbtn on" data-ai="dealSummary" data-t="'+d.token+'">Create / refresh deal summary</button></div>'+
-          '<div class="info" id="summsg-'+d.token+'" style="margin-top:6px">Saved in the deal folder, shown in every lender deal room and attached to deal room invites.</div>'+
+          '<div class="lbl" style="margin-top:18px">Deal memo (one page, for lenders)</div>'+
+          '<div class="row"><button class="sbtn on" data-ai="dealSummary" data-t="'+d.token+'">Create / refresh deal memo</button></div>'+
+          '<div class="info" id="summsg-'+d.token+'" style="margin-top:6px">Claude reads every document in the deal folder (borrower profile, plans, permits, budgets, appraisals...) and writes the deal on one page. Saved in the deal folder, shown in lender deal rooms and attached to invites.</div>'+
           '<div class="lbl" style="margin-top:18px">Suggested lenders</div>'+
           '<div class="tsbox" id="lm-'+d.token+'"><button class="sbtn" data-lm="'+d.token+'">Show best lenders for this deal</button></div>'+
         '</div>'+
@@ -909,7 +909,7 @@ function aiBind(root){
   root.querySelectorAll('[data-ai]').forEach(function(b){b.onclick=function(e){e.stopPropagation();
     var t=b.dataset.t,w=b.dataset.ai,lb=b.textContent;
     var out=w==='redFlags'?$('uwmsg-'+t):w==='dealSummary'?$('summsg-'+t):$('cmp-'+t);
-    b.disabled=true; b.textContent={redFlags:'Checking the model...',dealSummary:'Writing the one-page summary (about a minute)...',tsCompare:'Reading and comparing (1-2 minutes)...'}[w];
+    b.disabled=true; b.textContent={redFlags:'Checking the model...',dealSummary:'Reading the deal folder and writing the memo (up to 5 minutes)...',tsCompare:'Reading and comparing (1-2 minutes)...'}[w];
     post({action:'adminAction',token:t,what:w}).then(function(r){
       if(!r||!r.success) throw new Error((r&&r.error)||'Failed');
       if(w==='redFlags') out.innerHTML='<div style="margin-bottom:4px"><b>'+esc(r.message)+'</b>'+(r.url?' &middot; <a href="'+r.url+'" target="_blank">Open model (Red Flags tab) &rarr;</a>':'')+'</div>'+
